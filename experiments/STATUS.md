@@ -472,3 +472,10 @@ The chain harness (non-destructive SafeChain + big-endian XDR + real `OP_RECLAIM
 64-conn groom exhausts the harness's 220-conn temp budget after ~3 victims, so the retry needs a conn-budget fix. Next: P6-P8 (`--until p8 --trigger`:
 free the conn, 3 `EXCHANGE_ID` names, `close(X)`, callback), then the final cross-VM run. See `tf_findings.md` §6,
 `tf2_page1_findings.md`, `tf2_chain_findings.md`.
+
+**Slide variance (TF-2, TF-A final).** The per-window rate is heap-state dominated: TF-A's pooled corpus is
+17/116 = 14.7 % [9.4-22.2] with 17/17 exact, but a 48-victim multi-boot run (`null_conn48`, anchor 0xF60) gave
+only 3/48 = 6.3 %, while TF-D's inst-4 corpus gave 53/86 = 61.6 %. The shipped rule is r3x3 (0 false accepts /
+6167 non-slide windows; p=0.164/window in TF-A's pooled corpus) and the 2-window path may use r2x2 because two
+false accepts would have to agree. For the E2E use 40-60 victims + slide_agree=2 + retry; the chain harness
+already passes P5 10/10 on inst-3.

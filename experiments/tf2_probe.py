@@ -535,6 +535,7 @@ def victim_round(ch, kc, variant, i, truth):
                         p1_fresh_frac=round(eq_fresh / max(1, len(p1v)), 3),
                         p1_fresh_cache=fresh_cache,
                         p1_fresh_core=fresh_core,
+                        truth_slide=hx(TRUTH_SLIDE),
                         p1_cache=vrec["p1"]["cache"],
                         p1_conn_cb=vrec["p1"]["conn_cb"],
                         vis_core=len(core_in_blob),
@@ -657,7 +658,11 @@ def negctrl(kc):
 
 
 def main():
+    global BOOT_ID
     mode = os.environ.get("TF2_MODE", "scan")
+    # a boot id must be unique per process+boot: the same driver id is reused
+    # after every reconciler kill, so tag it with this boot's KASLR slide.
+    BOOT_ID = "%s-%x" % (BOOT_ID, TRUTH_SLIDE & 0xffffffff)
     kc = KC()
     if mode == "negctrl":
         rec("env", mode=mode, text="%#x" % SYMS["_text"],

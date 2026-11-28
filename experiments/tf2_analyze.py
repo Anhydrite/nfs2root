@@ -134,9 +134,12 @@ def main(paths):
                 pct(sum(1 for d in ws if d["vis_core"] >= 1), len(ws)),
                 pct(sum(1 for d in ws if d["vis_core"] >= 2), len(ws))))
             for rule in ("r2x2", "r3x3", "r4x3", "r4x4", "r6x3", "shape"):
-                acc = [d["vote_" + rule] for d in ws if d["vote_" + rule]["accept"]]
+                vs = [d["vote_" + rule] for d in ws if d.get("vote_" + rule)]
+                if not vs:
+                    continue
+                acc = [v for v in vs if v["accept"]]
                 print("   %-6s accept %s  correct %s  wrong %s" % (
-                    rule, pct(len(acc), len(ws)),
+                    rule, pct(len(acc), len(vs)),
                     pct(sum(1 for a in acc if a["truth"]), max(1, len(acc))),
                     sum(1 for a in acc if not a["truth"])))
             # coverage: core words the page had but the window could not see
@@ -154,7 +157,7 @@ def main(paths):
         for var, ws in byvar.items():
             n = len(ws)
             for rule in ("r3x3", "r4x3"):
-                k = sum(1 for d in ws if d["vote_" + rule]["accept"])
+                k = sum(1 for d in ws if (d.get("vote_" + rule) or {}).get("accept"))
                 p = k / n if n else 0.0
                 if p <= 0:
                     continue

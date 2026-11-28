@@ -18,12 +18,23 @@ can never appear there, and the top 19 slides are only lost above it.
 Rules available (all measured in tf2_slide_findings.md):
     r2x2    >=2 hits, best >= 2 * second
     r3x3    >=3 hits, best >= 3 * second
-    r4x3    >=4 hits, best >= 3 * second      <- measured best (see findings)
+    r3x3    >=3 hits, best >= 3 * second      <- DEFAULT (0 wrong / 6167)
+    r4x3    >=4 hits, best >= 3 * second      <- conservative (0 / 6167)
     r4x4    >=4 hits, best >= 4 * second
     r6x3    >=6 hits, best >= 3 * second
     shape   r2x2 + >=1 well-formed struct kobject chunk (ktype + name)
   "hits" is the number of pass-1 qwords that land exactly on a symbol start
   for one slide; "second" is the same count for the runner-up slide.
+
+WHY r3x3 IS THE DEFAULT.  On 6167 non-slide windows (4596 random physical
+pages, 371 real slab pages, 1200 synthetic pages of uniform canonical words,
+4 boots) r3x3/r4x3 never accepted a wrong slide; r2x2 accepted 3 wrong ones,
+2 of them on real slab pages (5.4e-3), so r2x2 must not decide alone.
+r2x2 remains useful for the TWO-window path: two independent windows that
+agree on the same slide cannot both be fooled by one isolated 2-hit
+coincidence (the false-accept probability squares).  It also recalls one real
+page shape that r3x3 rejects (a mixed page voting 16 hits vs a 7-hit runner-up,
+measured).
 """
 import collections
 import json
@@ -145,7 +156,7 @@ def score(blob, residue=None, win=WIN, all_residues=False):
     return best
 
 
-def vote(blob, rule="r4x3", residue=None, win=WIN, all_residues=False,
+def vote(blob, rule="r3x3", residue=None, win=WIN, all_residues=False,
          reader=None):
     """(accept, info).  info['accepted'] is the decision; info['reason'] why."""
     spec = RULES[rule] if isinstance(rule, str) else dict(rule)
@@ -188,7 +199,7 @@ def vote(blob, rule="r4x3", residue=None, win=WIN, all_residues=False,
 
 def main(argv):
     args = [a for a in argv[1:] if not a.startswith("-")]
-    rule = "r4x3"
+    rule = "r3x3"
     all_res = "--all-residues" in argv
     for a in argv[1:]:
         if a.startswith("--rule="):

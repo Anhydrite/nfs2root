@@ -203,7 +203,14 @@ Règle livrée par TF-A (`tf2_slide_findings.md`) : **`r3x3`** (≥3 hits, best 
 pour 99 % d'un vote, 38 pour deux votes concordants ; la mesure TF-D
 (53/86 = 61,6 %) compte la victime comme « un vote » dès qu'une de ses fenêtres
 vote, d'où l'écart — les deux sont exactes, 0 faux. TF-C utilise 40 victimes
-et passe P5 10/10. Le contrôle négatif TF-A sur
+et passe P5 10/10.
+
+**Variance mesurée (à ne pas ignorer).** Le taux dépend fortement de l'état du
+tas : TF-A poolé **17/116 = 14,7 % [9,4–22,2]** (17/17 exacts) sur 3 grooms,
+mais un run multi-boot `null_conn48` (48 victimes, 2 boots, ancre `0xF60`) ne
+donne que **3/48 = 6,3 %** ; TF-D mesure **53/86 = 61,6 %** sur inst-4. TF-A
+observe 5 % → 66 % run-à-run. Conséquence pour l'E2E : budget **40–60 victimes**
+avec `slide_agree=2` et retry, et ne jamais conclure d'un boot unique. Le contrôle négatif TF-A sur
 4 boots (4 800 fenêtres synthétiques) donne **0 accept**. Sur inst-3, TF-C passe
 P5 sur **10/10 tentatives** (2–3 fenêtres acceptées, slide `0x25a00000`) ; j'ai
 vérifié après coup `_text=0xffffffffa6a00000` → **slide exact**. Le 1/83
