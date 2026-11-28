@@ -456,3 +456,16 @@ vehicle (no `alloc_conn`), then create the conn with `SEQUENCE(AUTH_NULL)`; fata
 `vehicle_verify`, `len(bad)==0`. Next: widen the dedicated victim budget to 50-100 (or a validated single-window
 vote), then apply correction #1, then P1->P4 (page hunt 13.8 %, three-free, landing). See `tf_findings.md` §5 and
 `tf_e2e_findings.md` §5.
+
+**TF-2 (2026-11-28 22:00-22:15): the slide is solved by the groom, the chain reaches P4.**
+The dedicated-slide window rate is a property of the groom, not of the transport: with `WARM=48 NCONN=48
+PRE=1 FILL=256 PRIME=null ARM_OT=0xF00` (4007-byte page+1 window; the page is a `struct socket/sock`
+holding `tcp_prot` and a second constant `.text` pointer), TF-D measured **13/20 accepted and exact votes
+(65.0 % [43.3-81.9]), 0/13 false** on inst-4 (truth `_text=0xffffffffb7400000`, slide `0x36400000`), and TF-A's
+4-boot synthetic negative control (4800 windows) had **0 accepts**. On inst-3 TF-C passed P5 on **10/10
+attempts** (2-3 accepted windows, slide `0x25a00000`), verified after the fact against `_text=0xffffffffa6a00000`.
+The chain harness (non-destructive SafeChain + big-endian XDR + real `OP_RECLAIM_COMPLETE` + seqid fix +
+`len(bad)==0`) now passes P0/P5/P1/P2/P3 and **reaches P4** (landing page, A/S/T known) on all 10 attempts with
+**0 panics**; P4 sometimes misses on the first try and the retry recovers. Next: P6-P8 (`--until p8 --trigger`:
+free the conn, 3 `EXCHANGE_ID` names, `close(X)`, callback), then the final cross-VM run. See `tf_findings.md` §6,
+`tf2_page1_findings.md`, `tf2_chain_findings.md`.

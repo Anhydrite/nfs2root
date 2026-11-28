@@ -184,3 +184,31 @@ conn). Voir `tf2_brief.md` ; les résultats arriveront dans `tf2_*_findings.md`.
 Ordre logique : (1) correction n°1 → root instrumenté ; (2) slide 1-fenêtre
 validé → root remote ; (3) P1→P4 (`page hunt` 13,8 %, three-free, landing) ;
 (4) run cross-VM final.
+
+---
+
+## 6. TF-2 (2026-11-28 22:00–22:15) — le slide est résolu par le groom, la chaîne atteint P4
+
+**Slide.** Le groom `WARM=48 NCONN=48 PRE=1 FILL=256 PRIME=null ARM_OT=0xF00`
+(fenêtre de 4007 octets de page+1, page+1 = `struct socket/sock` avec `tcp_prot`
+et un second pointeur `.text` constant) donne, mesuré par TF-D sur inst-4 :
+**13/20 votes acceptés et exacts (65,0 % [43,3–81,9]), 0/13 faux** (vérité
+`_text=0xffffffffb7400000`, slide `0x36400000`). Le contrôle négatif TF-A sur
+4 boots (4 800 fenêtres synthétiques) donne **0 accept**. Sur inst-3, TF-C passe
+P5 sur **10/10 tentatives** (2–3 fenêtres acceptées, slide `0x25a00000`) ; j'ai
+vérifié après coup `_text=0xffffffffa6a00000` → **slide exact**. Le 1/83
+précédent était un artefact du groom sans warm/conns, pas une propriété du
+transport.
+
+**Chaîne.** TF-C (harnais non destructif, SafeChain + XDR BE + vrai
+`RECLAIM_COMPLETE` + seqid + `len(bad)==0`) passe **P0, P5, P1, P2, P3** et
+atteint **P4** (landing : page `0xffff9b8e835b9000`, run 27, A/S/T connus) sur
+ses 10 tentatives ; `0 panic`. Le harnais s'arrêtait à `--until p4` par défaut ;
+P6/P7/P8 (free/reclaim/trigger) sont la prochaine étape (`--until p8 --trigger`).
+Le P4 rate parfois au premier essai et le retry le rattrape : ce n'est pas un
+gate dur.
+
+**Reste** : P6→P8 (free du conn, 3 noms `EXCHANGE_ID`, `close(X)`, callback),
+puis le run cross-VM final. TF-B travaille P6→P8 par l'autre bout (correction
+n°1, sans `vehicle_repair` qui a BUGgé dans `__slab_free`) ; TF-D a livré le
+slide et sa route conn est négative (`CONNS_WHEN=before` → `conn_any=0`).
