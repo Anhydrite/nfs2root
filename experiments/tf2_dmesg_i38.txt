@@ -1,0 +1,30 @@
+[   58.453087] R13: ffff9659c3989860 R14: ffff9659c283c000 R15: ffff9659c1aa8000
+[   58.457823] FS:  0000000000000000(0000) GS:ffff9659fbc00000(0000) knlGS:0000000000000000
+[   58.463141] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   58.466388] CR2: 0000000000668d50 CR3: 0000000101af8004 CR4: 0000000000370eb0
+[   58.470586] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[   58.473517] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400
+[   58.478402] Call Trace:
+[   58.481657]  nfsd4_conn_lost+0x40/0xd0 [nfsd]
+[   58.483771]  svc_delete_xprt+0x118/0x1a0 [sunrpc]
+[   58.486727]  svc_recv+0x45f/0x8c0 [sunrpc]
+[   58.488609]  nfsd+0x7f/0xb0 [nfsd]
+[   58.492617]  ? get_order+0x20/0x20 [nfsd]
+[   58.494651]  kthread+0x118/0x140
+[   58.497351]  ? __kthread_bind_mask+0x60/0x60
+[   58.499446]  ret_from_fork+0x1f/0x30
+[   58.501285] Modules linked in: nfsd auth_rpcgss nfs_acl lockd grace sunrpc veth xt_CHECKSUM nft_chain_nat xt_MASQUERADE nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_counter xt_tcpudp nft_compat bridge stp llc nf_tables libcrc32c nfnetlink isofs intel_rapl_msr intel_rapl_common iosf_mbi kvm_intel kvm irqbypass crct10dif_pclmul crc32_pclmul nls_ascii nls_cp437 vfat fat ghash_clmulni_intel aesni_intel crypto_simd cryptd glue_helper rapl button evdev sg serio_raw qemu_fw_cfg fuse configfs ip_tables x_tables autofs4 virtio_net sr_mod virtio_blk cdrom net_failover failover ata_generic ata_piix libata scsi_mod crc32c_intel virtio_pci virtio_ring virtio
+[   58.532129] ---[ end trace 84b07718d605582b ]---
+[   58.535065] RIP: 0010:__list_del_entry_valid.cold+0x31/0x69
+[   58.537443] Code: 52 ce bc e8 01 0a ff ff 0f 0b 48 c7 c7 70 53 ce bc e8 f3 09 ff ff 0f 0b 48 89 f2 48 89 fe 48 c7 c7 30 53 ce bc e8 df 09 ff ff <0f> 0b 48 89 fe 4c 89 c2 48 c7 c7 f8 52 ce bc e8 cb 09 ff ff 0f 0b
+[   58.544168] RSP: 0018:ffffa6a6803c7e40 EFLAGS: 00010246
+[   58.545938] RAX: 0000000000000054 RBX: ffff9659c3443b98 RCX: 0000000000000000
+[   58.548101] RDX: 0000000000000000 RSI: ffff9659fbc20240 RDI: ffff9659fbc20240
+[   58.551513] RBP: ffff9659c3443b80 R08: 0000000000000000 R09: ffffa6a6803c7c68
+[   58.554420] R10: ffffa6a6803c7c60 R11: ffffffffbd2c9ce8 R12: ffff9659c3989500
+[   58.556773] R13: ffff9659c3989860 R14: ffff9659c283c000 R15: ffff9659c1aa8000
+[   58.559744] FS:  0000000000000000(0000) GS:ffff9659fbc00000(0000) knlGS:0000000000000000
+[   58.562345] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   58.564243] CR2: 0000000000668d50 CR3: 0000000101af8004 CR4: 0000000000370eb0
+[   58.566950] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[   58.569259] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400

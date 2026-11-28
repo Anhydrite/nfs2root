@@ -399,3 +399,26 @@ dans les runs instrumentés) → nom S à P+0x40 → `destroy vC` (libère P) �
   open connections » quand on accumule (i32 : 192 conns).  `remote_slide()`
   rend les conns après chaque vote (`drop_groom`).
 * Limite de reproductibilité à mesurer (2-3 runs de plus).
+
+## 9.8 Cross-VM (inst-2 client → inst-1 nfsd via `lab/xvm_drive.sh`)
+
+Deux tentatives, **pas de root cross-VM** (non bloquant : la preuve remote-only
+est le run same-guest i34/i36/i37/i38).
+
+* **xv1** : chaîne complète jusqu'au trigger, mais `slide=0` — bug d'adaptateur
+  dans `vote_window()` : `tf2_slide.vote()` renvoie `(accepted: bool, info)` et
+  était lu comme `(slide, info)`.  Sur inst-1 l'import `tf2_slide` échoue
+  (fichiers absents du disque guest) → fallback `zf3.vote_slide`, d'où les runs
+  i30/i33/i34 corrects ; sur inst-2 (repo complet) le booléen devenait le
+  slide.  Corrigé : `isinstance(sl, bool)` → `info["slide"]` si accepté, sinon
+  `None` (validé par xv2 : `hits=48, second=16, slide=0x3ac00000`, voter
+  `tf2_slide`).
+* **xv2** (après correctif) : slide du fil correct, endgame jusqu'à
+  `conn_at_P`, puis timeout RPC 120 s sur l'étape suivante ; le nfsd d'inst-1
+  est ensuite en soft lockup `laundromat_main` (le spinlock tenu).  À
+  investiguer séparément (cycle de vie du transport/relais socat et des
+  probes de callback), hors du chemin de preuve remote-only.
+
+Reproduction : `./lab/xvm_drive.sh setup`, installer `/srv/nfs/shared/x` sur
+inst-1, synchroniser `experiments/*.py` sur inst-2, puis
+`python3 tf2_endgame2.py 10.0.2.2 12049 endgame` avec `TF_KC=0`.

@@ -1525,7 +1525,13 @@ def _slide_module():
 
 def vote_window(blob, ch, tag=""):
     """One window -> (slide|None, info).  TF-A's voter when it exists, the
-    zf_exploit3 pass-1 ballot otherwise."""
+    zf_exploit3 pass-1 ballot otherwise.
+
+    Two return conventions coexist: `tf2_slide.vote()` returns
+    `(accepted: bool, info)` with the slide in `info["slide"]`, while
+    `zf_exploit3.vote_slide()` returns `(slide|None, info)`.  Reading a bool
+    as a slide feeds 0/1 into the payload (measured cross-VM: the callback
+    pointer became `cumh+0` and oopsed)."""
     fn = _slide_module()
     if fn is not None:
         try:
@@ -1536,6 +1542,15 @@ def vote_window(blob, ch, tag=""):
                 sl, info = out, dict(voter="tf2_slide")
             info = dict(info or {})
             info["voter"] = "tf2_slide"
+            if isinstance(sl, bool):
+                sl = info.get("slide") if sl else None
+            if "best_hits" not in info and "hits" in info:
+                info["best_hits"] = info["hits"]
+            if "n_words" not in info:
+                w = info.get("words")
+                info["n_words"] = len(w) if isinstance(w, (list, tuple)) else w
+            if "reason" not in info or not info["reason"]:
+                info["reason"] = "accepted" if sl is not None else "rejected"
             return sl, info
         except Exception as exc:                                  # noqa: BLE001
             rec("slide_voter_error", tag=tag, error=repr(exc)[:200])
