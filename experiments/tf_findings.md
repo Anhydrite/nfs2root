@@ -133,11 +133,17 @@ Config réelle : `DEBUG_ATOMIC_SLEEP` off (pas de `__schedule_bug`),
 
 Prérequis prouvés : §1.1 (adresse), §1.2 (`conn@P` + 2 chunks), §1.3 (reclaim).
 
-**Verdict TF-2b live (inst-3, 21:22–21:26)** : pas de root. d1 (march, budget 1)
-a un oracle invalide (`10076/SEQ_FALSE_RETRY`, aucun verdict) ; d2/e2/e3 en mode
-end-game font **18 victimes, 0 fenêtre de slide acceptée** et abortent sur
-`no slide after N victim(s)` avant tout free/reclaim. Le maillon bloquant n'est
-donc pas le callback (§3) mais le **slide** — même gate que l'E2E cross-VM.
+**Verdict TF-2b live (inst-3, `tf_live_findings.md`)** : pas de root, mais la
+chaîne tient **jusqu'à l'étape 8/9** quand le slide est injecté en instrument :
+carte index↔offset 100 % wire (bijection /42, 0 erreur vs kcore, 3 boots),
+leak == kcore 3929/3929, triplet 3/5, payloads TF-6, oracle gate + post-gate.
+Le gate exact est **G-LOCALITY** : après `kfree(P)`, 64 puis 256 allocations
+kmalloc-64 n'atteignent jamais P (page partielle non réactivée), et un
+`SEQUENCE` intercalé exécute `alloc_conn()/free_conn()` et vole P.
+**Correction n°1** : libérer P par `DESTROY_SESSION` d'un véhicule forgé (sans
+`alloc_conn`), puis créer le conn par `SEQUENCE(AUTH_NULL)` ; march fatal
+(budget ≥256) ; `vehicle_verify` réessayé ; `len(bad)==0` (1 panic/6 boots).
+En remote pur, le slide reste une loterie (0/16 sur ce lot).
 
 ---
 
@@ -164,15 +170,17 @@ donc pas le callback (§3) mais le **slide** — même gate que l'E2E cross-VM.
   same-guest ; le « 0/159 » antérieur venait d'un harnais sans warm.
 - **Ce qui ne survit pas : la page des 42 slots** (phases `31+11` / `40+2`), mais
   ce n'est pas le critère du page hunt.
-- **Slide KASLR depuis page+1 : 1/78 victimes**, exact quand il sort ; trop rare
-  pour `slide_agree=2` avec 10 victimes. C'est le gate de P5 et il bloque aussi TF-2b.
-- **Root remote-only : 0/6 E2E et 0/18 victimes TF-2b.** 5/6 essais E2E tuent le
-  noyau serveur (désarmement destructif) : le harnais actuel n'est pas réutilisable
-  en l'état.
+- **Slide KASLR depuis page+1 : 1/83 victimes documentées** (1,2 % [0,2–6,5] ;
+  60 cross-VM E2E + 23 same-guest), exact quand il sort ; trop rare pour
+  `slide_agree=2` avec 10 victimes. C'est le gate de P5.
+- **Root remote-only : 0/6 E2E ; TF-2b atteint l'étape 8/9 en instrument** et
+  bloque à G-LOCALITY (correction n°1 ci-dessus), jamais de root. 5/6 essais E2E
+  tuent le noyau serveur (désarmement destructif).
 
-Prochaine action, dans cet ordre : (1) valider la fenêtre de replay dédiée (le
-`blob_page1_eq=1` de d2 montre que `0xf60` est fiable) ; (2) monter le budget de
-victimes dédiées à 50–100 — à 1,3 %, 10 victimes sont insuffisantes — ou accepter
-1 vote avec hits≥10 + un contrôle indépendant ; (3) seulement ensuite P1→P4
-(page hunt 13,8 %, three-free, landing). La partie callback (§3) est prête et
-modélisée (2368 checks) mais n'a jamais été atteinte en live.
+TF-2 (2026-11-28 21:40) reprend ces quatre points en parallèle sur instances
+exclusives : TF-A (slide yield + vote 1-fenêtre), TF-B (correction n°1 du
+free→conn), TF-C (chaîne non destructive, `len(bad)==0`), TF-D (route page+1
+conn). Voir `tf2_brief.md` ; les résultats arriveront dans `tf2_*_findings.md`.
+Ordre logique : (1) correction n°1 → root instrumenté ; (2) slide 1-fenêtre
+validé → root remote ; (3) P1→P4 (`page hunt` 13,8 %, three-free, landing) ;
+(4) run cross-VM final.

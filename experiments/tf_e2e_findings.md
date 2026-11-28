@@ -36,8 +36,8 @@ pas celui des GIs — ce n'est pas un artefact du montage.
 
 Attention à un contresens possible : `vote2_w` (82/159 cross, 34/120 same) est le vote de
 **win_base** (accord de 2 fenêtres sur l'adresse de base), **pas** le slide KASLR. Le taux de
-slide pass-1 depuis une fenêtre dédiée a été mesuré depuis : **1/78 victimes** (1.3 %
-[0.2-6.9], le hit `e2e_01` est exact), voir `tf_findings.md` §2 ; `zf_exploit4.slide_hunt`
+slide pass-1 depuis une fenêtre dédiée a été mesuré depuis : **1/83 victimes** (1.2 %
+[0.2-6.5], le hit `e2e_01` est exact), voir `tf_findings.md` §2 ; `zf_exploit4.slide_hunt`
 meurt avant de l'exploiter (voir §3). Ce qui est acquis ailleurs : le slide depuis la fuite seule est
 349/349 sur les fenêtres enregistrées (pass-1).
 

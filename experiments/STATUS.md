@@ -443,12 +443,16 @@ warm=100): 32/159 victims (20.1 %) expose >=1 live GI in page+1, 14/159 (8.8 %) 
 have a conn-shaped page+1, and the joint (run>=3 + agreeing base vote) is 22/159 = 13.8 % [9.3-20.1] cross-VM vs
 19/120 = 15.8 % [10.4-23.4] same-guest and 9.5 % single-VM (N=200). The older 0/160 came from a pre=48 harness
 without warm-up and is retired; `vote2_w` is a win_base vote, not the KASLR slide. What still blocks remote-only
-root is the **KASLR slide**, not the address or the adjacency: across 78 dedicated page+1 victims
-(18 same-guest TF-2b + 60 cross-VM E2E), exactly **one** window carried kernel-text words (`e2e_01`:
-`_text=0xffffffff99a00000`, hits=14, truth `0x18a00000` — exact); the other 77 had `page1_bytes` 89..2297 but
+root is the **KASLR slide**, not the address or the adjacency: across 83 documented dedicated page+1 victims
+(23 same-guest TF-2b + 60 cross-VM E2E), exactly **one** window carried kernel-text words (`e2e_01`:
+`_text=0xffffffff99a00000`, hits=14, truth `0x18a00000` — exact); the other 82 had `page1_bytes` 89..2297 but
 0 text words (heap pointers only), and on d2 kcore confirmed the absence (`blob_page1_eq=1`,
-`page1_text_words=0`). That is 1.3 % [0.2-6.9], incompatible with `slide_agree=2` over 10 victims. Cross-VM E2E
+`page1_text_words=0`). That is 1.2 % [0.2-6.5], incompatible with `slide_agree=2` over 10 victims. Cross-VM E2E
 therefore ends **0/6 root**, always at P5, and 5/6 attempts panic the server VM (destructive disarm) — the harness
-is not reusable as-is. Next: widen the dedicated victim budget to 50-100 (or accept one vote with hits>=10 plus an
-independent check), then P1->P4 (page hunt 13.8 %, three-free, landing). See `tf_findings.md` §5 and
+is not reusable as-is. The live TF-6 end-game (instrument slide) now reaches step 8/9 and stops at **G-LOCALITY**:
+after `kfree(P)`, 64 then 256 kmalloc-64 allocations never reach P, and an interleaved `SEQUENCE` runs
+`alloc_conn()/free_conn()` and steals P (`tf_live_findings.md`). Correction #1: free P with a `DESTROY_SESSION`
+vehicle (no `alloc_conn`), then create the conn with `SEQUENCE(AUTH_NULL)`; fatal march (budget >=256), retry
+`vehicle_verify`, `len(bad)==0`. Next: widen the dedicated victim budget to 50-100 (or a validated single-window
+vote), then apply correction #1, then P1->P4 (page hunt 13.8 %, three-free, landing). See `tf_findings.md` §5 and
 `tf_e2e_findings.md` §5.
