@@ -951,8 +951,14 @@ def run_endgame(ch, args):
     rec("march", allocations=hit_at, budget=MARCH_BUDGET, P=hx(P),
         page=(hx(P & 0xFFF)),
         kc_page=(KCX.page(P) if KCX.on else None))
-    Z.need(hit_at is not None, "march did not reach P in %d allocation(s): "
-           "the freed page was never re-activated", MARCH_BUDGET)
+    if hit_at is None:
+        # the page was never re-activated: the conn request below can still
+        # land at P if the page was the CPU slab at the free; the post-gate
+        # decides.  (TF_MARCH_STRICT=1 makes this fatal.)
+        rec("march_miss", budget=MARCH_BUDGET, fatality=(
+            os.environ.get("TF_MARCH_STRICT", "0") in ("1", "yes", "true")))
+        if os.environ.get("TF_MARCH_STRICT", "0") in ("1", "yes", "true"):
+            return 3
     if KCX.on:
         rec("kc_march_hit", raw=KCX.read(P, CN).hex())
 

@@ -59,23 +59,34 @@ moitié haute d'un pointeur). Sert à vérifier un reclaim sans kcore
 
 ---
 
-## 2. La co-localisation page+1 est un artefact mono-invité [M]
+## 2. La co-localisation page+1 **survit** au cross-VM [M]
 
-| montage | N | ≥1 GI en page+1 | page+1 pleine (42) |
-|---|---|---|---|
-| same-guest, nofill | 160 | 1,2 % [0,3–4,4] | 1,2 % |
-| same-guest, fill400+align96 | 360 | 7,2 % [5,0–10,4] | 1,4 % [0,6–3,2] |
-| same-guest, toutes formes | 520 | 5,4 % | 1,3 % |
-| **cross-VM (noyaux séparés), 1 vCPU** | **159** | **0** [0–2,3] | **0** |
+Mesure décisive, même harnais et mêmes VMs 1 vCPU des deux côtés, vérité kcore
+côté serveur (`xvm_rate.py`, pre=48, warm=100, 42 slots, 14 gids, ancre `0xde0`) :
+
+| montage | N | GI page = page+1 | ≥1 GI live en page+1 | 42/42 GIs | page+1 «conn» | run≥3 | joint (IC 95 %) |
+|---|---|---|---|---|---|---|---|
+| **cross-VM** (client inst-2 → nfsd inst-1) | 159 | 84 (52,8 %) | 32 (20,1 % [14,6–27,0]) | 14 (8,8 %) | 13 (8,2 %) | 30 (18,9 %) | **22 (13,8 % [9,3–20,1])** |
+| same-guest (inst-2 → nfsd inst-2) | 120 | 59 (49,2 %) | 33 (27,5 % [20,3–36,1]) | 0 | 1 (0,8 %) | 23 (19,2 %) | **19 (15,8 % [10,4–23,4])** |
+| référence mono-invité (`basevote_audit.py`, N=200) | 200 | — | — | — | — | — | 9,5 % |
+
+Les IC se recouvrent (13,8 vs 15,8) ⇒ **le transport cross-VM ne détruit pas le
+page hunt** ; la référence mono-invité (9,5 %) est reproduite, voire dépassée.
+
+Ce qui est 0/159 et 0/120, c'est la page **des 42 slots** (objets kmalloc-96) :
+phases `31+11` (145/159) et `40+2` (98/120), elle n'est jamais pleine. Ce n'est
+pas le critère du page hunt : celui-ci porte sur la page **des GIs** (kmalloc-64),
+et `delta==1` y est à ~50 % dans les deux montages (84/159, 59/120).
 
 Détection sans oracle = 100 % quand la page+1 est là (ancre `0xDE0` : 35–37/42
-GI visibles ; `0x60` : 2–3 suffisent).
+GI visibles ; `0x60` : 2–3 suffisent). Pour mémoire, le harnais TF-3
+(`tf_adj_probe`, une seule VM, autre groom) donnait 5,4 % [3,8–7,7] — mesure
+d'un autre instrument, pas à comparer directement à `xvm_rate`.
 
-**Correction (2026-11-28, TF-4) : `vote2` n'est pas le slide.** Dans
-`experiments/xvm_rate.py:451`, `vote2_w = any(w["agree2"] ...)` est le vote de
-**win_base** (accord de deux fenêtres sur l'adresse de base), pas la base
-KASLR. Le 28/159 ne prouve donc pas que la page+1 porte des pointeurs texte à
-distance.
+**Corrections historiques.** (a) Le « cross-VM 0/160 » de `xvm_report.json`
+(run4–6, harnais pré=48 **sans warm**, sessions pinnées) est remplacé par cette
+mesure N=159 `warm=100` sur les mêmes VMs 1 vCPU. (b) `vote2_w = agree2`
+(`xvm_rate.py:451`) est le vote de **win_base**, pas le slide KASLR.
 
 Le slide depuis une fenêtre page+1 est mesuré **en live** (TF-2b same-guest
 inst-3 + E2E N=6 cross-VM inst-2→inst-1) : **1 victime sur 78** produit un vote
@@ -87,8 +98,9 @@ Sur d2 la calibration est validée côté kcore (`blob_page1_eq=1`,
 `page1_text_words=0`) : l'absence est réelle, pas un décalage de fenêtre.
 
 → Deux voies distinctes :
-- end-game « page+1 » (conn + GIs dans la page+1) : **non remote-triggerable**
-  (0/159) — voie abandonnée (`tf_adjacency_findings.md`, `tf_e2e_findings.md`) ;
+- end-game « page+1 » (GI + conn dans la page+1) : **viable** (joint 13,8 %,
+  page+1 conn-shaped 8,2 %) mais jamais menée jusqu'au bout ; le goulot de l'E2E
+  n'est pas là mais dans le *slide* (`tf_e2e_findings.md`) ;
 - end-game **sans page+1** : adresses des chunks GI depuis la page du slot
   (§1.1), slide depuis page+1 (1,3 %/victime → il faut 50–100 victimes dédiées,
   ou 1 vote exact + contrôle indépendant), puis conn@P + reclaim + callback (§3).
@@ -133,7 +145,8 @@ donc pas le callback (§3) mais le **slide** — même gate que l'E2E cross-VM.
 
 - Encoder un pointeur dans un reply NFSv4 (§1.5).
 - Élargir la fenêtre OOB au-delà de `PAGE_SIZE` (déjà mesuré, `#PF`).
-- Forcer la co-localisation page+1 à distance (§2).
+- Forcer la page des 42 *slots* à être pleine (0/159 et 0/120) — sans intérêt :
+  le page hunt porte sur la page des GIs, qui est bien page+1 dans ~50 % des cas (§2).
 - Terminer `call_xpt_users` sans l'adresse du `svc_xprt` (auto-liens ⇒ boucle) ;
   d'où la commande bloquante.
 - Pivot de pile / ROP (§3, scan `.text`).
@@ -146,7 +159,11 @@ donc pas le callback (§3) mais le **slide** — même gate que l'E2E cross-VM.
 - **Free d'un chunk connu + reclaim contrôlé : OUI** (§1.2, [M] offline kcore) ;
   en live une seule tentative de « march » a rendu un test invalide par seqid
   (`10076`), donc la primitive reste [M]-offline, jamais exercée en live jusqu'au bout.
-- **Co-localisation page+1 à distance : NON** (0/159, structurel).
+- **Co-localisation page+1 à distance : OUI** — ≥1 GI 32/159 (20,1 %), 42/42
+  GIs 14/159 (8,8 %), page+1 conn-shaped 13/159 (8,2 %), joint 13,8 % vs 15,8 %
+  same-guest ; le « 0/159 » antérieur venait d'un harnais sans warm.
+- **Ce qui ne survit pas : la page des 42 slots** (phases `31+11` / `40+2`), mais
+  ce n'est pas le critère du page hunt.
 - **Slide KASLR depuis page+1 : 1/78 victimes**, exact quand il sort ; trop rare
   pour `slide_agree=2` avec 10 victimes. C'est le gate de P5 et il bloque aussi TF-2b.
 - **Root remote-only : 0/6 E2E et 0/18 victimes TF-2b.** 5/6 essais E2E tuent le

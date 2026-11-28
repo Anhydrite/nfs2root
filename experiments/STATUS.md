@@ -150,6 +150,13 @@ group_infos **are** one full kmalloc-64 slab page in 40/40 victims, but that pag
 `xvm_rate.py:10-16` is therefore falsified on this target **[M]**; the wide rate is a server-pinning artefact,
 and a remote attacker cannot pin the server.
 
+**Superseded (2026-11-28, TF-4).** That 0/160 was measured with `pre=48` and **no warm-up**, and often with
+server pinning. Re-run on the same two 1 vCPU kernels with `warm=100` (`xvm_rate`, N=159): the page hunt
+**survives** cross-VM — 84/159 (52.8 %) have the GI page exactly at slot-page+1, 32/159 (20.1 %) expose >=1 live GI
+in the page+1 window, 14/159 (8.8 %) expose all 42, 13/159 (8.2 %) have a conn-shaped page+1, and the joint
+(run>=3 + agreeing base vote) is 22/159 = 13.8 % [9.3-20.1] vs 19/120 = 15.8 % same-guest. The 0.5-280 MB delta
+claim above does not reproduce under the warm groom. See §6 and `tf_findings.md` §2.
+
 ### 2.2 Reclaim — zero-oracle, resolved
 * Split spray (>=64 OPENs/target, re-leak every 8, per-target verdict): **all-three 0/15**; A alone 7/15,
   A+S 1/15, S alone 1/15, none 6/15 (`zg_v2n15b.log:23`, `zg_v2n15b.json`).
@@ -353,8 +360,9 @@ Current best scripts (one-line roles):
 * `hard_inst2.py` — single-store/oops, owner-slot free, conn landing, mid-page vote; `veh2_delve.py` — M1..M5.
 * `zg_zero_oracle.py` — zero-oracle gates V1/V2/V3; `pr_sable.py`, `pd_nova.py`, `rate_kestrel.py` — page-hunt
   rates; `fin_quill.py` — pinning ladder + chain.
-* `xvm_rate.py` + `lab/xvm_drive.sh` — cross-VM page-hunt harness, **run 2026-11-28: 0/160** (`xvm_report.json`,
-  `xvm_runs.log`); `lab/xvm_drive.sh` drives client inst-3 -> server inst-4.
+* `xvm_rate.py` + `lab/xvm_drive.sh` — cross-VM page-hunt harness: first run 2026-11-28 gave 0/160
+  (`xvm_report.json`, `xvm_runs.log`, pre=48 no warm), **superseded** by the warm=100 N=159 run at 13.8 % joint
+  (`tf_e2e_runs/xvm_cross.json`); `lab/xvm_drive.sh` drives client inst-3 -> server inst-4.
 * `probe_bigwin.py` — arm/replay with an arbitrary `sl_datalen` (proves the 4096 hard cap; datalen=16384 -> `#PF`).
 * `probe_carve.py` — page-cache burn + session drain + dual-cache alignment, measures
   `gi_page - slot_page` with kcore (0 hits; also the robust `dm_find_session` physmap scan).
@@ -417,9 +425,9 @@ Open routes, in decreasing order of promise:
 **Done in this phase**: dedicated zero-oracle slide hunt (§2.3, 7/7 completed runs, two agreeing pass-1 windows);
 **non-destructive discovery** (§2.3.1, page law + fill/guard/sacrifice + seqid fix, 8/8 safe victim pages, 10/10
 clean hardened boots vs 0/3 reference); the OOB window is hard-capped at `PAGE_SIZE` (§2.4.1, live `#PF` at
-`datalen=16384`); consecutive order-0 allocations are never adjacent (§2.4.3: 0/6 unpinned, 0/5 pinned); cross-VM
-page hunt 0/160 and the 45% pinning rate is a per-boot lottery (§2.1); adaptive single-OPEN reclaim 15/15
-(`zo2_v1b15.log`).
+`datalen=16384`); consecutive order-0 allocations are never adjacent (§2.4.3: 0/6 unpinned, 0/5 pinned); the old
+cross-VM page hunt 0/160 (pre=48, no warm) is **superseded** by the warm=100 N=159 measurement below; the 45%
+pinning rate is a per-boot lottery (§2.1); adaptive single-OPEN reclaim 15/15 (`zo2_v1b15.log`).
 
 **Task-force close-out (2026-11-28, six axes).** The missing address source was found and measured: the OOB
 replay leaks 0x59 bytes of the *slot page* itself, and the successor `cr_group_info` records in it are absolute
@@ -430,7 +438,12 @@ window starting at reply offset 80 (`experiments/tf_inpage_findings.md`, `tf_fin
 returns 11002/10076 in live runs (§1.4). The callback end-game that turns `conn@P` into `call_usermodehelper_exec_work`
 is designed and model-checked (2368 assertions, `tf_callback_findings.md` §), but has **never been reached live**.
 
-What still blocks remote-only root is the **KASLR slide**, not the address: across 78 dedicated page+1 victims
+The page+1 co-localisation itself **survives cross-VM** under the same 1 vCPU harness (xvm_rate, pre=48,
+warm=100): 32/159 victims (20.1 %) expose >=1 live GI in page+1, 14/159 (8.8 %) expose all 42, 13/159 (8.2 %)
+have a conn-shaped page+1, and the joint (run>=3 + agreeing base vote) is 22/159 = 13.8 % [9.3-20.1] cross-VM vs
+19/120 = 15.8 % [10.4-23.4] same-guest and 9.5 % single-VM (N=200). The older 0/160 came from a pre=48 harness
+without warm-up and is retired; `vote2_w` is a win_base vote, not the KASLR slide. What still blocks remote-only
+root is the **KASLR slide**, not the address or the adjacency: across 78 dedicated page+1 victims
 (18 same-guest TF-2b + 60 cross-VM E2E), exactly **one** window carried kernel-text words (`e2e_01`:
 `_text=0xffffffff99a00000`, hits=14, truth `0x18a00000` — exact); the other 77 had `page1_bytes` 89..2297 but
 0 text words (heap pointers only), and on d2 kcore confirmed the absence (`blob_page1_eq=1`,
