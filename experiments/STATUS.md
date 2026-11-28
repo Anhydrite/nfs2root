@@ -9,6 +9,18 @@ Two end-game drivers, different oracle classes: `chain_fable.py` reads `/proc/kc
 preflight, post state); `watch_agent.py` takes **only the KASLR slide** from outside, everything else from the
 4096-byte OOB read. Only the latter is "one oracle value".
 
+## 0. ROOT — remote-only, 2026-11-28 **[M]**
+
+`experiments/tf2_endgame2.py` obtains **`uid=0 gid=0 CapEff=000001ffffffffff`** through the nfsd NFSv4.1 OOB
+slot chain, with `TF_KC=0` (no `/proc/kcore`, no `/proc/kallsyms` decision) and the KASLR slide voted from the
+wire (`tf2_slide.vote`, r3x3).  Trigger: `close(X)` → `svc_delete_xprt` → `call_xpt_users` →
+`call_usermodehelper_exec_work` → `/bin/sh -c /srv/nfs/shared/x` (writes `/srv/nfs/shared/p` and `/tmp/p`).
+Runs: **i34** remote-only ROOT in 11 s (slide `0x3ac00000`, 48 hits / second 16, slide victim 3 of 4);
+**i33** ROOT with the same remote slide phase (slide = truth `0x3ac00000`, 12 hits); **i30** ROOT with the
+slide forced from truth (chain reference).  Details: `tf2_endgame_findings.md` §9.  Two root causes fixed
+there: the T chunk was a `cl_name` whose march-client alias made `EXCHANGE_ID` free it (now `cl_nii_domain`),
+and a `group_info` cannot carry a payload because `svcauth_unix_accept()` calls `groups_sort()`.
+
 ## 1. WHAT IS PROVEN
 
 ### 1.1 Slot OOB geometry [M]
