@@ -1,0 +1,537 @@
+{
+ "attempt": 5,
+ "ts": "2026-11-28T22:10:24",
+ "host": "10.0.3.50:2049",
+ "until": "p4",
+ "slide_mode": "null",
+ "slide_conns": 48,
+ "fill": 256,
+ "slide_victims": 40,
+ "rc": 1,
+ "gates": [
+  {
+   "gate": "P0",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P5",
+   "ok": true,
+   "secs": 1.79,
+   "why": ""
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.22,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": true,
+   "secs": 1.09,
+   "why": ""
+  },
+  {
+   "gate": "P3",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P4",
+   "ok": false,
+   "secs": 0.05,
+   "why": "returned None"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.21,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": true,
+   "secs": 0.18,
+   "why": ""
+  },
+  {
+   "gate": "P3",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P4",
+   "ok": true,
+   "secs": 0.21,
+   "why": ""
+  }
+ ],
+ "first_fail": "P4",
+ "phases": {
+  "0": {
+   "clid": "b1500b6b2047d5d1",
+   "carrier": "b1500b6b2047d5d1e500000000000000",
+   "cached": 100,
+   "maxreqs": 4,
+   "reclaim_complete": 0
+  },
+  "5": {
+   "slide": "0x25a00000",
+   "profile": "default",
+   "pass_used": 1,
+   "accepts": 2,
+   "windows": 2,
+   "victims": 4,
+   "best_hits": 29,
+   "second": 5,
+   "fill": 0,
+   "sacrifices": 4,
+   "filler_marks": 0,
+   "arms_ok": 10,
+   "arms_fail": 1
+  },
+  "1": {
+   "sid": "b1500b6b2047d5d1fb00000000000000",
+   "ident": "v005",
+   "gid_base": 66126080,
+   "uid_base": 4242,
+   "primed": 42,
+   "pairs": 41,
+   "marks": 252,
+   "probes": 10332,
+   "bad": 0
+  },
+  "2": {
+   "w": 1,
+   "t": 33,
+   "base": "0xffff9b8e83392707",
+   "succ_off": 1728,
+   "slot_page": "0xffff9b8e83392000",
+   "votes": 12,
+   "vote_records": 12,
+   "records_above": 23,
+   "tried": 2,
+   "labelled": 30
+  },
+  "3": {
+   "succ_off": 1728,
+   "kept": true,
+   "wide": true
+  },
+  "4": {
+   "page": "0xffff9b8e83393000",
+   "run": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "gidx": [
+    19,
+    40,
+    15
+   ],
+   "A": "0xffff9b8e83393000",
+   "census": {
+    "group_info": 28
+   },
+   "pred_records": 23,
+   "pred_pairs": 12,
+   "pred_run": 11,
+   "negative_control": true,
+   "base_vote": true
+  }
+ },
+ "counters": {
+  "marks": 252,
+  "probes": 10332,
+  "arms": 35,
+  "arms_ok": 17,
+  "arms_fail": 1,
+  "stores_ok": 492,
+  "stores_10076": 0,
+  "prime_fail": 0,
+  "reprime_fail": 0,
+  "fill": 0,
+  "sacrifices": 6,
+  "sacrifice_fail": 0,
+  "filler_marks": 0,
+  "mapped": 156
+ },
+ "page_audits": [
+  {
+   "sid": "b1500b6b2047d5d1e800000000000000",
+   "slots": 42,
+   "pairs": 35,
+   "tail": 7,
+   "veto": 7,
+   "ambiguous": 0,
+   "tail_writers": [
+    17,
+    20,
+    36,
+    38,
+    39,
+    40,
+    41
+   ],
+   "veto_writers": [
+    17,
+    20,
+    36,
+    38,
+    39,
+    40,
+    41
+   ],
+   "bad": 7,
+   "ok": false
+  },
+  {
+   "sid": "b1500b6b2047d5d1eb00000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    38
+   ],
+   "veto_writers": [
+    38
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2047d5d1ee00000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    3
+   ],
+   "veto_writers": [
+    3
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2047d5d1f100000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    40
+   ],
+   "veto_writers": [
+    40
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2047d5d1f400000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    1
+   ],
+   "veto_writers": [
+    1
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2047d5d1fb00000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    16
+   ],
+   "veto_writers": [
+    16
+   ],
+   "bad": 0,
+   "ok": true
+  }
+ ],
+ "windows": [
+  {
+   "v": 1,
+   "w": 21,
+   "t": 38,
+   "deep": false,
+   "succ_off": 3936,
+   "page1_bytes": 4007,
+   "n_words": 0,
+   "vote": null,
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 500,
+    "text": 0,
+    "module": 0,
+    "heap": 40,
+    "zero": 265,
+    "other": 195,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 0,
+    "recs": 0
+   },
+   "slide3_agree": true,
+   "best_hits": 0,
+   "second": 0,
+   "reason": "no word in the pass-1 window",
+   "rule": "tf2_slide/r4x3",
+   "ev": [],
+   "counts": null,
+   "slide3": null,
+   "page1_vote": {
+    "accepted": false,
+    "slide": null,
+    "hits": 0,
+    "second": 0,
+    "n_words": null,
+    "reason": "no word in the pass-1 window",
+    "ev": []
+   }
+  },
+  {
+   "v": 1,
+   "w": 37,
+   "t": 4,
+   "deep": true,
+   "succ_off": 3744,
+   "page1_bytes": 3815,
+   "n_words": 0,
+   "vote": null,
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 476,
+    "text": 0,
+    "module": 0,
+    "heap": 38,
+    "zero": 253,
+    "other": 185,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 1,
+    "recs": 2
+   },
+   "slide3_agree": true,
+   "best_hits": 0,
+   "second": 0,
+   "reason": "no word in the pass-1 window",
+   "rule": "tf2_slide/r4x3",
+   "ev": [],
+   "counts": null,
+   "slide3": null,
+   "page1_vote": {
+    "accepted": false,
+    "slide": null,
+    "hits": 0,
+    "second": 0,
+    "n_words": null,
+    "reason": "no word in the pass-1 window",
+    "ev": []
+   }
+  },
+  {
+   "v": 3,
+   "w": 23,
+   "t": 40,
+   "deep": false,
+   "succ_off": 3936,
+   "page1_bytes": 4007,
+   "n_words": 29,
+   "vote": "0x25a00000",
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 500,
+    "text": 29,
+    "module": 3,
+    "heap": 65,
+    "zero": 221,
+    "other": 182,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 0,
+    "recs": 0
+   },
+   "slide3_agree": true,
+   "best_hits": 29,
+   "second": 5,
+   "reason": "accepted",
+   "rule": "tf2_slide/r4x3",
+   "ev": [
+    "tcp_prot",
+    "+0x181a4c0",
+    "+0x7983e0",
+    "tcp_prot",
+    "+0x6b5160",
+    "sock_def_readable"
+   ],
+   "counts": [
+    0,
+    29,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "slide3": "0x25a00000",
+   "page1_vote": {
+    "accepted": true,
+    "slide": "0x25a00000",
+    "hits": 29,
+    "second": 5,
+    "n_words": 29,
+    "reason": "accepted",
+    "ev": [
+     "tcp_prot",
+     "+0x181a4c0",
+     "+0x7983e0",
+     "tcp_prot",
+     "+0x6b5160",
+     "sock_def_readable"
+    ]
+   }
+  },
+  {
+   "v": 3,
+   "w": 39,
+   "t": 2,
+   "deep": true,
+   "succ_off": 3744,
+   "page1_bytes": 3815,
+   "n_words": 29,
+   "vote": "0x25a00000",
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 476,
+    "text": 29,
+    "module": 3,
+    "heap": 57,
+    "zero": 223,
+    "other": 164,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 1,
+    "recs": 2
+   },
+   "slide3_agree": true,
+   "best_hits": 29,
+   "second": 5,
+   "reason": "accepted",
+   "rule": "tf2_slide/r4x3",
+   "ev": [
+    "tcp_prot",
+    "+0x181a4c0",
+    "+0x7983e0",
+    "tcp_prot",
+    "+0x6b5160",
+    "sock_def_readable"
+   ],
+   "counts": [
+    0,
+    29,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "slide3": "0x25a00000",
+   "page1_vote": {
+    "accepted": true,
+    "slide": "0x25a00000",
+    "hits": 29,
+    "second": 5,
+    "n_words": 29,
+    "reason": "accepted",
+    "ev": [
+     "tcp_prot",
+     "+0x181a4c0",
+     "+0x7983e0",
+     "tcp_prot",
+     "+0x6b5160",
+     "sock_def_readable"
+    ]
+   }
+  }
+ ],
+ "rpc": {
+  "exchange_id": 1,
+  "create_session": 1,
+  "reclaim_complete": 1,
+  "export_fh": 1,
+  "lookup_fh": 1,
+  "bind_conn": 272,
+  "guard": 6,
+  "sacrifice": 6,
+  "sacrifice_destroy": 6,
+  "slide_session": 4,
+  "prime": 750,
+  "mark": 252,
+  "probe": 10332,
+  "disarm": 246,
+  "fillprobe": 756,
+  "arm1": 35,
+  "arm2": 35,
+  "replay": 42,
+  "disarm-wm": 6,
+  "create_victim": 2,
+  "reprime": 99,
+  "disarm-p2-reject": 16,
+  "disarm-p2g-bij": 4,
+  "disarm-p2g-shallow": 1,
+  "disarm-p2g-deep-bij": 1,
+  "groom_session": 8,
+  "disarm-p2-scan": 1
+ },
+ "elapsed": 3.9,
+ "win_off": 80,
+ "error": null,
+ "pass_": false,
+ "pin": {
+  "cpu": 0,
+  "allowed": [
+   0
+  ],
+  "count": 1,
+  "want_available": true,
+  "already": true,
+  "how": "already",
+  "before": [
+   0
+  ]
+ }
+}

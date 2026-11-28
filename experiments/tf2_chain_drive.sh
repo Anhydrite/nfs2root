@@ -53,7 +53,7 @@ for i in $(seq 1 "$N"); do
 	timeout 300 "${SSH[@]}" lab@127.0.0.1 \
 		"cd /home/lab/nfs2root/experiments && sudo -n python3 ./tf2_chain.py \
 		 10.0.3.50 2049 --attempt $i --until p4 --fill 256 \
-		 --slide-victims 40 --slide-agree 2 --victim-attempts 3 \
+		 --slide-victims 20 --slide-agree 2 --victim-attempts 25 \
 		 --until ${UNTIL} ${TRIG:+--trigger} \
 		 --json /tmp/tf2_a$i.json --jsonl /tmp/tf2_runs.jsonl \
 		 --log /tmp/tf2_a$i.log $*" > "$OUT/attempt_$i.stdout" 2>&1

@@ -212,6 +212,29 @@ Deux défauts d'outillage trouvés en chemin :
 * `--victim-attempts` doit être **25** (pas 3) : P4 ≈ 13,8 %/victime ⇒
   `1-0.862^25 ≈ 98 %` par tentative.
 
+### 7 bis. Route in-page `--inpage` (P4-free, TF-2 b9 / TF-6) — ajoutée, testée hors ligne
+
+Comme P6 exige une adresse absolue et que P4 est un tirage, le harnais porte
+aussi la route in-page, **à côté** (le chemin testé P0→P5→P1..P4 est inchangé) :
+
+* `inpage_triplets(blob, succ_off, nslots)` (fonction **pure**, aucune adresse
+  extérieure) : chaque record visible au-dessus du successeur armé expose son
+  `cr_group_info` **absolu** à `blob+0x29+0x60j` ; trois successeurs à
+  `P, P+0x40, P+0x80` (une seule passe LIFO kmalloc-64 : conn + 2 noms) donnent
+  `A/S/T` **sans** vote de base ni P4, et leurs offsets de page
+  (`0x19+0x60j → succ_off+0x60(j+1)`).
+* Test hors ligne (fenêtre synthétique, `python3` seul) : triplet retrouvé
+  `A=…9000 S=…9040 T=…9080` aux offsets `0xE40/0xEA0/0xF00` ; un gi blanchi ⇒
+  le triplet disparaît. C'est le seul contrôle possible sans VM (hôte à load
+  ~180, ssh étranglé).
+* `--inpage` enchaîne P1 → P2 → triplet et **s'arrête** sur le gate `P6-IP`
+  (il journalise `A/S/T`, l'ordre de free descendant `T,S,A` et le plan
+  `free_by_forge` → `land_fresh` → 3 × `EXCHANGE_ID` → `close(X)`).
+  Les primitives d'end-game (`free_by_forge`, `land_fresh`, `p7_reclaim`,
+  `p8_trigger`) sont **celles de zf_exploit4** et ne sont **pas** invoquées ici :
+  c'est le run de TF-B/TF-6 qui les prouve. À porter tel quel quand TF-B a un
+  root, plutôt que de ré-implémenter un free non validé.
+
 ## 8. Repro
 
 ```

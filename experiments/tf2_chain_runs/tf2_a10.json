@@ -1,0 +1,729 @@
+{
+ "attempt": 10,
+ "ts": "2026-11-28T22:11:53",
+ "host": "10.0.3.50:2049",
+ "until": "p4",
+ "slide_mode": "null",
+ "slide_conns": 48,
+ "fill": 256,
+ "slide_victims": 40,
+ "rc": 1,
+ "gates": [
+  {
+   "gate": "P0",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P5",
+   "ok": true,
+   "secs": 3.53,
+   "why": ""
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.19,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": true,
+   "secs": 6.16,
+   "why": ""
+  },
+  {
+   "gate": "P3",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P4",
+   "ok": false,
+   "secs": 0.12,
+   "why": "returned None"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.52,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": true,
+   "secs": 0.13,
+   "why": ""
+  },
+  {
+   "gate": "P3",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P4",
+   "ok": true,
+   "secs": 0.25,
+   "why": ""
+  }
+ ],
+ "first_fail": "P4",
+ "phases": {
+  "0": {
+   "clid": "b1500b6b2547d5d1",
+   "carrier": "b1500b6b2547d5d1ca01000000000000",
+   "cached": 100,
+   "maxreqs": 4,
+   "reclaim_complete": 0
+  },
+  "5": {
+   "slide": "0x25a00000",
+   "profile": "default",
+   "pass_used": 1,
+   "accepts": 2,
+   "windows": 2,
+   "victims": 7,
+   "best_hits": 4,
+   "second": 0,
+   "fill": 0,
+   "sacrifices": 7,
+   "filler_marks": 0,
+   "arms_ok": 27,
+   "arms_fail": 1
+  },
+  "1": {
+   "sid": "b1500b6b2547d5d1e901000000000000",
+   "ident": "v008",
+   "gid_base": 66322688,
+   "uid_base": 4242,
+   "primed": 42,
+   "pairs": 41,
+   "marks": 378,
+   "probes": 15498,
+   "bad": 0
+  },
+  "2": {
+   "w": 1,
+   "t": 11,
+   "base": "0xffff9b8e835b8d07",
+   "succ_off": 3264,
+   "slot_page": "0xffff9b8e835b8000",
+   "votes": 5,
+   "vote_records": 5,
+   "records_above": 7,
+   "tried": 2,
+   "labelled": 42
+  },
+  "3": {
+   "succ_off": 3264,
+   "kept": true,
+   "wide": true
+  },
+  "4": {
+   "page": "0xffff9b8e835b9000",
+   "run": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "gidx": [
+    41,
+    37,
+    25
+   ],
+   "A": "0xffff9b8e835b9540",
+   "census": {
+    "group_info": 51,
+    "conn": 1
+   },
+   "pred_records": 7,
+   "pred_pairs": 5,
+   "pred_run": 27,
+   "negative_control": true,
+   "base_vote": true
+  }
+ },
+ "counters": {
+  "marks": 378,
+  "probes": 15498,
+  "arms": 51,
+  "arms_ok": 33,
+  "arms_fail": 1,
+  "stores_ok": 747,
+  "stores_10076": 0,
+  "prime_fail": 0,
+  "reprime_fail": 0,
+  "fill": 0,
+  "sacrifices": 9,
+  "sacrifice_fail": 0,
+  "filler_marks": 0,
+  "mapped": 294
+ },
+ "page_audits": [
+  {
+   "sid": "b1500b6b2547d5d1cd01000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    32
+   ],
+   "veto_writers": [
+    32
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2547d5d1d001000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    28
+   ],
+   "veto_writers": [
+    28
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2547d5d1d301000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    5
+   ],
+   "veto_writers": [
+    5
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2547d5d1d601000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    8
+   ],
+   "veto_writers": [
+    8
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2547d5d1d901000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    22
+   ],
+   "veto_writers": [
+    22
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2547d5d1dc01000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    22
+   ],
+   "veto_writers": [
+    22
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2547d5d1df01000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    17
+   ],
+   "veto_writers": [
+    17
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2547d5d1e201000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    1
+   ],
+   "veto_writers": [
+    1
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b1500b6b2547d5d1e901000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    25
+   ],
+   "veto_writers": [
+    25
+   ],
+   "bad": 0,
+   "ok": true
+  }
+ ],
+ "windows": [
+  {
+   "v": 3,
+   "w": 25,
+   "t": 8,
+   "deep": false,
+   "succ_off": 3936,
+   "page1_bytes": 4007,
+   "n_words": 0,
+   "vote": null,
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 500,
+    "text": 0,
+    "module": 0,
+    "heap": 0,
+    "zero": 499,
+    "other": 1,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 0,
+    "recs": 0
+   },
+   "slide3_agree": true,
+   "best_hits": 0,
+   "second": 0,
+   "reason": "no word in the pass-1 window",
+   "rule": "tf2_slide/r4x3",
+   "ev": [],
+   "counts": null,
+   "slide3": null,
+   "page1_vote": {
+    "accepted": false,
+    "slide": null,
+    "hits": 0,
+    "second": 0,
+    "n_words": null,
+    "reason": "no word in the pass-1 window",
+    "ev": []
+   }
+  },
+  {
+   "v": 3,
+   "w": 9,
+   "t": 4,
+   "deep": true,
+   "succ_off": 3744,
+   "page1_bytes": 3815,
+   "n_words": 0,
+   "vote": null,
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 476,
+    "text": 0,
+    "module": 0,
+    "heap": 0,
+    "zero": 476,
+    "other": 0,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 1,
+    "recs": 2
+   },
+   "slide3_agree": true,
+   "best_hits": 0,
+   "second": 0,
+   "reason": "no word in the pass-1 window",
+   "rule": "tf2_slide/r4x3",
+   "ev": [],
+   "counts": null,
+   "slide3": null,
+   "page1_vote": {
+    "accepted": false,
+    "slide": null,
+    "hits": 0,
+    "second": 0,
+    "n_words": null,
+    "reason": "no word in the pass-1 window",
+    "ev": []
+   }
+  },
+  {
+   "v": 4,
+   "w": 29,
+   "t": 22,
+   "deep": false,
+   "succ_off": 3936,
+   "page1_bytes": 4007,
+   "n_words": 0,
+   "vote": null,
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 500,
+    "text": 0,
+    "module": 0,
+    "heap": 28,
+    "zero": 171,
+    "other": 301,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 0,
+    "recs": 0
+   },
+   "slide3_agree": true,
+   "best_hits": 0,
+   "second": 0,
+   "reason": "no word in the pass-1 window",
+   "rule": "tf2_slide/r4x3",
+   "ev": [],
+   "counts": null,
+   "slide3": null,
+   "page1_vote": {
+    "accepted": false,
+    "slide": null,
+    "hits": 0,
+    "second": 0,
+    "n_words": null,
+    "reason": "no word in the pass-1 window",
+    "ev": []
+   }
+  },
+  {
+   "v": 4,
+   "w": 23,
+   "t": 18,
+   "deep": true,
+   "succ_off": 3744,
+   "page1_bytes": 3815,
+   "n_words": 0,
+   "vote": null,
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 476,
+    "text": 0,
+    "module": 0,
+    "heap": 0,
+    "zero": 469,
+    "other": 7,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 1,
+    "recs": 2
+   },
+   "slide3_agree": true,
+   "best_hits": 0,
+   "second": 0,
+   "reason": "no word in the pass-1 window",
+   "rule": "tf2_slide/r4x3",
+   "ev": [],
+   "counts": null,
+   "slide3": null,
+   "page1_vote": {
+    "accepted": false,
+    "slide": null,
+    "hits": 0,
+    "second": 0,
+    "n_words": null,
+    "reason": "no word in the pass-1 window",
+    "ev": []
+   }
+  },
+  {
+   "v": 5,
+   "w": 29,
+   "t": 22,
+   "deep": false,
+   "succ_off": 3936,
+   "page1_bytes": 4007,
+   "n_words": 0,
+   "vote": null,
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 500,
+    "text": 0,
+    "module": 0,
+    "heap": 0,
+    "zero": 500,
+    "other": 0,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 0,
+    "recs": 0
+   },
+   "slide3_agree": true,
+   "best_hits": 0,
+   "second": 0,
+   "reason": "no word in the pass-1 window",
+   "rule": "tf2_slide/r4x3",
+   "ev": [],
+   "counts": null,
+   "slide3": null,
+   "page1_vote": {
+    "accepted": false,
+    "slide": null,
+    "hits": 0,
+    "second": 0,
+    "n_words": null,
+    "reason": "no word in the pass-1 window",
+    "ev": []
+   }
+  },
+  {
+   "v": 5,
+   "w": 23,
+   "t": 18,
+   "deep": true,
+   "succ_off": 3744,
+   "page1_bytes": 3815,
+   "n_words": 0,
+   "vote": null,
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 476,
+    "text": 0,
+    "module": 0,
+    "heap": 0,
+    "zero": 476,
+    "other": 0,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 1,
+    "recs": 2
+   },
+   "slide3_agree": true,
+   "best_hits": 0,
+   "second": 0,
+   "reason": "no word in the pass-1 window",
+   "rule": "tf2_slide/r4x3",
+   "ev": [],
+   "counts": null,
+   "slide3": null,
+   "page1_vote": {
+    "accepted": false,
+    "slide": null,
+    "hits": 0,
+    "second": 0,
+    "n_words": null,
+    "reason": "no word in the pass-1 window",
+    "ev": []
+   }
+  },
+  {
+   "v": 6,
+   "w": 34,
+   "t": 17,
+   "deep": false,
+   "succ_off": 3936,
+   "page1_bytes": 4007,
+   "n_words": 4,
+   "vote": "0x25a00000",
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 500,
+    "text": 4,
+    "module": 0,
+    "heap": 17,
+    "zero": 392,
+    "other": 87,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 0,
+    "recs": 0
+   },
+   "slide3_agree": true,
+   "best_hits": 4,
+   "second": 0,
+   "reason": "accepted",
+   "rule": "tf2_slide/r4x3",
+   "ev": [
+    "+0x181a4c0",
+    "+0x181a4c0",
+    "+0x181a4c0",
+    "+0x181a4c0"
+   ],
+   "counts": [
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "slide3": "0x25a00000",
+   "page1_vote": {
+    "accepted": true,
+    "slide": "0x25a00000",
+    "hits": 4,
+    "second": 0,
+    "n_words": 4,
+    "reason": "accepted",
+    "ev": [
+     "+0x181a4c0",
+     "+0x181a4c0",
+     "+0x181a4c0",
+     "+0x181a4c0"
+    ]
+   }
+  },
+  {
+   "v": 6,
+   "w": 18,
+   "t": 13,
+   "deep": true,
+   "succ_off": 3744,
+   "page1_bytes": 3815,
+   "n_words": 4,
+   "vote": "0x25a00000",
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 476,
+    "text": 4,
+    "module": 0,
+    "heap": 17,
+    "zero": 368,
+    "other": 87,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 1,
+    "recs": 2
+   },
+   "slide3_agree": true,
+   "best_hits": 4,
+   "second": 0,
+   "reason": "accepted",
+   "rule": "tf2_slide/r4x3",
+   "ev": [
+    "+0x181a4c0",
+    "+0x181a4c0",
+    "+0x181a4c0",
+    "+0x181a4c0"
+   ],
+   "counts": [
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "slide3": "0x25a00000",
+   "page1_vote": {
+    "accepted": true,
+    "slide": "0x25a00000",
+    "hits": 4,
+    "second": 0,
+    "n_words": 4,
+    "reason": "accepted",
+    "ev": [
+     "+0x181a4c0",
+     "+0x181a4c0",
+     "+0x181a4c0",
+     "+0x181a4c0"
+    ]
+   }
+  }
+ ],
+ "rpc": {
+  "exchange_id": 1,
+  "create_session": 1,
+  "reclaim_complete": 1,
+  "export_fh": 1,
+  "lookup_fh": 1,
+  "bind_conn": 368,
+  "guard": 9,
+  "sacrifice": 9,
+  "sacrifice_destroy": 9,
+  "slide_session": 7,
+  "prime": 989,
+  "mark": 378,
+  "probe": 15498,
+  "disarm": 379,
+  "arm1": 51,
+  "arm2": 51,
+  "replay": 62,
+  "disarm-wm": 19,
+  "fillprobe": 1260,
+  "create_victim": 2,
+  "reprime": 99,
+  "disarm-p2-reject": 17,
+  "disarm-p2g-bij": 3,
+  "disarm-p2g-shallow": 1,
+  "disarm-p2g-deep-bij": 1,
+  "groom_session": 8
+ },
+ "elapsed": 11.1,
+ "win_off": 80,
+ "error": null,
+ "pass_": false,
+ "pin": {
+  "cpu": 0,
+  "allowed": [
+   0
+  ],
+  "count": 1,
+  "want_available": true,
+  "already": true,
+  "how": "already",
+  "before": [
+   0
+  ]
+ }
+}

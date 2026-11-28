@@ -1,0 +1,172 @@
+[shim] zf_exploit3 wire parsers replaced with big-endian versions (chain2.d32 is LE); kernel-struct reads keep d32
+   0.20s [J] {"arm_ot": "0xf00", "boot": "rD", "fill": 256, "force": "", "guard": false, "host": "10.0.3.50", "jsonl": "/home/lab/nfs2root/experiments/tf2_page1_rD.jsonl", "kc": true, "kind": "env", "mode": "rate", "nconn": 64, "ncs": 0, "nfsd4_conn_lost": "0xffffffffc07f0e10", "port": 2049, "prime": "null", "sac": false, "slide_truth": "0x3a200000", "t": 0.203, "text": "0xffffffffbb200000", "trace": false, "victims": 40, "warm": 48}
+   0.23s    0.0s [F] kmalloc-96 fill: 256 x 42-slot session(s) in 0.02s (256 filler session(s) live) -- before the page+1 victims
+   0.38s [J] {"boot": "rD", "kind": "warm", "mode": "rate", "seconds": 0.15, "sessions": 48, "t": 0.379}
+   0.38s [J] {"boot": "rD", "errs": ["early 0: TypeError(\"can't concat NoneType to bytes\")"], "kind": "early_conns", "made": 0, "mode": "rate", "t": 0.384}
+   0.39s    0.2s [D] mark w=0 -> succ 34 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.39s    0.2s [D] mark w=1 -> succ 30 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.40s    0.2s [D] mark w=2 -> succ 5 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.40s    0.2s [D] mark w=3 -> succ 0 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.40s    0.2s [D] mark w=4 -> succ 16 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.40s    0.2s [D] mark w=5 -> succ 24 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.41s    0.2s [D] mark w=6 -> succ 1 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.41s    0.2s [D] mark w=7 -> succ 33 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.41s    0.2s [D] mark w=8 -> succ 12 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.42s    0.2s [D] mark w=9 -> succ 29 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.42s    0.2s [D] mark w=10 -> succ 13 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.42s    0.2s [D] mark w=11 -> succ 2 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.42s    0.2s [D] mark w=12 -> succ 3 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.43s    0.2s [D] mark w=13 -> succ 35 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.43s    0.2s [D] mark w=14 -> succ 25 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.43s    0.2s [D] mark w=15 -> succ 28 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.43s    0.2s [D] mark w=16 -> succ 18 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.44s    0.2s [D] mark w=17 -> succ 23 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.44s    0.2s [D] mark w=18 -> succ 21 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.44s    0.2s [D] mark w=19 -> succ 26 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.44s    0.2s [D] mark w=20 -> succ 37 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.45s    0.2s [D] mark w=21 -> succ 38 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.45s    0.2s [D] mark w=22 -> succ 19 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.45s    0.2s [D] mark w=23 -> succ 20 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.45s    0.3s [D] mark w=24 -> succ 36 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.45s    0.3s [D] mark w=25 -> succ 8 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.46s    0.3s [D] mark w=26 -> succ 14 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.46s    0.3s [D] mark w=27 -> succ 6 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.46s    0.3s [D] mark w=28 -> succ 11 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.46s    0.3s [D] mark w=29 -> succ 17 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.47s    0.3s [D] mark w=30 -> succ 32 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.47s    0.3s [D] mark w=31 -> succ 22 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.47s    0.3s [D] mark w=32 -> succ 7 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.47s    0.3s [D] mark w=33 -> succ 10 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.48s    0.3s [D] w=34: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.48s    0.3s [D] mark w=35 -> succ 9 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.48s    0.3s [D] mark w=36 -> succ 4 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.49s    0.3s [D] w=37: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.49s    0.3s [D] mark w=38 -> succ 27 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.49s    0.3s [D] w=39: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.50s    0.3s [D] w=40: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.50s    0.3s [D] w=41: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.50s [M] 0->34: 0 record(s), broken grid
+   0.50s [J] {"anchor_idx": 30, "anchor_off": "0xae0", "boot": "rD", "complete": false, "kind": "wire_map", "mapped": 28, "mode": "rate", "records": 12, "t": 0.503, "why": "28/42 mapped"}
+   0.51s [J] {"anchor_idx": 5, "anchor_off": "0x6c0", "boot": "rD", "complete": false, "kind": "wire_map", "mapped": 28, "mode": "rate", "records": 23, "t": 0.506, "why": "28/42 mapped"}
+   0.51s [J] {"anchor_idx": 0, "anchor_off": "0xf00", "boot": "rD", "complete": false, "kind": "wire_map", "mapped": 11, "mode": "rate", "records": 1, "t": 0.509, "why": "11/42 mapped"}
+   0.51s [J] {"boot": "rD", "k": 0, "kind": "victim_skip", "mode": "rate", "t": 0.513, "why": "arm of pair 0->34 was not stored (11002/REPLAY_CACHE / 11002/REPLAY_CACHE)"}
+   0.52s [J] {"boot": "rD", "errs": ["early 0: TypeError(\"can't concat NoneType to bytes\")"], "kind": "early_conns", "made": 0, "mode": "rate", "t": 0.521}
+   0.53s    0.3s [D] mark w=0 -> succ 26 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.53s    0.3s [D] mark w=1 -> succ 5 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.53s    0.3s [D] mark w=2 -> succ 22 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.54s    0.3s [D] mark w=3 -> succ 6 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.54s    0.3s [D] mark w=4 -> succ 37 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.54s    0.3s [D] mark w=5 -> succ 38 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.54s    0.3s [D] mark w=6 -> succ 28 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.55s    0.3s [D] mark w=7 -> succ 18 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.55s    0.3s [D] mark w=8 -> succ 21 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.55s    0.3s [D] mark w=9 -> succ 11 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.55s    0.4s [D] mark w=10 -> succ 16 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.55s    0.4s [D] mark w=11 -> succ 14 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.56s    0.4s [D] mark w=12 -> succ 19 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.56s    0.4s [D] mark w=13 -> succ 30 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.56s    0.4s [D] mark w=14 -> succ 31 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.56s    0.4s [D] mark w=15 -> succ 12 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.56s    0.4s [D] mark w=16 -> succ 13 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.57s    0.4s [D] mark w=17 -> succ 29 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.57s    0.4s [D] mark w=18 -> succ 1 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.57s    0.4s [D] mark w=19 -> succ 7 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.57s    0.4s [D] w=20: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.58s    0.4s [D] mark w=21 -> succ 4 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.58s    0.4s [D] mark w=22 -> succ 10 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.58s    0.4s [D] mark w=23 -> succ 25 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.58s    0.4s [D] mark w=24 -> succ 15 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.59s    0.4s [D] mark w=25 -> succ 0 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.59s    0.4s [D] mark w=26 -> succ 3 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.59s    0.4s [D] mark w=27 -> succ 33 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.59s    0.4s [D] mark w=28 -> succ 2 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.59s    0.4s [D] mark w=29 -> succ 39 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.60s    0.4s [D] mark w=30 -> succ 34 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.60s    0.4s [D] mark w=31 -> succ 20 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.60s    0.4s [D] w=32: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.60s    0.4s [D] mark w=33 -> succ 8 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.61s    0.4s [D] mark w=34 -> succ 32 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.61s    0.4s [D] mark w=35 -> succ 27 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.61s    0.4s [D] mark w=36 -> succ 23 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.61s    0.4s [D] w=37: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.61s    0.4s [D] mark w=38 -> succ 35 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.62s    0.4s [D] mark w=39 -> succ 9 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.62s    0.4s [D] w=40: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.62s    0.4s [D] w=41: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.62s [J] {"anchor_idx": 26, "anchor_off": "0xb40", "boot": "rD", "complete": false, "kind": "wire_map", "mapped": 16, "mode": "rate", "records": 11, "t": 0.625, "why": "16/42 mapped"}
+   0.63s [J] {"anchor_idx": 5, "anchor_off": "0xc60", "boot": "rD", "complete": false, "kind": "wire_map", "mapped": 16, "mode": "rate", "records": 8, "t": 0.627, "why": "16/42 mapped"}
+   0.63s [J] {"anchor_idx": 22, "anchor_off": "0xd20", "boot": "rD", "complete": false, "kind": "wire_map", "mapped": 16, "mode": "rate", "records": 6, "t": 0.629, "why": "16/42 mapped"}
+   0.63s [J] {"anchor_idx": 6, "anchor_off": "0xc00", "boot": "rD", "complete": false, "kind": "wire_map", "mapped": 16, "mode": "rate", "records": 9, "t": 0.631, "why": "16/42 mapped"}
+   0.63s [J] {"anchor_t": 32, "anchor_w": 34, "base_before": null, "boot": "rD", "k": 1, "kind": "groom", "mode": "rate", "page1_bytes": 4007, "page1_off": 89, "pairs": 37, "sid": "72500b6bb96e36e8da02000000000000", "t": 0.634}
+   0.76s [J] {"base": null, "base_cands": {}, "base_votes": 0, "boot": "rD", "cb": null, "cb_set": [], "errs": ["early 0: TypeError(\"can't concat NoneType to bytes\")"], "k": 1, "kind": "p1", "kinds": {"other": 62}, "mode": "rate", "n_conn": 0, "n_socks": 64, "p1_head": "0a0003320a00030181e4d80b0801f2e402000600000000000000000000000000c0eae4c2de88ffffe034a3bcffffffffc0a4a1bcffffffff0000000000000000", "p1_q0": ["0x103000a3203000a", "0xe4f201080bd8e481", "0x60002", "0x0", "0xffff88dec2e4eac0", "0xffffffffbca334e0", "0xffffffffbca1a4c0", "0x0"], "pers_ok": 0, "run": 0, "sid": "72500b6bb96e36e8da02000000000000", "singleton": 0, "slide": "0x3a200000", "slide_exact": true, "slide_hits": 48, "slide_reason": "vote_p1", "t": 0.759, "text_words": 64, "triple": null}
+   0.76s [J] {"boot": "rD", "close_s": 0.0, "destroy": 0, "destroy_s": 0.0, "disarm_s": 0.0, "kind": "cleanup", "left_armed": 0, "mode": "rate", "sanitized": 42, "sid": "72500b6bb96e36e8da02000000000000", "t": 0.763}
+   0.76s [R] 2/40: conns=0 run=0 base=None triple=None text=64 slide=0x3a200000
+   0.77s [J] {"boot": "rD", "errs": ["early 0: TypeError(\"can't concat NoneType to bytes\")"], "kind": "early_conns", "made": 0, "mode": "rate", "t": 0.768}
+   0.77s    0.6s [D] mark w=0 -> succ 34 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.77s    0.6s [D] mark w=1 -> succ 39 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.78s    0.6s [D] mark w=2 -> succ 5 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.78s    0.6s [D] mark w=3 -> succ 0 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.78s    0.6s [D] mark w=4 -> succ 16 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.78s    0.6s [D] mark w=5 -> succ 24 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.79s    0.6s [D] w=6: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.79s    0.6s [D] mark w=7 -> succ 33 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.79s    0.6s [D] mark w=8 -> succ 12 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.79s    0.6s [D] mark w=9 -> succ 29 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.79s    0.6s [D] mark w=10 -> succ 13 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.80s    0.6s [D] mark w=11 -> succ 2 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.80s    0.6s [D] mark w=12 -> succ 3 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.80s    0.6s [D] mark w=13 -> succ 35 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.80s    0.6s [D] mark w=14 -> succ 25 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.81s    0.6s [D] mark w=15 -> succ 28 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.81s    0.6s [D] mark w=16 -> succ 18 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.81s    0.6s [D] mark w=17 -> succ 23 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.81s    0.6s [D] mark w=18 -> succ 21 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.81s    0.6s [D] mark w=19 -> succ 26 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.82s    0.6s [D] mark w=20 -> succ 37 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.82s    0.6s [D] mark w=21 -> succ 38 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.82s    0.6s [D] mark w=22 -> succ 19 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.82s    0.6s [D] mark w=23 -> succ 20 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.82s    0.6s [D] mark w=24 -> succ 36 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.83s    0.6s [D] mark w=25 -> succ 8 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.83s    0.6s [D] mark w=26 -> succ 14 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.83s    0.6s [D] mark w=27 -> succ 6 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.83s    0.6s [D] mark w=28 -> succ 11 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.83s    0.6s [D] mark w=29 -> succ 17 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.84s    0.6s [D] mark w=30 -> succ 32 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.84s    0.6s [D] mark w=31 -> succ 22 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.84s    0.6s [D] mark w=32 -> succ 7 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.84s    0.6s [D] mark w=33 -> succ 10 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.84s    0.6s [D] mark w=34 -> succ 40 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.84s    0.6s [D] mark w=35 -> succ 9 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.85s    0.6s [D] mark w=36 -> succ 4 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.85s    0.6s [D] mark w=37 -> succ 1 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.85s    0.6s [D] mark w=38 -> succ 27 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.85s    0.7s [D] w=39: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.86s    0.7s [D] mark w=40 -> succ 15 (10076 proven, 68 B copy); disarmed through w, next seqid on succ=0x1
+   0.86s    0.7s [D] w=41: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   0.86s [J] {"anchor_idx": 34, "anchor_off": "0x9c0", "boot": "rD", "complete": false, "kind": "wire_map", "mapped": 26, "mode": "rate", "records": 15, "t": 0.86, "why": "26/42 mapped"}
+   0.86s [M] 1->39: 0 record(s), broken grid
+   0.87s [J] {"anchor_idx": 5, "anchor_off": "0xc00", "boot": "rD", "complete": false, "kind": "wire_map", "mapped": 26, "mode": "rate", "records": 9, "t": 0.866, "why": "26/42 mapped"}
+   0.87s [J] {"anchor_idx": 0, "anchor_off": "0x960", "boot": "rD", "complete": false, "kind": "wire_map", "mapped": 26, "mode": "rate", "records": 16, "t": 0.869, "why": "26/42 mapped"}
+   0.87s [J] {"anchor_t": 6, "anchor_w": 27, "base_before": null, "boot": "rD", "k": 2, "kind": "groom", "mode": "rate", "page1_bytes": 4007, "page1_off": 89, "pairs": 39, "sid": "72500b6bb96e36e8db02000000000000", "t": 0.871}
+   0.96s [J] {"base": null, "base_cands": {}, "base_votes": 0, "boot": "rD", "cb": null, "cb_set": [], "errs": ["early 0: TypeError(\"can't concat NoneType to bytes\")"], "k": 2, "kind": "p1", "kinds": {"other": 62}, "mode": "rate", "n_conn": 0, "n_socks": 64, "p1_head": "02000000000000000000000000000000000000000000000000000000000000000300000000000000ffffffffffffffff30e34ec2de88ffff0000000000000000", "p1_q0": ["0x2", "0x0", "0x0", "0x0", "0x3", "0xffffffffffffffff", "0xffff88dec24ee330", "0x0"], "pers_ok": 0, "run": 0, "sid": "72500b6bb96e36e8db02000000000000", "singleton": 0, "slide": "0x3a200000", "slide_exact": true, "slide_hits": 20, "slide_reason": "vote_p1", "t": 0.962, "text_words": 20, "triple": null}
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/./tf2_page1.py", line 805, in main
+    rc = mode_rate(ch)
+  File "/home/lab/nfs2root/experiments/./tf2_page1.py", line 574, in mode_rate
+    cleanup(ch, v)
+  File "/home/lab/nfs2root/experiments/./tf2_page1.py", line 540, in cleanup
+    coarse = sanitize(ch, v["sid"]) if KEEP_SESS not in ("1", "yes", "true") \
+  File "/home/lab/nfs2root/experiments/./tf2_page1.py", line 498, in sanitize
+    st, _q, _t = E.store_sweep(ch, sid, k, b"", "sanitize", 0)
+  File "/home/lab/nfs2root/experiments/tf_live_endgame.py", line 428, in store_sweep
+    st = ch.cn.call([op], tag=tag, label=label)[0]
+  File "/home/lab/nfs2root/experiments/zf_exploit3.py", line 1710, in call
+    return self.t.call(compound(tag, ops), cred=cred, label=label)
+  File "/home/lab/nfs2root/experiments/zf_exploit3.py", line 1660, in call
+    return self.recv()
+  File "/home/lab/nfs2root/experiments/fin_quill.py", line 351, in recv
+    h = self.s.recv(4)
+socket.timeout: timed out
+  26.42s [J] {"boot": "rD", "error": "timeout('timed out')", "kind": "abort", "mode": "rate", "t": 26.419}
+  26.48s [J] {"boot": "rD", "kind": "done", "marks": 126, "mode": "rate", "rc": 1, "rpc": {"arm1": 15, "arm2": 15, "bind": 128, "disarm": 113, "disarm_teardown": 10, "exchange_id": 1, "fill": 256, "map0": 3, "map1": 3, "map2": 3, "map3": 3, "mark": 126, "p1": 2, "p1f": 2, "prime": 2142, "probe": 5166, "sanitize": 86, "vi_destroy": 1, "victim": 3, "warm00": 1, "warm01": 1, "warm02": 1, "warm03": 1, "warm04": 1, "warm05": 1, "warm06": 1, "warm07": 1, "warm08": 1, "warm09": 1, "warm10": 1, "warm11": 1, "warm12": 1, "warm13": 1, "warm14": 1, "warm15": 1, "warm16": 1, "warm17": 1, "warm18": 1, "warm19": 1, "warm20": 1, "warm21": 1, "warm22": 1, "warm23": 1, "warm24": 1, "warm25": 1, "warm26": 1, "warm27": 1, "warm28": 1, "warm29": 1, "warm30": 1, "warm31": 1, "warm32": 1, "warm33": 1, "warm34": 1, "warm35": 1, "warm36": 1, "warm37": 1, "warm38": 1, "warm39": 1, "warm40": 1, "warm41": 1, "warm42": 1, "warm43": 1, "warm44": 1, "warm45": 1, "warm46": 1, "warm47": 1}, "seconds": 26.2, "t": 26.421}

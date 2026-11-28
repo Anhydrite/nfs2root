@@ -222,6 +222,14 @@ transport.
 atteint **P4** (landing : page `0xffff9b8e835b9000`, run 27, A/S/T connus) sur
 ses 10 tentatives ; `0 panic`. Le harnais s'arrêtait à `--until p4` par défaut ;
 P6/P7/P8 (free/reclaim/trigger) sont la prochaine étape (`--until p8 --trigger`).
+
+Corrections portées par `tf2_chain.py` (toutes vérifiées) : **C3** fenêtre à
+`reply+80` (cause racine des `0 words`/`0 (sid,idx) mapped`), **C5b** resync
+`sl_seqid+1` (2ᵉ cause des 10063), **C2** `len(bad)==0`, **C7** ne jamais
+storer sur un successeur armé (`gi=GROUP_INFO` ⇒ `put_group_info` dans
+`nfsd4_sequence_done+0xb4`, `CR2=0xfffffe0000000008`), **C1** SafeChain,
+**C6** ancre `0xF00`, plus le cap de conns. Résultat : 735 arms OK / 0 refus,
+4 956 marks, **0 store en 10076**, **0/10 panic**, P5 21/21 fenêtres exactes.
 Le P4 rate parfois au premier essai et le retry le rattrape : ce n'est pas un
 gate dur.
 
