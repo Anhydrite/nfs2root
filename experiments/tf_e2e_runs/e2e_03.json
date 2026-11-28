@@ -1,0 +1,67 @@
+{
+ "phases": {
+  "0": {
+   "clid": "f2450b6b3b3c1dd1",
+   "carrier": "f2450b6b3b3c1dd10100000000000000",
+   "cached": 100,
+   "maxreqs": 4,
+   "reclaim_complete": 0
+  }
+ },
+ "windows": 10,
+ "rpc": {
+  "exchange_id": 1,
+  "create_session": 1,
+  "reclaim_complete": 1,
+  "export_fh": 1,
+  "lookup_fh": 1,
+  "warmup_session": 100,
+  "warmup": 4200,
+  "bind_conn": 64,
+  "slide_session": 10,
+  "prime": 420,
+  "mark": 420,
+  "probe": 17220,
+  "disarm": 168,
+  "arm1": 11,
+  "arm2": 11,
+  "replay": 10
+ },
+ "notes": [],
+ "risks": [],
+ "pass_": false,
+ "t": {
+  "p0": 3.95
+ },
+ "warmup": {
+  "sessions": 100,
+  "slots": 42,
+  "rpc": 4300,
+  "secs": 3.93,
+  "primed": 4200
+ },
+ "conns": {
+  "where": "groom",
+  "groom": 64,
+  "landing": 0,
+  "total": 64,
+  "cap": 220,
+  "left": 156
+ },
+ "error": "no dedicated slide window to vote on",
+ "elapsed": 31.7,
+ "renewals": 0,
+ "pin": {
+  "cpu": 0,
+  "allowed": [
+   0
+  ],
+  "count": 1,
+  "want_available": true,
+  "already": true,
+  "how": "already",
+  "before": [
+   0
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+[*] tf_adj_probe form=base rounds=4 fill=0 pre=0 shuttle='' anchor=0xde0 sac=0 guard=0 conns=0 slots=42
+[*] zones: DMA[1,+4095], DMA32[4096,+1044480], Normal[1048576,+262144], Movable[0,+0], Device[0,+0]
+[*] carrier=4d3a0b6b37514b111000000000000000 slab96=42 slab64=58
+[  0] sid=4d3a0b6b nsp=3(38,3,1) pre=42 ngi=42(n=0) dst=42 gic=? iu=495/512 ref=5 giP=0xffff89e94286f000:42 d=[-1258..-1258] P1=Normal/- inuse=58280/17510 conns=0 gids=0 arm=False blob_p1=None gids=None 19.24s
+[  1] sid=4d3a0b6b nsp=3(38,1,3) pre=42 ngi=42(n=0) dst=42 gic=? iu=495/512 ref=4 giP=0xffff89e94286f000:42 d=[-11044..-11044] P1=Normal/- inuse=0/0 conns=0 gids=0 arm=False blob_p1=None gids=None 0.57s
+[  2] sid=4d3a0b6b nsp=2(15,27) pre=42 ngi=42(n=0) dst=42 gic=? iu=495/512 ref=4 giP=0xffff89e94286f000:42 d=[-3940..-3940] P1=Normal/? inuse=0/20 conns=0 gids=0 arm=False blob_p1=None gids=None 0.55s
+[  3] sid=4d3a0b6b nsp=2(15,27) pre=42 ngi=42(n=0) dst=42 gic=? iu=495/512 ref=3 giP=0xffff89e94286f000:42 d=[-3940..-3940] P1=Normal/? inuse=0/20 conns=0 gids=0 arm=None blob_p1=None gids=None 0.25s
+[=] form=base N=4 gi_next>0=0 >=5=0 full=0 armed=0 blob_det=0 pnext_conns=0 20.6s

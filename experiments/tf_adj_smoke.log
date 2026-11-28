@@ -1,0 +1,14 @@
+[*] tf_adj_probe form=base rounds=3 fill=0 pre=0 shuttle='' anchor=0xde0 sac=0 guard=0 conns=0 slots=42
+[*] zones: DMA[1,+4095], DMA32[4096,+1044480], Normal[1048576,+262144], Movable[0,+0], Device[0,+0]
+[*] carrier=4d3a0b6b34514b110100000000000000 slab96=22 slab64=57
+[  0] sid=4d3a0b6b nsp=3(2,37,3) pre=42 ngi=42(n=0) giP=0xffff89e94286f000:42 d=[-5594..-5594] P1=Normal/- inuse=11832/17486 conns=0 gids=1 arm=None blob_p1=None gids=None 17.33s
+[  1] sid=4d3a0b6b nsp=4(2,8,21,11) pre=42 ngi=42(n=0) giP=0xffff89e94286f000:42 d=[-10758..-10758] P1=Normal/? inuse=7/8 conns=0 gids=0 arm=None blob_p1=None gids=None 0.07s
+[  2] sid=4d3a0b6b nsp=2(31,11) pre=42 ngi=42(n=0) giP=0xffff89e94286f000:42 d=[-11040..-11040] P1=Normal/- inuse=0/0 conns=0 gids=0 arm=None blob_p1=None gids=None 0.15s
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/tf_adj_probe.py", line 357, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/tf_adj_probe.py", line 346, in main
+    hit42 = sum(1 for x in rows if x["n_gi_next"] == x["slots"])
+  File "/home/lab/nfs2root/experiments/tf_adj_probe.py", line 346, in <genexpr>
+    hit42 = sum(1 for x in rows if x["n_gi_next"] == x["slots"])
+KeyError: 'slots'

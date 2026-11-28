@@ -1,0 +1,24 @@
+[*] tf_adj_probe form=F1_nofill N=100 fill=0 pre=0 shuttle='' anchor=0xde0 sac=0 guard=0 conns=0 align96=0 align64=0 a64gi=0 authgi=0 slots=42 gids=14
+[*] zones: DMA[1,+4095], DMA32[4096,+1044480], Normal[1048576,+262144], Movable[0,+0], Device[0,+0]
+[*] carrier=e93e0b6b49b123170100000000000000 slab96=22 slab64=56
+[  0] nsp=5(36,1,3,1,1) pre=42 ngi=42/42 nxt=0 giP=0xffff8de641e20000:1,0xffff8de641f58000:2,0xffff8de64206d000:1,0xffff8de643541000:1,0xffff8de643591000:5,0xffff8de643594000:11,0xffff8de64364c000:4,0xffff8de643750000:6,0xffff8de64375e000:3,0xffff8de644f50000:3,0xffff8de645161000:5 d=[-7050..6071] P1=Normal/- iu=0/0 conns=0 gids=1 | a96=0 a64=0 | arm=0xde0:4096/1|0x6c0:4096/1|0x60:4096/1| 20.72s
+[  1] nsp=3(7,26,9) pre=42 ngi=42/42 nxt=0 giP=0xffff8de64246c000:21,0xffff8de6434fc000:12,0xffff8de643591000:1,0xffff8de643594000:1,0xffff8de64364c000:1,0xffff8de6438b6000:2,0xffff8de643992000:4 d=[-5958..-544] P1=Normal/- iu=33496/16827 conns=0 gids=0 | a96=0 a64=0 | arm=- 0.09s
+[  2] nsp=2(33,9) pre=42 ngi=42/42 nxt=0 giP=0xffff8de64246c000:42 d=[-6851..-6851] P1=Normal/? iu=20/20 conns=0 gids=0 | a96=0 a64=0 | arm=0xde0:4096/0|0x60:4096/0| 0.15s
+[  3] nsp=2(33,9) pre=42 ngi=42/42 nxt=2 giP=0xffff8de64246c000:2,0xffff8de64344e000:40 d=[1..4067] P1=Normal/? iu=64/64 conns=2 gids=28 | a96=0 a64=0 | arm=0x6c0:4096/14| 0.13s
+[  4] nsp=2(33,9) pre=42 ngi=42/42 nxt=0 giP=0xffff8de641e35000:18,0xffff8de64344e000:24 d=[-4183..1474] P1=Normal/- iu=0/0 conns=0 gids=0 | a96=0 a64=0 | arm=0x60:4096/0| 0.19s
+[  5] nsp=2(33,9) pre=42 ngi=42/42 nxt=0 giP=0xffff8de641e35000:42 d=[-263..-263] P1=Normal/- iu=0/0 conns=0 gids=0 | a96=0 a64=0 | arm=0x6c0:4096/0|0x60:4096/0| 0.50s
+[  6] nsp=2(33,9) pre=42 ngi=42/42 nxt=0 giP=0xffff8de641e35000:6,0xffff8de641e82000:35,0xffff8de64344e000:1 d=[-1739..3918] P1=Normal/- iu=0/0 conns=0 gids=0 | a96=0 a64=0 | arm=0x60:4096/0| 0.33s
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/tf_adj_probe.py", line 509, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/tf_adj_probe.py", line 379, in main
+    primed = T.prime(nf, sid, a.slots, uid0=uid0, gid0=gid0, gids_n=NG)
+  File "/home/lab/nfs2root/experiments/tail_emp.py", line 178, in prime
+    st = seq(nf, sid, seqid, 1, i, b"", F.AUTH_UNIX)[0]
+  File "/home/lab/nfs2root/experiments/tail_emp.py", line 165, in seq
+    return nf.call(F.compound(tag, [F.sequence(sid, seqid, cachethis, slot)]),
+  File "/home/lab/nfs2root/experiments/tail_emp.py", line 100, in call
+    d = self.recv()
+  File "/home/lab/nfs2root/experiments/tail_emp.py", line 116, in recv
+    h = self.s.recv(4)
+socket.timeout: timed out

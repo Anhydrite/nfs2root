@@ -420,3 +420,22 @@ clean hardened boots vs 0/3 reference); the OOB window is hard-capped at `PAGE_S
 `datalen=16384`); consecutive order-0 allocations are never adjacent (§2.4.3: 0/6 unpinned, 0/5 pinned); cross-VM
 page hunt 0/160 and the 45% pinning rate is a per-boot lottery (§2.1); adaptive single-OPEN reclaim 15/15
 (`zo2_v1b15.log`).
+
+**Task-force close-out (2026-11-28, six axes).** The missing address source was found and measured: the OOB
+replay leaks 0x59 bytes of the *slot page* itself, and the successor `cr_group_info` records in it are absolute
+heap pointers — 40/40 identity-exact against kcore over 3 boots (0x60 anchor; 23/23 at 0x6C0), with the real
+window starting at reply offset 80 (`experiments/tf_inpage_findings.md`, `tf_findings.md` §1.1). Freeing a known
+`cr_principal` and reclaiming it with three `EXCHANGE_ID` owner names (kmalloc-64, not gated by grace) gives
+`conn@P`, `name@P+0x40`, `name@P+0x80`, verified in kcore (§1.2), and the `same_creds → groups_equal` oracle
+returns 11002/10076 in live runs (§1.4). The callback end-game that turns `conn@P` into `call_usermodehelper_exec_work`
+is designed and model-checked (2368 assertions, `tf_callback_findings.md` §), but has **never been reached live**.
+
+What still blocks remote-only root is the **KASLR slide**, not the address: across 78 dedicated page+1 victims
+(18 same-guest TF-2b + 60 cross-VM E2E), exactly **one** window carried kernel-text words (`e2e_01`:
+`_text=0xffffffff99a00000`, hits=14, truth `0x18a00000` — exact); the other 77 had `page1_bytes` 89..2297 but
+0 text words (heap pointers only), and on d2 kcore confirmed the absence (`blob_page1_eq=1`,
+`page1_text_words=0`). That is 1.3 % [0.2-6.9], incompatible with `slide_agree=2` over 10 victims. Cross-VM E2E
+therefore ends **0/6 root**, always at P5, and 5/6 attempts panic the server VM (destructive disarm) — the harness
+is not reusable as-is. Next: widen the dedicated victim budget to 50-100 (or accept one vote with hits>=10 plus an
+independent check), then P1->P4 (page hunt 13.8 %, three-free, landing). See `tf_findings.md` §5 and
+`tf_e2e_findings.md` §5.

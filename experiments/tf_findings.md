@@ -1,0 +1,161 @@
+# Task force CVE-2026-99362 — synthèse (2026-11-28)
+
+Objectif : débloquer l'E2E **100 % remote-only** (ni SSH, ni kcore/kallsyms) sur
+`5.10.0-46-cloud-amd64`. Six axes parallèles + un audit de désassemblage.
+Cible lab : LXC `nfsd` sur `10.0.3.50:2049`; instances 1 vCPU (`VM_CPUS=1`).
+Statut des preuves : **[M]** mesuré en live, **[D]** code/désassemblage,
+**[O]** offline sur données sauvegardées.
+
+---
+
+## 1. Ce qui est acquis (preuves)
+
+### 1.1 Adresse absolue de tas depuis le fil, SANS page+1 [M]
+`experiments/tf_inpage_findings.md`, 3 boots, 2 ancres :
+- ancre `0x60` : 40 successeurs, **520/520 champs exacts**, 2880/2880 octets de
+  slot exacts, **40/40 `cr_group_info` canoniques et identity-exact vs kcore**
+  (`usage=1`, `ngroups=14`, les 14 gids du slot, `uid=4242+idx`) ;
+- ancre `0x6C0` : 23 successeurs, 299/299, 23/23 ;
+- mapping : `gi` à `blob+0x29+0x60k` (`cr_uid` à `+0x21`) ; la fenêtre réelle du
+  replay commence à `reply offset 80` (calibration 2297/2297) ;
+- replay stable (2 replays identiques, 3/3).
+
+### 1.2 Free d'adresse connue + reclaim contrôlé [M]
+`tf_inpage_findings.md` (boot b9), chaque étape vérifiée kcore :
+- 3 `gi` libérés en ordre descendant par slot forgé (`cr_principal=G`) ;
+- **3 allocations suffisent** : `conn@P`, `name1@P+0x40` (64/64 o),
+  `name2@P+0x80` (64/64 o) ;
+- conn vérifié : `next==prev==xp+0x1e0` (`xp=0xffff8e00431fc000`),
+  `*(xp+0x1e0)==P+0x18`, `callback==nfsd4_conn_lost` ;
+- fermeture de la socket → `P` réellement libéré, guest sain.
+
+Leçon LIFO : quand la page du chunk libéré n'est pas le slab actif du CPU, il
+faut la réactiver (loi « 8..126 allocations ») ; pré-connecter les sockets (la
+connexion TCP vole la tête du freelist).
+
+### 1.3 Primitive de reclaim utilisable pendant la grâce [M]
+- `OPEN` ne sort jamais de la grâce sur ces conteneurs (`client tracking -22`,
+  `v4_end_grace` → EIO, n=6, >15 min).
+- **`EXCHANGE_ID` owner name = kmalloc-64 contrôlé 64 o, NUL compris**
+  (`xdr_netobj_dup → kmemdup`, `nfs4state.c:2114`), **non gaté par la grâce**.
+  C'est le spray de reclaim à utiliser.
+
+### 1.4 Oracle d'égalité à distance [M, D]
+`nfs4state.c:2374 groups_equal` (via `same_creds`/`replay_matches_cache`) :
+un slot armé avec `sl_cred.cr_group_info=G` renvoie, au replay,
+**11002** si `uid`, `gid` et `(ngroups, gids à G)` matchent, **10076** sinon.
+Contrôles corrects 5/5 sur 2 boots (vecteur, uid+1, gid+1, ngroups 7/14,
+AUTH_NULL) ; chunks reclaimés vérifiables ; **un conn est aveugle** (`G+4` =
+moitié haute d'un pointeur). Sert à vérifier un reclaim sans kcore
+(`ngroups=1` + tag au `G+8`, champs `cn_persession` morts).
+
+### 1.5 Ce que la source ferme [D]
+- Aucun encodeur NFSv4 n'émet de pointeur ; le blob caché par le bug s'arrête
+  dans l'en-tête d'op SEQUENCE (≤172 o) → **route « reply caché porteur d'une
+  adresse » fermée** (`tf_cached_reply_findings.md`, 394 assertions).
+- `free_svc_cred` inliné = 4 `kfree` + `module_put`, **aucun appel** depuis un
+  slot ; les seuls indirects sont `svc_xpt_user.callback` et `xpo_free`.
+- Le store ne quitte jamais la page du writer (0xF47..0xFAA / 0xF47..0xF9E).
+
+---
+
+## 2. La co-localisation page+1 est un artefact mono-invité [M]
+
+| montage | N | ≥1 GI en page+1 | page+1 pleine (42) |
+|---|---|---|---|
+| same-guest, nofill | 160 | 1,2 % [0,3–4,4] | 1,2 % |
+| same-guest, fill400+align96 | 360 | 7,2 % [5,0–10,4] | 1,4 % [0,6–3,2] |
+| same-guest, toutes formes | 520 | 5,4 % | 1,3 % |
+| **cross-VM (noyaux séparés), 1 vCPU** | **159** | **0** [0–2,3] | **0** |
+
+Détection sans oracle = 100 % quand la page+1 est là (ancre `0xDE0` : 35–37/42
+GI visibles ; `0x60` : 2–3 suffisent).
+
+**Correction (2026-11-28, TF-4) : `vote2` n'est pas le slide.** Dans
+`experiments/xvm_rate.py:451`, `vote2_w = any(w["agree2"] ...)` est le vote de
+**win_base** (accord de deux fenêtres sur l'adresse de base), pas la base
+KASLR. Le 28/159 ne prouve donc pas que la page+1 porte des pointeurs texte à
+distance.
+
+Le slide depuis une fenêtre page+1 est mesuré **en live** (TF-2b same-guest
+inst-3 + E2E N=6 cross-VM inst-2→inst-1) : **1 victime sur 78** produit un vote
+exact (`e2e_01` : `_text=0xffffffff99a00000`, hits=14, vérité `0x18a00000` —
+exact), les 77 autres renvoient `0 words / no kernel-text-range word` alors que
+`page1_bytes` vaut 89..2297 octets : la page+1 contient des **pointeurs tas**
+(`0xffff901c…`) mais pas de texte. Taux observé **1,3 % [0,2–6,9]** (Wilson).
+Sur d2 la calibration est validée côté kcore (`blob_page1_eq=1`,
+`page1_text_words=0`) : l'absence est réelle, pas un décalage de fenêtre.
+
+→ Deux voies distinctes :
+- end-game « page+1 » (conn + GIs dans la page+1) : **non remote-triggerable**
+  (0/159) — voie abandonnée (`tf_adjacency_findings.md`, `tf_e2e_findings.md`) ;
+- end-game **sans page+1** : adresses des chunks GI depuis la page du slot
+  (§1.1), slide depuis page+1 (1,3 %/victime → il faut 50–100 victimes dédiées,
+  ou 1 vote exact + contrôle indépendant), puis conn@P + reclaim + callback (§3).
+
+---
+
+## 3. End-game sans page+1 (TF-6) [D + M partiel]
+
+`experiments/tf_callback_findings.md`, `tf_callback.py` (2368 checks) :
+
+1. `kfree(A)` par slot forgé (`cr_principal=A`) alors que `A` est un conn vivant
+   de `xpt_users` ; `head->next` reste `A+0x18` (le ref `svc_xprt_get` de
+   `alloc_conn` fuit → le transport vit).
+2. Reclaim `A`, `A+0x40`, `A+0x80` par 3 noms `EXCHANGE_ID` de 64 o (ordre LIFO).
+3. Payload : `A+0x18/0x20=A+0x18` (auto-liens, `DEBUG_LIST` OK),
+   `A+0x28=call_usermodehelper_exec_work` (`KTEXT+0x9cdc0`), `A+0x38=0`,
+   `A+0x40=path ("/bin/sh", `KTEXT+0x10753d1`)/argv=A+0x80/envp=A+0x98/wait=2`,
+   `A+0x80=argv[] + "-c" + cmd`.
+4. `close(fd X)` → `XPT_CLOSE` → `svc_delete_xprt` → `call_xpt_users` →
+   `(*(A+0x28))(A+0x18)`.
+5. `UMH_WAIT_PROC` + commande bloquante (`sleep`) : le callback bloque dans
+   `kernel_wait`, la boucle `call_xpt_users` ne se ré-arme pas, et le helper
+   tourne même à 1 vCPU. Le helper écrit la preuve root.
+
+Audit désassemblage (`tf_source_findings.md` §8) : callback lu en `*(A+0x28)`,
+`rdi=A+0x18`, `xpt_lock` tenu ; `DEBUG_LIST` + `BUG_ON_DATA_CORRUPTION` ⇒ toute
+incohérence = `ud2`. Pas de pivot de pile dans `.text` ⇒ design mono-appel.
+Config réelle : `DEBUG_ATOMIC_SLEEP` off (pas de `__schedule_bug`),
+`INIT_ON_ALLOC=y`, `INIT_ON_FREE` off, `PREEMPT_VOLUNTARY`, pas de `slub_debug`.
+
+Prérequis prouvés : §1.1 (adresse), §1.2 (`conn@P` + 2 chunks), §1.3 (reclaim).
+
+**Verdict TF-2b live (inst-3, 21:22–21:26)** : pas de root. d1 (march, budget 1)
+a un oracle invalide (`10076/SEQ_FALSE_RETRY`, aucun verdict) ; d2/e2/e3 en mode
+end-game font **18 victimes, 0 fenêtre de slide acceptée** et abortent sur
+`no slide after N victim(s)` avant tout free/reclaim. Le maillon bloquant n'est
+donc pas le callback (§3) mais le **slide** — même gate que l'E2E cross-VM.
+
+---
+
+## 4. Impasses confirmées
+
+- Encoder un pointeur dans un reply NFSv4 (§1.5).
+- Élargir la fenêtre OOB au-delà de `PAGE_SIZE` (déjà mesuré, `#PF`).
+- Forcer la co-localisation page+1 à distance (§2).
+- Terminer `call_xpt_users` sans l'adresse du `svc_xprt` (auto-liens ⇒ boucle) ;
+  d'où la commande bloquante.
+- Pivot de pile / ROP (§3, scan `.text`).
+
+---
+
+## 5. Verdict final de la task force (2026-11-28)
+
+- **Adresse absolue de tas 100 % remote : OUI** (§1.1, 40/40 identités exactes, 3 boots).
+- **Free d'un chunk connu + reclaim contrôlé : OUI** (§1.2, [M] offline kcore) ;
+  en live une seule tentative de « march » a rendu un test invalide par seqid
+  (`10076`), donc la primitive reste [M]-offline, jamais exercée en live jusqu'au bout.
+- **Co-localisation page+1 à distance : NON** (0/159, structurel).
+- **Slide KASLR depuis page+1 : 1/78 victimes**, exact quand il sort ; trop rare
+  pour `slide_agree=2` avec 10 victimes. C'est le gate de P5 et il bloque aussi TF-2b.
+- **Root remote-only : 0/6 E2E et 0/18 victimes TF-2b.** 5/6 essais E2E tuent le
+  noyau serveur (désarmement destructif) : le harnais actuel n'est pas réutilisable
+  en l'état.
+
+Prochaine action, dans cet ordre : (1) valider la fenêtre de replay dédiée (le
+`blob_page1_eq=1` de d2 montre que `0xf60` est fiable) ; (2) monter le budget de
+victimes dédiées à 50–100 — à 1,3 %, 10 victimes sont insuffisantes — ou accepter
+1 vote avec hits≥10 + un contrôle indépendant ; (3) seulement ensuite P1→P4
+(page hunt 13,8 %, three-free, landing). La partie callback (§3) est prête et
+modélisée (2368 checks) mais n'a jamais été atteinte en live.
