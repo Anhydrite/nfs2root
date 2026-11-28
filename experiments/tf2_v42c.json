@@ -1,0 +1,705 @@
+{
+ "attempt": 0,
+ "ts": "2026-11-28T22:36:29",
+ "host": "10.0.3.50:2049",
+ "until": "p8",
+ "slide_mode": "null",
+ "slide_conns": 48,
+ "fill": 256,
+ "slide_victims": 40,
+ "rc": 1,
+ "gates": [
+  {
+   "gate": "P0",
+   "ok": true,
+   "secs": 0.01,
+   "why": ""
+  },
+  {
+   "gate": "P5",
+   "ok": true,
+   "secs": 1.24,
+   "why": ""
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.31,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": false,
+   "secs": 1.27,
+   "why": "returned False"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.42,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": true,
+   "secs": 1.32,
+   "why": ""
+  },
+  {
+   "gate": "P3",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P4",
+   "ok": false,
+   "secs": 0.17,
+   "why": "returned None"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.38,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": false,
+   "secs": 3.81,
+   "why": "returned False"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.43,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": false,
+   "secs": 3.21,
+   "why": "returned False"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.48,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": true,
+   "secs": 0.85,
+   "why": ""
+  },
+  {
+   "gate": "P3",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P4",
+   "ok": false,
+   "secs": 0.08,
+   "why": "returned None"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.2,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": false,
+   "secs": 0.81,
+   "why": "returned False"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.47,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": false,
+   "secs": 3.96,
+   "why": "returned False"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.4,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": true,
+   "secs": 1.39,
+   "why": ""
+  },
+  {
+   "gate": "P3",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P4",
+   "ok": false,
+   "secs": 0.08,
+   "why": "returned None"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.32,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": false,
+   "secs": 1.16,
+   "why": "returned False"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.21,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": false,
+   "secs": 1.22,
+   "why": "returned False"
+  },
+  {
+   "gate": "P1",
+   "ok": true,
+   "secs": 0.37,
+   "why": ""
+  },
+  {
+   "gate": "P2",
+   "ok": true,
+   "secs": 0.79,
+   "why": ""
+  },
+  {
+   "gate": "P3",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P4",
+   "ok": true,
+   "secs": 0.38,
+   "why": ""
+  },
+  {
+   "gate": "OPEN",
+   "ok": true,
+   "secs": 0.0,
+   "why": ""
+  },
+  {
+   "gate": "P6",
+   "ok": false,
+   "secs": 2.56,
+   "why": "v0: own slot 2 at page offset 0xf00 is not free-path safe (cr_group_info=0xffff9ec0833559e8 (marked or dangling)): never destroy a session with a marked slot"
+  }
+ ],
+ "first_fail": "P2",
+ "phases": {
+  "0": {
+   "clid": "b8560b6b97ff7053",
+   "carrier": "b8560b6b97ff70537100000000000000",
+   "cached": 100,
+   "maxreqs": 4,
+   "reclaim_complete": 0,
+   "open_polls": 1
+  },
+  "5": {
+   "slide": "0x21e00000",
+   "profile": "default",
+   "pass_used": 1,
+   "accepts": 2,
+   "windows": 2,
+   "victims": 2,
+   "best_hits": 15,
+   "second": 1,
+   "fill": 0,
+   "sacrifices": 2,
+   "filler_marks": 0,
+   "arms_ok": 6,
+   "arms_fail": 1
+  },
+  "1": {
+   "sid": "b8560b6b97ff7053a400000000000000",
+   "ident": "v012",
+   "gid_base": 67109120,
+   "uid_base": 4242,
+   "primed": 42,
+   "pairs": 41,
+   "marks": 546,
+   "probes": 22386,
+   "bad": 0
+  },
+  "2": {
+   "w": 2,
+   "t": 22,
+   "base": "0xffff9ec08340a7c7",
+   "succ_off": 1920,
+   "slot_page": "0xffff9ec08340a000",
+   "votes": 7,
+   "vote_records": 7,
+   "records_above": 21,
+   "tried": 3,
+   "labelled": 28
+  },
+  "3": {
+   "succ_off": 1920,
+   "kept": true,
+   "wide": true
+  },
+  "4": {
+   "page": "0xffff9ec08340b000",
+   "run": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "gidx": [
+    38,
+    39,
+    19
+   ],
+   "A": "0xffff9ec08340b100",
+   "census": {
+    "conn": 1,
+    "group_info": 30
+   },
+   "pred_records": 21,
+   "pred_pairs": 7,
+   "pred_run": 7,
+   "negative_control": true,
+   "base_vote": true
+  }
+ },
+ "counters": {
+  "marks": 588,
+  "probes": 24108,
+  "arms": 338,
+  "arms_ok": 155,
+  "arms_fail": 1,
+  "stores_ok": 1182,
+  "stores_10076": 0,
+  "prime_fail": 0,
+  "reprime_fail": 0,
+  "fill": 0,
+  "sacrifices": 14,
+  "sacrifice_fail": 0,
+  "filler_marks": 0,
+  "mapped": 530
+ },
+ "page_audits": [
+  {
+   "sid": "b8560b6b97ff70537400000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    5
+   ],
+   "veto_writers": [
+    5
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff70537700000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    24
+   ],
+   "veto_writers": [
+    24
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff70537a00000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    31
+   ],
+   "veto_writers": [
+    31
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff70537d00000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    20
+   ],
+   "veto_writers": [
+    20
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff70538400000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    30
+   ],
+   "veto_writers": [
+    30
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff70538700000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    21
+   ],
+   "veto_writers": [
+    21
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff70538a00000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    8
+   ],
+   "veto_writers": [
+    8
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff70539100000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    21
+   ],
+   "veto_writers": [
+    21
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff70539400000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    37
+   ],
+   "veto_writers": [
+    37
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff70539700000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    29
+   ],
+   "veto_writers": [
+    29
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff70539e00000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    5
+   ],
+   "veto_writers": [
+    5
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff7053a100000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    23
+   ],
+   "veto_writers": [
+    23
+   ],
+   "bad": 0,
+   "ok": true
+  },
+  {
+   "sid": "b8560b6b97ff7053a400000000000000",
+   "slots": 42,
+   "pairs": 41,
+   "tail": 1,
+   "veto": 1,
+   "ambiguous": 0,
+   "tail_writers": [
+    27
+   ],
+   "veto_writers": [
+    27
+   ],
+   "bad": 0,
+   "ok": true
+  }
+ ],
+ "windows": [
+  {
+   "v": 1,
+   "w": 11,
+   "t": 24,
+   "deep": false,
+   "succ_off": 3936,
+   "page1_bytes": 4007,
+   "n_words": 15,
+   "vote": "0x21e00000",
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 500,
+    "text": 15,
+    "module": 1,
+    "heap": 189,
+    "zero": 217,
+    "other": 78,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 0,
+    "recs": 0
+   },
+   "slide3_agree": true,
+   "best_hits": 15,
+   "second": 1,
+   "reason": "accepted",
+   "rule": "tf2_slide/r4x3",
+   "ev": [
+    "+0xe3bd20",
+    "ext4_file_operations",
+    "ext4_file_operations",
+    "ext4_file_operations",
+    "ext4_file_operations",
+    "ext4_file_operations"
+   ],
+   "counts": [
+    0,
+    15,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "slide3": "0x21e00000",
+   "page1_vote": {
+    "accepted": true,
+    "slide": "0x21e00000",
+    "hits": 15,
+    "second": 1,
+    "n_words": 15,
+    "reason": "accepted",
+    "ev": [
+     "+0xe3bd20",
+     "ext4_file_operations",
+     "ext4_file_operations",
+     "ext4_file_operations",
+     "ext4_file_operations",
+     "ext4_file_operations"
+    ]
+   }
+  },
+  {
+   "v": 1,
+   "w": 39,
+   "t": 15,
+   "deep": true,
+   "succ_off": 3744,
+   "page1_bytes": 3815,
+   "n_words": 14,
+   "vote": "0x21e00000",
+   "why": "",
+   "conns": 48,
+   "page": {
+    "total": 476,
+    "text": 14,
+    "module": 1,
+    "heap": 180,
+    "zero": 207,
+    "other": 74,
+    "gi_chunks": 0,
+    "gi_chunks_any": 0,
+    "rec_canon": 1,
+    "recs": 2
+   },
+   "slide3_agree": true,
+   "best_hits": 14,
+   "second": 1,
+   "reason": "accepted",
+   "rule": "tf2_slide/r4x3",
+   "ev": [
+    "+0xe3bd20",
+    "ext4_file_operations",
+    "ext4_file_operations",
+    "ext4_file_operations",
+    "ext4_file_operations",
+    "ext4_file_operations"
+   ],
+   "counts": [
+    0,
+    14,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "slide3": "0x21e00000",
+   "page1_vote": {
+    "accepted": true,
+    "slide": "0x21e00000",
+    "hits": 14,
+    "second": 1,
+    "n_words": 14,
+    "reason": "accepted",
+    "ev": [
+     "+0xe3bd20",
+     "ext4_file_operations",
+     "ext4_file_operations",
+     "ext4_file_operations",
+     "ext4_file_operations",
+     "ext4_file_operations"
+    ]
+   }
+  }
+ ],
+ "rpc": {
+  "exchange_id": 1,
+  "create_session": 1,
+  "reclaim_complete": 1,
+  "export_fh": 1,
+  "lookup_fh": 1,
+  "bind_conn": 96,
+  "guard": 14,
+  "sacrifice": 14,
+  "sacrifice_destroy": 14,
+  "slide_session": 2,
+  "prime": 1340,
+  "mark": 588,
+  "probe": 24108,
+  "disarm": 610,
+  "arm1": 338,
+  "arm2": 338,
+  "replay": 347,
+  "disarm-wm": 4,
+  "fillprobe": 1932,
+  "create_victim": 11,
+  "reprime": 613,
+  "disarm-p2-reject": 160,
+  "disarm-p2g-bij": 88,
+  "disarm-p2g-shallow": 24,
+  "disarm-p2g-deep-bij": 24,
+  "groom_session": 16,
+  "disarm-p2-scan": 2,
+  "open": 1,
+  "create_vehicle": 1,
+  "unmark": 42,
+  "forge": 1,
+  "verify": 1
+ },
+ "elapsed": 28.4,
+ "win_off": 80,
+ "error": null,
+ "pass_": false,
+ "pin": {
+  "cpu": 0,
+  "allowed": [
+   0
+  ],
+  "count": 1,
+  "want_available": true,
+  "already": true,
+  "how": "already",
+  "before": [
+   0
+  ]
+ }
+}

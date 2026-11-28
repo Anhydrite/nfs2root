@@ -237,3 +237,20 @@ gate dur.
 puis le run cross-VM final. TF-B travaille P6→P8 par l'autre bout (correction
 n°1, sans `vehicle_repair` qui a BUGgé dans `__slab_free`) ; TF-D a livré le
 slide et sa route conn est négative (`CONNS_WHEN=before` → `conn_any=0`).
+
+### 6.1 P6 — le véhicule de forge (2026-11-28 22:38)
+
+Trois tailles/recettes mesurées pour le véhicule de `DESTROY` qui libère A :
+- **12 slots** (défaut zf_exploit4) : 0–1 paire utilisable sur la page kmalloc-96
+  partagée ⇒ `no usable vehicle left for free-A` (0 objet à nous autour).
+- **42 slots, création nue** : 42/42 slots mais 14 paires / 19 veto et
+  `two successors share one page offset: the map is inconsistent` (page à cheval).
+- **42 slots + guard + gi_groom + sacrifice** (override `Chain5.new_vehicle`) :
+  **42/42 slots, 20 paires, 1 veto**, map cohérente, et le forge est prouvé :
+  `A slot 15 @0xf60: 7/7 fields ok`, `succ(d) LIVE at 0xea0: vérification
+  11002 + 4096 B`, `anchor below every victim`.
+Dernier échec P6 : un slot du véhicule (`slot 2 @0xf00`) a un `cr_group_info`
+non nul (« marked or dangling ») que le contrôle de free-path refuse — il faut
+soit le désarmer/le re-primer réellement, soit reconstruire le véhicule. Le
+reste du chemin (free de A → conn → reclaim) n'est donc plus qu'à un contrôle
+de sûreté de la session véhicule.
