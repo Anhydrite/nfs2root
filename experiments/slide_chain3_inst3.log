@@ -444,4 +444,10 @@
    1.8s [D] w=9: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
    1.8s [D] mark w=10 -> succ 16 (10076 proven, 68 B copy, no arm yet); disarmed through w, seqid resynced to 0x0
    1.8s [D] w=11: the mark store did not land (10076/SEQ_FALSE_RETRY): the seqid was stale or the slot is not ours
-   1.8s [D] w=12: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store ever
+   1.8s [D] w=12: no slot of this session answered 10076: the 0xF60 writer or a foreign successor -- no store everConnection to 127.0.0.1 closed by remote host.
+[drive] boot 3: NO JSON (alive=0 serial_bad=2 dmesg_bad= rc=255)
+[drive] === summary ===
+boots=3 correct=0 alive_clean=1 died=2
+  boot=1 slide=None truth=0x33a00000 correct=False alive=1 ser=0 dmesg=3 accepts=None fill=0 sac=0 fmarks=0 marks=203 pairs=79 28.14s err=timeout('timed out')
+  boot=2 slide=None truth=0x1e400000 correct=False alive=1 ser=0 dmesg=0 accepts=None fill=0 sac=0 fmarks=0 marks=73 pairs=30 26.54s err=timeout('timed out')
+  boot=3 slide=None truth=None correct=None alive=0 ser=2 dmesg=0 accepts=None fill=None sac=None fmarks=None marks=None pairs=None Nones err=no JSON (guest died or aborted before writing)
