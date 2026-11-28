@@ -422,3 +422,20 @@ est le run same-guest i34/i36/i37/i38).
 Reproduction : `./lab/xvm_drive.sh setup`, installer `/srv/nfs/shared/x` sur
 inst-1, synchroniser `experiments/*.py` sur inst-2, puis
 `python3 tf2_endgame2.py 10.0.2.2 12049 endgame` avec `TF_KC=0`.
+
+## 9.9 Reproducibilité remote-only (TF_KC=0, slide du fil)
+
+| boot | voter | slide | march | résultat |
+|---|---|---|---|---|
+| i34 | zf3 (tf2_slide absent du disque guest) | 0x3ac00000 (4 victims) | 65 | **ROOT** |
+| i35 | zf3 | 0x3ac00000 (3) | **miss 256** | rc=3 |
+| i36 | zf3 | 0x3ac00000 (2) | 1 | **ROOT** |
+| i37 | zf3 | 0x3ac00000 (2) | 11 | **ROOT** |
+| i38 | zf3 | 0x3ac00000 (2) | 1 | **ROOT** |
+| i39 | **tf2_slide** (adapter corrigé) | 0x3ac00000 (2, hits 31 / second 0) | — | **ROOT** en 7,5 s |
+
+**5/6 = 83 %** par tentative (chaque tentative 10-15 s, hors boot).  Le seul
+échec est le tirage du `march` (page non réactivée en 256 allocations), pas un
+bug ; il suffit de rejouer.  i39 valide le chemin exact d'une cible réelle où
+`tf2_slide.py` est présent (le disque guest de la preuve i34/i36-i38 ne
+contenait que `zf_exploit3.py` et utilisait son voter de secours).
