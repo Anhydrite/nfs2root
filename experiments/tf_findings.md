@@ -193,7 +193,17 @@ validé → root remote ; (3) P1→P4 (`page hunt` 13,8 %, three-free, landing) 
 (fenêtre de 4007 octets de page+1, page+1 = `struct socket/sock` avec `tcp_prot`
 et un second pointeur `.text` constant) donne, mesuré par TF-D sur inst-4 :
 **13/20 votes acceptés et exacts (65,0 % [43,3–81,9]), 0/13 faux** (vérité
-`_text=0xffffffffb7400000`, slide `0x36400000`). Le contrôle négatif TF-A sur
+`_text=0xffffffffb7400000`, slide `0x36400000`) ; agrégé sur 4 runs :
+**53/86 = 61,6 % [51,1–71,2], 0 faux**, 0,27 s/victime. L'ancre `0xF00` (et non
+`0xDE0`) est ce qui rend 4007 B de page+1 (`blob_exact=4007/4007`).
+
+Règle livrée par TF-A (`tf2_slide_findings.md`) : **`r3x3`** (≥3 hits, best ≥
+3×second), **0 faux-accept / 6167 fenêtres non-slide** (dont 371 pages slab),
+10/10 exactes sur son corpus. Par fenêtre dédiée p=10/61=16,4 % ⇒ 26 victimes
+pour 99 % d'un vote, 38 pour deux votes concordants ; la mesure TF-D
+(53/86 = 61,6 %) compte la victime comme « un vote » dès qu'une de ses fenêtres
+vote, d'où l'écart — les deux sont exactes, 0 faux. TF-C utilise 40 victimes
+et passe P5 10/10. Le contrôle négatif TF-A sur
 4 boots (4 800 fenêtres synthétiques) donne **0 accept**. Sur inst-3, TF-C passe
 P5 sur **10/10 tentatives** (2–3 fenêtres acceptées, slide `0x25a00000`) ; j'ai
 vérifié après coup `_text=0xffffffffa6a00000` → **slide exact**. Le 1/83

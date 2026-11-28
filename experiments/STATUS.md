@@ -460,12 +460,15 @@ vote), then apply correction #1, then P1->P4 (page hunt 13.8 %, three-free, land
 **TF-2 (2026-11-28 22:00-22:15): the slide is solved by the groom, the chain reaches P4.**
 The dedicated-slide window rate is a property of the groom, not of the transport: with `WARM=48 NCONN=48
 PRE=1 FILL=256 PRIME=null ARM_OT=0xF00` (4007-byte page+1 window; the page is a `struct socket/sock`
-holding `tcp_prot` and a second constant `.text` pointer), TF-D measured **13/20 accepted and exact votes
-(65.0 % [43.3-81.9]), 0/13 false** on inst-4 (truth `_text=0xffffffffb7400000`, slide `0x36400000`), and TF-A's
-4-boot synthetic negative control (4800 windows) had **0 accepts**. On inst-3 TF-C passed P5 on **10/10
-attempts** (2-3 accepted windows, slide `0x25a00000`), verified after the fact against `_text=0xffffffffa6a00000`.
+holding `tcp_prot` and a second constant `.text` pointer), TF-D measured **53/86 accepted and exact votes
+(61.6 % [51.1-71.2]), 0 false** across four runs on inst-4 (13/20 in the first; truth `_text=0xffffffffb7400000`, slide `0x36400000`), and TF-A's
+4-boot synthetic negative control (4800 windows) had **0 accepts**. TF-A's shipped rule is **r3x3** (>=3 hits,
+best >= 3x second): **0 false accepts / 6167 non-slide windows** (371 real slab pages), 10/10 exact, p=10/61=16.4 %
+per dedicated window (26 victims for 99 % of one vote, 38 for two). On inst-3 TF-C passed P5 on **10/10 attempts**
+(2-3 accepted windows, slide `0x25a00000`), verified after the fact against `_text=0xffffffffa6a00000`.
 The chain harness (non-destructive SafeChain + big-endian XDR + real `OP_RECLAIM_COMPLETE` + seqid fix +
-`len(bad)==0`) now passes P0/P5/P1/P2/P3 and **reaches P4** (landing page, A/S/T known) on all 10 attempts with
-**0 panics**; P4 sometimes misses on the first try and the retry recovers. Next: P6-P8 (`--until p8 --trigger`:
+`len(bad)==0`) passes P0/P5/P1/P2/P3 and reaches P4 in the `--until p4` campaign (8/10 attempts, retry recovers,
+**0 panics**). In the `--until p8` preflights P4 is the current gate: the page hunt is a ~13.8 % draw and the
+64-conn groom exhausts the harness's 220-conn temp budget after ~3 victims, so the retry needs a conn-budget fix. Next: P6-P8 (`--until p8 --trigger`:
 free the conn, 3 `EXCHANGE_ID` names, `close(X)`, callback), then the final cross-VM run. See `tf_findings.md` §6,
 `tf2_page1_findings.md`, `tf2_chain_findings.md`.
