@@ -1,0 +1,134 @@
+[P0] _text=0xffffffffbd000000 (the only oracle value) -> call_usermodehelper_exec_work=0xffffffffbd09cdc0  /bin/sh=0xffffffffbe0753d1
+[P0] cross-check: kallsyms says 0xffffffffbd09cdc0 (MATCH)
+[P0] cross-check: rodata at /bin/sh offset = b'/bin/sh\x00p'
+[P0] RECLAIM_COMPLETE -> 0/OK
+[P0] OPEN sanity -> 0/OK
+[v00] sid=7b9f0a6bb3210f4f3300 t=0.7s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(0) is not a slot of this session -> next writer
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [13]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=13 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=5 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 0, ours 0)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [3]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=3 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=19 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 19, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v01] sid=7b9f0a6bb3210f4f6400 t=0.9s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [1]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=1 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=28 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 28, group_infos seen 0, ours 0)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [18]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=18 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=8 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   w=3 mark=10067/CONN_NOT_BOUND -> marked slots [19]
+   arm w=3 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=19 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=11 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 11, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v02] sid=7b9f0a6bb3210f4f9500 t=1.1s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [6]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=6 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=38 ; group_infos seen 2 (ours 2) ; 76 votes
+   [!] leak-only analysis rejected: ambiguous votes {'0xffff96a442286ae7': 1, '0xffff96a442286a27': 1, '0xffff96a442286867': 2, '0xffff96a4422867a7': 2, '0xffff96a442286fa7': 1, '0xffff96a442286ee7': 1, '0xffff96a442286927': 2, '0xffff96a442286227': 2, '0xffff96a442286167': 2, '0xffff96a442286967': 1, '0xffff96a4422868a7': 1, '0xffff96a442286c67': 2, '0xffff96a442286ba7': 1, '0xffff96a442286aa7': 2, '0xffff96a4422869e7': 2, '0xffff96a4769dd527': 1, '0xffff96a4769dd467': 1, '0xffff96a4769dd167': 1, '0xffff96a4769dd0a7': 1, '0xffff96a442286d27': 2, '0xffff96a4422867e7': 1, '0xffff96a442286727': 1, '0xffff96a4422865e7': 1, '0xffff96a442286527': 2, '0xffff96a442286767': 2, '0xffff96a4422866a7': 1, '0xffff96a442286be7': 1, '0xffff96a442286b27': 2, '0xffff96a442286f27': 2, '0xffff96a442286e67': 1, '0xffff96a4422863e7': 1, '0xffff96a442286327': 1, '0xffff96a4769ddd27': 1, '0xffff96a4769ddc67': 1, '0xffff96a4422860a7': 1, '0xffff96a442286467': 1, '0xffff96a442286de7': 1, '0xffff96a4422864e7': 1, '0xffff96a442286427': 2, '0xffff96a442286fe7': 1, '0xffff96a4769ddfa7': 1, '0xffff96a4769ddee7': 1, '0xffff96a4422862e7': 2, '0xffff96a442286827': 1, '0xffff96a4422869a7': 1, '0xffff96a4422868e7': 1, '0xffff96a442286367': 2, '0xffff96a4422862a7': 1, '0xffff96a4422866e7': 2, '0xffff96a442286627': 1, '0xffff96a442286d67': 1, '0xffff96a442286ca7': 1, '0xffff96a4422861e7': 1, '0xffff96a442286127': 1, '0xffff96a442286a67': 1, '0xffff96a442286b67': 1, '0xffff96a4422863a7': 1, '0xffff96a4422870e7': 1, '0xffff96a442287027': 1}
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [9]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=9 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=14 ; group_infos seen 14 (ours 14) ; 196 votes
+   [!] leak-only analysis rejected: ambiguous votes {'0xffff96a4769de8a7': 1, '0xffff96a4769de7e7': 1, '0xffff96a4769de627': 1, '0xffff96a4769de5e7': 1, '0xffff96a4769de527': 1, '0xffff96a4769de4e7': 1, '0xffff96a4769de327': 1, '0xffff96a4769de267': 1, '0xffff96a4769de1e7': 1, '0xffff96a4769de1a7': 1, '0xffff96a4769de0e7': 1, '0xffff96a4769de0a7': 1, '0xffff96a4769de067': 1, '0xffff96a4769ddf67': 1, '0xffff96a442286be7': 4, '0xffff96a442286b27': 3, '0xffff96a442286967': 4, '0xffff96a442286927': 4, '0xffff96a442286867': 3, '0xffff96a442286827': 3, '0xffff96a442286667': 3, '0xffff96a4422865a7': 3, '0xffff96a442286527': 2, '0xffff96a4422864e7': 3, '0xffff96a442286427': 3, '0xffff96a4422863e7': 3, '0xffff96a4422863a7': 1, '0xffff96a4422862a7': 2, '0xffff96a442287127': 1, '0xffff96a442287067': 2, '0xffff96a442286ea7': 3, '0xffff96a442286e67': 2, '0xffff96a442286da7': 2, '0xffff96a442286d67': 4, '0xffff96a442286ba7': 3, '0xffff96a442286ae7': 4, '0xffff96a442286a67': 5, '0xffff96a442286a27': 3, '0xffff96a4422868e7': 5, '0xffff96a4422867e7': 2, '0xffff96a4422872a7': 2, '0xffff96a4422871e7': 3, '0xffff96a442287027': 2, '0xffff96a442286fe7': 3, '0xffff96a442286f27': 2, '0xffff96a442286ee7': 2, '0xffff96a442286d27': 6, '0xffff96a442286c67': 6, '0xffff96a442286aa7': 2, '0xffff96a4422869e7': 3, '0xffff96a4422869a7': 4, '0xffff96a4422868a7': 2, '0xffff96a4422866e7': 2, '0xffff96a442286627': 2, '0xffff96a442286567': 3, '0xffff96a4422864a7': 3, '0xffff96a442286467': 2, '0xffff96a442286327': 2, '0xffff96a442286c27': 3, '0xffff96a4422867a7': 2, '0xffff96a4422866a7': 1, '0xffff96a442287667': 2, '0xffff96a4422875a7': 1, '0xffff96a4422873e7': 1, '0xffff96a4422873a7': 3, '0xffff96a4422872e7': 2, '0xffff96a4422870e7': 2, '0xffff96a442286fa7': 1, '0xffff96a442286f67': 1, '0xffff96a442286e27': 3, '0xffff96a442286767': 2, '0xffff96a442286727': 2, '0xffff96a4422862e7': 1, '0xffff96a4422861a7': 1, '0xffff96a442287427': 1, '0xffff96a442287367': 1, '0xffff96a4422871a7': 3, '0xffff96a442287167': 1, '0xffff96a4422870a7': 4, '0xffff96a442286de7': 2, '0xffff96a442286ce7': 1, '0xffff96a442287467': 2, '0xffff96a442286ca7': 2, '0xffff96a4422865e7': 1, '0xffff96a442286367': 1, '0xffff96a4422879e7': 1, '0xffff96a442287927': 1, '0xffff96a442287767': 1, '0xffff96a442287727': 1, '0xffff96a442287627': 1, '0xffff96a442287327': 1, '0xffff96a442287227': 1}
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(2) is not a slot of this session -> next writer
+   no window: no usable writer in 3 tries
+[v03] sid=7b9f0a6bb3210f4fc600 t=1.3s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(0) is not a slot of this session -> next writer
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [6]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=6 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=28 ; group_infos seen 14 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 28, group_infos seen 14, ours 0)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [1]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=1 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=0 ; group_infos seen 13 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 13, ours 0)
+   no window: no usable writer in 3 tries
+[v04] sid=7b9f0a6bb3210f4ff700 t=1.5s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [16]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=16 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=20 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 20, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [4]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=4 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=2 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [17]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=17 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=4 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 4, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v05] sid=7b9f0a6bb3210f4f2801 t=1.7s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [13]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=13 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=0 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(1) is not a slot of this session -> next writer
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(2) is not a slot of this session -> next writer
+   no window: no usable writer in 3 tries
+[v06] sid=7b9f0a6bb3210f4f5901 t=2.0s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [5]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=5 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=32 ; group_infos seen 13 (ours 9) ; 288 votes
+   [!] leak-only analysis rejected: ambiguous votes {'0xffff96a4442f49e7': 5, '0xffff96a4442f4967': 3, '0xffff96a4442f4927': 5, '0xffff96a4442f48e7': 5, '0xffff96a4442f4867': 4, '0xffff96a4442f4827': 5, '0xffff96a4442f47a7': 5, '0xffff96a4442f4767': 3, '0xffff96a4442f4727': 4, '0xffff96a4442f5067': 3, '0xffff96a4442f4fe7': 3, '0xffff96a4442f4fa7': 3, '0xffff96a4442f4f67': 4, '0xffff96a4442f4ee7': 4, '0xffff96a4442f4ea7': 3, '0xffff96a4442f4e27': 2, '0xffff96a4442f4de7': 4, '0xffff96a4442f4da7': 5, '0xffff96a4442f1567': 3, '0xffff96a4442f14e7': 2, '0xffff96a4442f14a7': 1, '0xffff96a4442f1467': 1, '0xffff96a4442f13e7': 1, '0xffff96a4442f13a7': 1, '0xffff96a4442f1327': 1, '0xffff96a4442f12e7': 1, '0xffff96a4442f12a7': 1, '0xffff96a4442f2267': 1, '0xffff96a4442f21e7': 1, '0xffff96a4442f21a7': 1, '0xffff96a4442f2167': 1, '0xffff96a4442f20e7': 1, '0xffff96a4442f20a7': 2, '0xffff96a4442f2027': 2, '0xffff96a4442f1fe7': 1, '0xffff96a4442f1fa7': 2, '0xffff96a4442f43e7': 4, '0xffff96a4442f4367': 3, '0xffff96a4442f4327': 2, '0xffff96a4442f42e7': 3, '0xffff96a4442f4267': 1, '0xffff96a4442f4227': 3, '0xffff96a4442f41a7': 2, '0xffff96a4442f4167': 2, '0xffff96a4442f4127': 2, '0xffff96a4442f4b67': 4, '0xffff96a4442f4ae7': 5, '0xffff96a4442f4aa7': 4, '0xffff96a4442f4a67': 2, '0xffff96a4442f49a7': 2, '0xffff96a4442f48a7': 4, '0xffff96a4442f4e67': 2, '0xffff96a4442f4d67': 4, '0xffff96a4442f4ce7': 5, '0xffff96a4442f4ca7': 6, '0xffff96a4442f4c27': 4, '0xffff96a4442f4be7': 5, '0xffff96a4442f4ba7': 6, '0xffff96a4442f18e7': 2, '0xffff96a4442f1867': 2, '0xffff96a4442f1827': 1, '0xffff96a4442f17e7': 2, '0xffff96a4442f1767': 2, '0xffff96a4442f1727': 3, '0xffff96a4442f16a7': 2, '0xffff96a4442f1667': 2, '0xffff96a4442f1627': 3, '0xffff96a4442f46e7': 4, '0xffff96a4442f4667': 4, '0xffff96a4442f4627': 4, '0xffff96a4442f45e7': 4, '0xffff96a4442f4567': 3, '0xffff96a4442f4527': 3, '0xffff96a4442f44a7': 2, '0xffff96a4442f4467': 4, '0xffff96a4442f4427': 2, '0xffff96a4442f51e7': 1, '0xffff96a4442f5167': 2, '0xffff96a4442f5127': 2, '0xffff96a4442f50e7': 3, '0xffff96a4442f5027': 2, '0xffff96a4442f4f27': 3, '0xffff96a4442f17a7': 1, '0xffff96a4442f16e7': 2, '0xffff96a4442f15e7': 1, '0xffff96a4442f1527': 2, '0xffff96a4442f46a7': 4, '0xffff96a4442f45a7': 3, '0xffff96a4442f4d27': 4, '0xffff96a4442f4c67': 3, '0xffff96a4442f47e7': 3, '0xffff96a4442f4b27': 5, '0xffff96a4442f4a27': 3, '0xffff96a4442f2127': 1, '0xffff96a4442f2067': 1, '0xffff96a4442f1f67': 1, '0xffff96a4442f1ee7': 1, '0xffff96a4442f1ea7': 1, '0xffff96a4442f1e67': 1, '0xffff96a4442f43a7': 3, '0xffff96a4442f1b27': 1, '0xffff96a4442f1aa7': 1, '0xffff96a4442f1a67': 1, '0xffff96a4442f1a27': 1, '0xffff96a4442f19a7': 1, '0xffff96a4442f1967': 1, '0xffff96a4442f18a7': 1, '0xffff96a4442f50a7': 2, '0xffff96a4442f42a7': 2, '0xffff96a4442f41e7': 2, '0xffff96a4442f15a7': 1, '0xffff96a4442f51a7': 1, '0xffff96a4442f44e7': 1, '0xffff96a4442f40e7': 1}
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [0]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=0 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=0 ; group_infos seen 12 (ours 9) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 12, ours 9)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [8]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=8 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=4 ; group_infos seen 5 (ours 3) ; 12 votes
+   [!] leak-only analysis rejected: one vote 0xffff96a4442f50a7 (off 0x60) and the 0x60 grid says 0xde0
+   no window: no usable writer in 3 tries
+[v07] sid=7b9f0a6bb3210f4f8a01 t=2.4s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [11]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=11 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=34 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 34, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(1) is not a slot of this session -> next writer
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [1]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=1 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=0 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v08] sid=7b9f0a6bb3210f4fbb01 t=2.8s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [5]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=5 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=32 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 32, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [0]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=0 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=0 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [8]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=8 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=4 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 4, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v09] sid=7b9f0a6bb3210f4fec01 t=3.3s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [3]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=3 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=10 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 10, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [5]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=5 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=6 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 0, ours 0)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [11]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=11 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=2 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[run] no usable watched page in 10 victims (3.3s)

@@ -1,0 +1,14 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q3 --n 6 --leakverify 1 --json /home/lab/nfs2root/experiments/rate_kestrel_q3lv6.json
+[P0] up 0s rpc=6 carrier=39cf0a6ba9228560
+[q3] cumh=0xffffffffad69cdc0 sh=0xffffffffae6753d1
+[q3 00] bait={'ok': True, 'run': 7, 'page': '0xffff958dc4aec000'} triple={'A': '0xffff958dc4aece40', 'S': '0xffff958dc4aece80', 'T': '0xffff958dc4aecec0', 'owners': [41, 33, 8]} free={'destroy': 0, 'freed': True, 'fp_before': 'a8020000a9020000', 'fp_after': '7dc939086b005549'} hunt={'k': 1, 'singleton': False, 'err': None} spray=None consec=None norepair=None delay=None err=unsafe vehicle [(23, 'gi')] 0.0s
+[q3 01] bait={'ok': True, 'run': 3, 'page': '0xffff958dc2d01000'} triple={'A': '0xffff958dc2d01b40', 'S': '0xffff958dc2d01b80', 'T': '0xffff958dc2d01bc0', 'owners': [24, 25, 27]} free={'destroy': 0, 'freed': True, 'fp_before': 'fc040000fd040000', 'fp_after': 'fd0197cce0eb7fb6'} hunt={'k': 4, 'singleton': False, 'err': None} spray=None consec=None norepair=None delay=None err=unsafe vehicle [(22, 'gi')] 0.0s
+[q3 02] bait={'ok': True, 'run': 6, 'page': '0xffff958df6836000'} triple={'A': '0xffff958df68360c0', 'S': '0xffff958df6836100', 'T': '0xffff958df6836140', 'owners': [20, 30, 21]} free={'destroy': 0, 'freed': True, 'fp_before': '0608000007080000', 'fp_after': '3d6a143a592dfbc9'} hunt={'k': 1, 'singleton': False, 'err': None} spray=None consec=None norepair=None delay=None err=unsafe vehicle [(37, 'gi')] 0.0s
+[q3 03] bait={'ok': True, 'run': 3, 'page': '0xffff958df6836000'} triple={'A': '0xffff958df68367c0', 'S': '0xffff958df6836800', 'T': '0xffff958df6836840', 'owners': [7, 13, 16]} free={'destroy': 0, 'freed': True, 'fp_before': '920a0000930a0000', 'fp_after': 'fd0197ccd4b80336'} hunt={'k': 90, 'singleton': None, 'err': 'no conn at A'} spray=None consec=None norepair=None delay=None err=no conn at A 0.0s
+[q3 04] bait={'ok': True, 'run': 10, 'page': '0xffff958dc3c41000'} triple={'A': '0xffff958dc3c41640', 'S': '0xffff958dc3c41680', 'T': '0xffff958dc3c416c0', 'owners': [36, 9, 29]} free={'destroy': 0, 'freed': True, 'fp_before': '000f0000010f0000', 'fp_after': '3d1d530f6c6a8d49'} hunt={'k': 1, 'singleton': False, 'err': None} spray=None consec=None norepair=None delay=None err=unsafe vehicle [(3, 'gi')] 0.0s
+[q3 05] bait={'ok': True, 'run': 3, 'page': '0xffff958dc3c41000'} triple={'A': '0xffff958dc3c41180', 'S': '0xffff958dc3c411c0', 'T': '0xffff958dc3c41200', 'owners': [2, 15, 11]} free={'destroy': 0, 'freed': True, 'fp_before': '6610000067100000', 'fp_after': 'fd0197cce1ff7576'} hunt={'k': 29, 'singleton': False, 'err': None} spray=None consec=None norepair=None delay=None err=unsafe vehicle [(15, 'gi')] 0.0s
+[drive] rc=0

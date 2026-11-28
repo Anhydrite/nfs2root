@@ -1,0 +1,236 @@
+READY| spray session b60a0a6b220edb4a1600000000000000 on the pre-warmed spray xprt (4 slots, seqid 1)
+BASE| donor session b60a0a6b220edb4a1700000000000000 slots=84 primed=84 fail=0
+BASE| donor session b60a0a6b220edb4a1800000000000000 slots=84 primed=84 fail=0
+BASE| donor session b60a0a6b220edb4a1900000000000000 slots=84 primed=84 fail=0
+BASE| candidate page 0xffff9b6dc47fe000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc4734000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc3f52000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc39ef000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc4778000: 63/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc475f000: 63/64 live 14-gid group_infos
+BASE| page 0xffff9b6dc47fe000 (64/64 live GIs), targets 0xffff9b6dc47fe780 0xffff9b6dc47fe7c0 0xffff9b6dc47fe800
+BASE-pre| cpu: c->slab=0xffff9b6dc46e0000(0xffffd4fa8011b800) c->freelist=0xffff9b6dc46e0c40 tid=0x13b54 | page: inuse=64/64 frozen=0 freelist=0 next=0xffff9b6dc4734000 | c->partial(0)= pos=None
+BASE-pre| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-pre|   0xffff9b6dc47fe780: 010000000e0000006603000067030000
+BASE-pre|   0xffff9b6dc47fe7c0: 010000000e000000aa000000ab000000
+BASE-pre|   0xffff9b6dc47fe800: 010000000e0000003202000033020000
+BASEF| vehicle b60a0a6b220edb4a1a00000000000000 slots=84 primed=84 (0-gid creds: kmalloc-8 group_info, so no kmalloc-64 noise) fail=0
+GT| kmalloc-1k: 125 slab pages (span 8192)
+BASEF| ground truth: session @ 0xffff9b6dc4793c00, 84 slots in 3 pages, seqids=[1]
+BASEF| 65 usable (source -> destination) pairs: source slot + 0x60 is another live slot of the same session
+BASEF| forge src slot[83]@0xffff9b6dc470c660 (seqid 2) -> dest slot[74]@0xffff9b6dc470c6c0 cr_principal=0xffff9b6dc47fe800 st=0 verify=OK
+BASEF| forge src slot[81]@0xffff9b6dc470c480 (seqid 2) -> dest slot[78]@0xffff9b6dc470c4e0 cr_principal=0xffff9b6dc47fe7c0 st=0 verify=OK
+BASEF| forge src slot[76]@0xffff9b6dc470c300 (seqid 2) -> dest slot[82]@0xffff9b6dc470c360 cr_principal=0xffff9b6dc47fe780 st=0 verify=OK
+BASEF| safe_check: all 84 slot creds destroy-safe
+BASEF| kfree(0xffff9b6dc47fe780) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+BASEF| kfree(0xffff9b6dc47fe7c0) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+BASEF| kfree(0xffff9b6dc47fe800) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+DER| 0xffff9b6dc47fe780 -> 0xffff9b6dc47fe7c0 stored=0x89e41651df8fb624 => s->random=0xd6fcf2f8766bae1b
+BASE-postfree| cpu: c->slab=0xffff9b6dc46e0000(0xffffd4fa8011b800) c->freelist=0xffff9b6dc46e0c40 tid=0x13c0c | page: inuse=61/64 frozen=1 freelist=0xffff9b6dc47fe780 next=0 | c->partial(1)=0xffff9b6dc47fe000 pos=0
+BASE-postfree| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-postfree| page freelist chain: 0xffff9b6dc47fe780 -> 0xffff9b6dc47fe7c0 -> 0xffff9b6dc47fe800
+BASE-postfree|   0xffff9b6dc47fe780: 010000000e0000006603000067030000
+BASE-postfree|   0xffff9b6dc47fe7c0: 010000000e000000aa000000ab000000
+BASE-postfree|   0xffff9b6dc47fe800: 010000000e0000003202000033020000
+DER| page->freelist=0xffff9b6dc47fe780 (last freed was 0xffff9b6dc47fe780)
+BASE-postfree2| cpu: c->slab=0xffff9b6dc46e0000(0xffffd4fa8011b800) c->freelist=0xffff9b6dc46e0c40 tid=0x13c0c | page: inuse=61/64 frozen=1 freelist=0xffff9b6dc47fe780 next=0 | c->partial(1)=0xffff9b6dc47fe000 pos=0
+BASE-postfree2| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-postfree2| page freelist chain: 0xffff9b6dc47fe780 -> 0xffff9b6dc47fe7c0 -> 0xffff9b6dc47fe800
+BASE-postfree2|   0xffff9b6dc47fe780: 010000000e0000006603000067030000
+BASE-postfree2|   0xffff9b6dc47fe7c0: 010000000e000000aa000000ab000000
+BASE-postfree2|   0xffff9b6dc47fe800: 010000000e0000003202000033020000
+BASE| at spray start: c->slab=0xffff9b6dc46e0000 holds 59 free objects (c->freelist=0xffff9b6dc46e0c40)
+BASE| target -> first OPEN index that put a name there: 0xffff9b6dc47fe780->59, 0xffff9b6dc47fe7c0->60, 0xffff9b6dc47fe800->61
+BASE| order of consumption: 0xffff9b6dc47fe780 0xffff9b6dc47fe7c0 0xffff9b6dc47fe800
+BASE| delay (min/max/spread) = 59/61/2 ; consecutive=True ; ascending==address order: True
+BASE| delay vs free objects in the old c->slab: 59 vs 59
+BASE| (i, page_inuse, frozen, c->freelist, hit): [(0, 61, 1, '0xffff9b6dc46e0740', None), (1, 61, 1, '0xffff9b6dc46e0d00', None), (2, 61, 1, '0xffff9b6dc46e0d40', None), (3, 61, 1, '0xffff9b6dc46e0480', None), (4, 61, 1, '0xffff9b6dc46e0400', None), (5, 61, 1, '0xffff9b6dc46e0640', None), (6, 61, 1, '0xffff9b6dc46e0040', None), (7, 61, 1, '0xffff9b6dc46e0840', None), (8, 61, 1, '0xffff9b6dc46e05c0', None), (9, 61, 1, '0xffff9b6dc46e0dc0', None), (10, 61, 1, '0xffff9b6dc46e0d80', None), (11, 61, 1, '0xffff9b6dc46e0180', None), (16, 61, 1, '0xffff9b6dc46e0f80', None), (32, 61, 1, '0xffff9b6dc46e0200', None), (48, 61, 1, '0xffff9b6dc46e06c0', None), (59, 64, 1, '0xffff9b6dc47fe7c0', '0xffff9b6dc47fe780'), (60, 64, 1, '0xffff9b6dc47fe800', '0xffff9b6dc47fe7c0'), (61, 64, 1, 0, '0xffff9b6dc47fe800')]
+SUMMARY| rep=0 recipe=base cslab_free=59 delay=59..61 consecutive=True order=['0xffff9b6dc47fe780', '0xffff9b6dc47fe7c0', '0xffff9b6dc47fe800'] page=0xffff9b6dc47fe000
+READY| spray session b60a0a6b220edb4a1b00000000000000 on the pre-warmed spray xprt (4 slots, seqid 1)
+BASE| donor session b60a0a6b220edb4a1c00000000000000 slots=84 primed=84 fail=0
+BASE| donor session b60a0a6b220edb4a1d00000000000000 slots=84 primed=84 fail=0
+BASE| donor session b60a0a6b220edb4a1e00000000000000 slots=84 primed=84 fail=0
+BASE| candidate page 0xffff9b6dc47a0000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc4734000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc3f52000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc39ef000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc47eb000: 63/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc479b000: 63/64 live 14-gid group_infos
+BASE| page 0xffff9b6dc47a0000 (64/64 live GIs), targets 0xffff9b6dc47a0780 0xffff9b6dc47a07c0 0xffff9b6dc47a0800
+BASE-pre| cpu: c->slab=0xffff9b6dc477a000(0xffffd4fa8011de80) c->freelist=0xffff9b6dc477a080 tid=0x13fcd | page: inuse=64/64 frozen=0 freelist=0 next=0 | c->partial(0)= pos=None
+BASE-pre| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-pre|   0xffff9b6dc47a0780: 010000000e0000000e0b00000f0b0000
+BASE-pre|   0xffff9b6dc47a07c0: 010000000e0000009e0a00009f0a0000
+BASE-pre|   0xffff9b6dc47a0800: 010000000e000000680d0000690d0000
+BASEF| vehicle b60a0a6b220edb4a1f00000000000000 slots=84 primed=84 (0-gid creds: kmalloc-8 group_info, so no kmalloc-64 noise) fail=0
+GT| kmalloc-1k: 125 slab pages (span 8192)
+BASEF| ground truth: session @ 0xffff9b6dc4793800, 84 slots in 3 pages, seqids=[1]
+BASEF| 64 usable (source -> destination) pairs: source slot + 0x60 is another live slot of the same session
+BASEF| forge src slot[24]@0xffff9b6dc38cb0c0 (seqid 2) -> dest slot[22]@0xffff9b6dc38cb120 cr_principal=0xffff9b6dc47a0800 st=0 verify=OK
+BASEF| forge src slot[21]@0xffff9b6dc38cb180 (seqid 2) -> dest slot[34]@0xffff9b6dc38cb1e0 cr_principal=0xffff9b6dc47a07c0 st=0 verify=OK
+BASEF| forge src slot[41]@0xffff9b6dc38cb000 (seqid 2) -> dest slot[52]@0xffff9b6dc38cb060 cr_principal=0xffff9b6dc47a0780 st=0 verify=OK
+BASEF| safe_check: all 84 slot creds destroy-safe
+BASEF| kfree(0xffff9b6dc47a0780) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+BASEF| kfree(0xffff9b6dc47a07c0) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+BASEF| kfree(0xffff9b6dc47a0800) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+DER| 0xffff9b6dc47a0780 -> 0xffff9b6dc47a07c0 stored=0x89041351df8a5624 => s->random=0xd6fcf2f8766bae1b
+BASE-postfree| cpu: c->slab=0xffff9b6dc477a000(0xffffd4fa8011de80) c->freelist=0xffff9b6dc477a080 tid=0x14085 | page: inuse=61/64 frozen=1 freelist=0xffff9b6dc47a0780 next=0 | c->partial(1)=0xffff9b6dc47a0000 pos=0
+BASE-postfree| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-postfree| page freelist chain: 0xffff9b6dc47a0780 -> 0xffff9b6dc47a07c0 -> 0xffff9b6dc47a0800
+BASE-postfree|   0xffff9b6dc47a0780: 010000000e0000000e0b00000f0b0000
+BASE-postfree|   0xffff9b6dc47a07c0: 010000000e0000009e0a00009f0a0000
+BASE-postfree|   0xffff9b6dc47a0800: 010000000e000000680d0000690d0000
+DER| page->freelist=0xffff9b6dc47a0780 (last freed was 0xffff9b6dc47a0780)
+BASE-postfree2| cpu: c->slab=0xffff9b6dc477a000(0xffffd4fa8011de80) c->freelist=0xffff9b6dc477a080 tid=0x14085 | page: inuse=61/64 frozen=1 freelist=0xffff9b6dc47a0780 next=0 | c->partial(1)=0xffff9b6dc47a0000 pos=0
+BASE-postfree2| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-postfree2| page freelist chain: 0xffff9b6dc47a0780 -> 0xffff9b6dc47a07c0 -> 0xffff9b6dc47a0800
+BASE-postfree2|   0xffff9b6dc47a0780: 010000000e0000000e0b00000f0b0000
+BASE-postfree2|   0xffff9b6dc47a07c0: 010000000e0000009e0a00009f0a0000
+BASE-postfree2|   0xffff9b6dc47a0800: 010000000e000000680d0000690d0000
+BASE| at spray start: c->slab=0xffff9b6dc477a000 holds 61 free objects (c->freelist=0xffff9b6dc477a080)
+BASE| target -> first OPEN index that put a name there: 0xffff9b6dc47a0780->126, 0xffff9b6dc47a07c0->127, 0xffff9b6dc47a0800->128
+BASE| order of consumption: 0xffff9b6dc47a0780 0xffff9b6dc47a07c0 0xffff9b6dc47a0800
+BASE| delay (min/max/spread) = 126/128/2 ; consecutive=True ; ascending==address order: True
+BASE| delay vs free objects in the old c->slab: 126 vs 61
+BASE| (i, page_inuse, frozen, c->freelist, hit): [(0, 61, 1, '0xffff9b6dc477a080', None), (1, 61, 1, '0xffff9b6dc477a080', None), (2, 61, 1, '0xffff9b6dc477a080', None), (3, 61, 1, '0xffff9b6dc477a080', None), (4, 61, 1, '0xffff9b6dc477a080', None), (5, 61, 1, '0xffff9b6dc477a080', None), (6, 61, 1, '0xffff9b6dc477a080', None), (7, 61, 1, '0xffff9b6dc477a080', None), (8, 61, 1, '0xffff9b6dc477a080', None), (9, 61, 1, '0xffff9b6dc477a080', None), (10, 61, 1, '0xffff9b6dc477a080', None), (11, 61, 1, '0xffff9b6dc477a080', None), (16, 61, 1, '0xffff9b6dc477a080', None), (32, 61, 1, '0xffff9b6dc477a080', None), (48, 61, 1, '0xffff9b6dc477a080', None), (64, 61, 1, '0xffff9b6dc477a080', None), (80, 61, 1, '0xffff9b6dc477aa80', None), (96, 61, 1, '0xffff9b6dc477a1c0', None), (112, 61, 1, '0xffff9b6dc477ae00', None), (126, 64, 1, '0xffff9b6dc47a07c0', '0xffff9b6dc47a0780'), (127, 64, 1, '0xffff9b6dc47a0800', '0xffff9b6dc47a07c0'), (128, 64, 1, 0, '0xffff9b6dc47a0800')]
+SUMMARY| rep=1 recipe=base cslab_free=61 delay=126..128 consecutive=True order=['0xffff9b6dc47a0780', '0xffff9b6dc47a07c0', '0xffff9b6dc47a0800'] page=0xffff9b6dc47a0000
+READY| spray session b60a0a6b220edb4a2000000000000000 on the pre-warmed spray xprt (4 slots, seqid 1)
+BASE| donor session b60a0a6b220edb4a2100000000000000 slots=84 primed=84 fail=0
+BASE| donor session b60a0a6b220edb4a2200000000000000 slots=84 primed=84 fail=0
+BASE| donor session b60a0a6b220edb4a2300000000000000 slots=84 primed=84 fail=0
+BASE| candidate page 0xffff9b6dc4734000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc3f52000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc39ef000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc29c2000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc4ba8000: 63/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc47eb000: 63/64 live 14-gid group_infos
+BASE| page 0xffff9b6dc4734000 (64/64 live GIs), targets 0xffff9b6dc4734780 0xffff9b6dc47347c0 0xffff9b6dc4734800
+BASE-pre| cpu: c->slab=0xffff9b6dc3bf2000(0xffffd4fa800efc80) c->freelist=0xffff9b6dc3bf2380 tid=0x144ce | page: inuse=64/64 frozen=0 freelist=0 next=0xffff9b6dc4707000 | c->partial(0)= pos=None
+BASE-pre| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-pre|   0xffff9b6dc4734780: 010000000e0000003a0700003b070000
+BASE-pre|   0xffff9b6dc47347c0: 010000000e000000ca060000cb060000
+BASE-pre|   0xffff9b6dc4734800: 010000000e000000e4030000e5030000
+BASEF| vehicle b60a0a6b220edb4a2400000000000000 slots=84 primed=84 (0-gid creds: kmalloc-8 group_info, so no kmalloc-64 noise) fail=0
+GT| kmalloc-1k: 125 slab pages (span 8192)
+BASEF| ground truth: session @ 0xffff9b6dc4765800, 84 slots in 3 pages, seqids=[1]
+BASEF| 62 usable (source -> destination) pairs: source slot + 0x60 is another live slot of the same session
+BASEF| forge src slot[23]@0xffff9b6dc3b82000 (seqid 2) -> dest slot[34]@0xffff9b6dc3b82060 cr_principal=0xffff9b6dc4734800 st=0 verify=OK
+BASEF| forge src slot[48]@0xffff9b6dc3b820c0 (seqid 2) -> dest slot[46]@0xffff9b6dc3b82120 cr_principal=0xffff9b6dc47347c0 st=0 verify=OK
+BASEF| forge src slot[45]@0xffff9b6dc3b82180 (seqid 2) -> dest slot[58]@0xffff9b6dc3b821e0 cr_principal=0xffff9b6dc4734780 st=0 verify=OK
+BASEF| safe_check: all 84 slot creds destroy-safe
+BASEF| kfree(0xffff9b6dc4734780) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+BASEF| kfree(0xffff9b6dc47347c0) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+BASEF| kfree(0xffff9b6dc4734800) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+DER| 0xffff9b6dc4734780 -> 0xffff9b6dc47347c0 stored=0x89441a51df831624 => s->random=0xd6fcf2f8766bae1b
+BASE-postfree| cpu: c->slab=0xffff9b6dc3bf2000(0xffffd4fa800efc80) c->freelist=0xffff9b6dc3bf2cc0 tid=0x14589 | page: inuse=61/64 frozen=1 freelist=0xffff9b6dc4734780 next=0 | c->partial(1)=0xffff9b6dc4734000 pos=0
+BASE-postfree| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-postfree| page freelist chain: 0xffff9b6dc4734780 -> 0xffff9b6dc47347c0 -> 0xffff9b6dc4734800
+BASE-postfree|   0xffff9b6dc4734780: 010000000e0000003a0700003b070000
+BASE-postfree|   0xffff9b6dc47347c0: 010000000e000000ca060000cb060000
+BASE-postfree|   0xffff9b6dc4734800: 010000000e000000e4030000e5030000
+DER| page->freelist=0xffff9b6dc4734780 (last freed was 0xffff9b6dc4734780)
+BASE-postfree2| cpu: c->slab=0xffff9b6dc3bf2000(0xffffd4fa800efc80) c->freelist=0xffff9b6dc3bf2380 tid=0x1458a | page: inuse=61/64 frozen=1 freelist=0xffff9b6dc4734780 next=0 | c->partial(1)=0xffff9b6dc4734000 pos=0
+BASE-postfree2| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-postfree2| page freelist chain: 0xffff9b6dc4734780 -> 0xffff9b6dc47347c0 -> 0xffff9b6dc4734800
+BASE-postfree2|   0xffff9b6dc4734780: 010000000e0000003a0700003b070000
+BASE-postfree2|   0xffff9b6dc47347c0: 010000000e000000ca060000cb060000
+BASE-postfree2|   0xffff9b6dc4734800: 010000000e000000e4030000e5030000
+BASE| at spray start: c->slab=0xffff9b6dc3bf2000 holds 61 free objects (c->freelist=0xffff9b6dc3bf2380)
+BASE| target -> first OPEN index that put a name there: 0xffff9b6dc4734780->None, 0xffff9b6dc47347c0->None, 0xffff9b6dc4734800->None
+BASE| order of consumption: 
+BASE| delay vs free objects in the old c->slab: None vs 61
+BASE| (i, page_inuse, frozen, c->freelist, hit): [(0, 61, 1, '0xffff9b6dc3bf2380', None), (1, 61, 1, '0xffff9b6dc3bf2380', None), (2, 61, 1, '0xffff9b6dc3bf2380', None), (3, 61, 1, '0xffff9b6dc3bf2380', None), (4, 61, 1, '0xffff9b6dc3bf2380', None), (5, 61, 1, '0xffff9b6dc3bf2380', None), (6, 61, 1, '0xffff9b6dc3bf2380', None), (7, 61, 1, '0xffff9b6dc3bf2380', None), (8, 61, 1, '0xffff9b6dc3bf2380', None), (9, 61, 1, '0xffff9b6dc3bf2380', None), (10, 61, 1, '0xffff9b6dc3bf2380', None), (11, 61, 1, '0xffff9b6dc3bf2380', None), (16, 61, 1, '0xffff9b6dc3bf2380', None), (32, 61, 1, '0xffff9b6dc3bf2380', None), (48, 61, 1, '0xffff9b6dc3bf2380', None), (64, 61, 1, '0xffff9b6dc3bf2380', None), (80, 61, 1, '0xffff9b6dc3bf2380', None), (96, 61, 1, '0xffff9b6dc3bf2380', None), (112, 61, 1, '0xffff9b6dc3bf2380', None), (128, 61, 1, '0xffff9b6dc3bf2380', None), (144, 61, 1, '0xffff9b6dc3bf2b40', None)]
+READY| spray session b60a0a6b220edb4a2500000000000000 on the pre-warmed spray xprt (4 slots, seqid 1)
+BASE| donor session b60a0a6b220edb4a2600000000000000 slots=84 primed=84 fail=0
+BASE| donor session b60a0a6b220edb4a2700000000000000 slots=84 primed=84 fail=0
+BASE| donor session b60a0a6b220edb4a2800000000000000 slots=84 primed=84 fail=0
+BASE| candidate page 0xffff9b6dc4734000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc3f52000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc3a75000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc39ef000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc29c2000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc4ba8000: 63/64 live 14-gid group_infos
+BASE| page 0xffff9b6dc4734000 (64/64 live GIs), targets 0xffff9b6dc4734780 0xffff9b6dc47347c0 0xffff9b6dc4734800
+BASE-pre| cpu: c->slab=0xffff9b6dc3015000(0xffffd4fa800c0540) c->freelist=0xffff9b6dc3015140 tid=0x149e5 | page: inuse=64/64 frozen=0 freelist=0 next=0 | c->partial(0)= pos=None
+BASE-pre| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-pre|   0xffff9b6dc4734780: 010000000e0000001602000017020000
+BASE-pre|   0xffff9b6dc47347c0: 010000000e0000002402000025020000
+BASE-pre|   0xffff9b6dc4734800: 010000000e0000003202000033020000
+BASEF| vehicle b60a0a6b220edb4a2900000000000000 slots=84 primed=84 (0-gid creds: kmalloc-8 group_info, so no kmalloc-64 noise) fail=0
+GT| kmalloc-1k: 126 slab pages (span 8192)
+BASEF| ground truth: session @ 0xffff9b6dc3032c00, 84 slots in 3 pages, seqids=[1]
+BASEF| 64 usable (source -> destination) pairs: source slot + 0x60 is another live slot of the same session
+BASEF| forge src slot[2]@0xffff9b6dc3014cc0 (seqid 2) -> dest slot[1]@0xffff9b6dc3014d20 cr_principal=0xffff9b6dc4734800 st=0 verify=OK
+BASEF| forge src slot[0]@0xffff9b6dc3014c00 (seqid 2) -> dest slot[4]@0xffff9b6dc3014c60 cr_principal=0xffff9b6dc47347c0 st=0 verify=OK
+BASEF| forge src slot[11]@0xffff9b6dc30146c0 (seqid 2) -> dest slot[8]@0xffff9b6dc3014720 cr_principal=0xffff9b6dc4734780 st=0 verify=OK
+BASEF| safe_check: all 84 slot creds destroy-safe
+BASEF| kfree(0xffff9b6dc4734780) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+BASEF| kfree(0xffff9b6dc47347c0) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+BASEF| kfree(0xffff9b6dc4734800) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+DER| 0xffff9b6dc4734780 -> 0xffff9b6dc47347c0 stored=0x89441a51df831624 => s->random=0xd6fcf2f8766bae1b
+BASE-postfree| cpu: c->slab=0xffff9b6dc3015000(0xffffd4fa800c0540) c->freelist=0xffff9b6dc3015140 tid=0x14a9e | page: inuse=61/64 frozen=1 freelist=0xffff9b6dc4734780 next=0 | c->partial(1)=0xffff9b6dc4734000 pos=0
+BASE-postfree| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-postfree| page freelist chain: 0xffff9b6dc4734780 -> 0xffff9b6dc47347c0 -> 0xffff9b6dc4734800
+BASE-postfree|   0xffff9b6dc4734780: 010000000e0000001602000017020000
+BASE-postfree|   0xffff9b6dc47347c0: 010000000e0000002402000025020000
+BASE-postfree|   0xffff9b6dc4734800: 010000000e0000003202000033020000
+DER| page->freelist=0xffff9b6dc4734780 (last freed was 0xffff9b6dc4734780)
+BASE-postfree2| cpu: c->slab=0xffff9b6dc3015000(0xffffd4fa800c0540) c->freelist=0xffff9b6dc3015140 tid=0x14a9e | page: inuse=61/64 frozen=1 freelist=0xffff9b6dc4734780 next=0 | c->partial(1)=0xffff9b6dc4734000 pos=0
+BASE-postfree2| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-postfree2| page freelist chain: 0xffff9b6dc4734780 -> 0xffff9b6dc47347c0 -> 0xffff9b6dc4734800
+BASE-postfree2|   0xffff9b6dc4734780: 010000000e0000001602000017020000
+BASE-postfree2|   0xffff9b6dc47347c0: 010000000e0000002402000025020000
+BASE-postfree2|   0xffff9b6dc4734800: 010000000e0000003202000033020000
+BASE| at spray start: c->slab=0xffff9b6dc3015000 holds 35 free objects (c->freelist=0xffff9b6dc3015140)
+BASE| target -> first OPEN index that put a name there: 0xffff9b6dc4734780->None, 0xffff9b6dc47347c0->None, 0xffff9b6dc4734800->None
+BASE| order of consumption: 
+BASE| delay vs free objects in the old c->slab: None vs 35
+BASE| (i, page_inuse, frozen, c->freelist, hit): [(0, 61, 1, '0xffff9b6dc3015140', None), (1, 61, 1, '0xffff9b6dc3015140', None), (2, 61, 1, '0xffff9b6dc3015140', None), (3, 61, 1, '0xffff9b6dc3015140', None), (4, 61, 1, '0xffff9b6dc3015140', None), (5, 61, 1, '0xffff9b6dc3015140', None), (6, 61, 1, '0xffff9b6dc3015140', None), (7, 61, 1, '0xffff9b6dc3015140', None), (8, 61, 1, '0xffff9b6dc3015140', None), (9, 61, 1, '0xffff9b6dc3015140', None), (10, 61, 1, '0xffff9b6dc3015140', None), (11, 61, 1, '0xffff9b6dc3015140', None), (16, 61, 1, '0xffff9b6dc3015140', None), (32, 61, 1, '0xffff9b6dc3015140', None), (48, 61, 1, '0xffff9b6dc3015140', None), (64, 61, 1, '0xffff9b6dc3015140', None), (80, 61, 1, '0xffff9b6dc3015140', None), (96, 61, 1, '0xffff9b6dc3015140', None), (112, 61, 1, '0xffff9b6dc3015140', None), (128, 61, 1, '0xffff9b6dc3015140', None), (144, 61, 1, '0xffff9b6dc3015140', None)]
+READY| spray session b60a0a6b220edb4a2a00000000000000 on the pre-warmed spray xprt (4 slots, seqid 1)
+BASE| donor session b60a0a6b220edb4a2b00000000000000 slots=84 primed=84 fail=0
+BASE| donor session b60a0a6b220edb4a2c00000000000000 slots=84 primed=84 fail=0
+BASE| donor session b60a0a6b220edb4a2d00000000000000 slots=84 primed=84 fail=0
+BASE| candidate page 0xffff9b6dc4734000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc3f52000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc3a75000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc39ef000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc3019000: 64/64 live 14-gid group_infos
+BASE| candidate page 0xffff9b6dc29c2000: 64/64 live 14-gid group_infos
+BASE| page 0xffff9b6dc4734000 (64/64 live GIs), targets 0xffff9b6dc4734780 0xffff9b6dc47347c0 0xffff9b6dc4734800
+BASE-pre| cpu: c->slab=0xffff9b6dc3034000(0xffffd4fa800c0d00) c->freelist=0xffff9b6dc3034c80 tid=0x14edb | page: inuse=64/64 frozen=0 freelist=0 next=0 | c->partial(0)= pos=None
+BASE-pre| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-pre|   0xffff9b6dc4734780: 010000000e0000003202000033020000
+BASE-pre|   0xffff9b6dc47347c0: 010000000e0000004002000041020000
+BASE-pre|   0xffff9b6dc4734800: 010000000e0000004e0200004f020000
+BASEF| vehicle b60a0a6b220edb4a2e00000000000000 slots=84 primed=84 (0-gid creds: kmalloc-8 group_info, so no kmalloc-64 noise) fail=0
+GT| kmalloc-1k: 127 slab pages (span 8192)
+BASEF| ground truth: session @ 0xffff9b6df69e0000, 84 slots in 3 pages, seqids=[1]
+BASEF| 71 usable (source -> destination) pairs: source slot + 0x60 is another live slot of the same session
+BASEF| forge src slot[3]@0xffff9b6dc3c2f840 (seqid 2) -> dest slot[0]@0xffff9b6dc3c2f8a0 cr_principal=0xffff9b6dc4734800 st=0 verify=OK
+BASEF| forge src slot[7]@0xffff9b6dc3c2f0c0 (seqid 2) -> dest slot[5]@0xffff9b6dc3c2f120 cr_principal=0xffff9b6dc47347c0 st=0 verify=OK
+BASEF| forge src slot[8]@0xffff9b6dc3c2fe40 (seqid 2) -> dest slot[6]@0xffff9b6dc3c2fea0 cr_principal=0xffff9b6dc4734780 st=0 verify=OK
+BASEF| safe_check: all 84 slot creds destroy-safe
+BASEF| kfree(0xffff9b6dc4734780) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+BASEF| kfree(0xffff9b6dc47347c0) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+BASEF| kfree(0xffff9b6dc4734800) st=0 changed=[32, 33, 34, 35, 36, 37, 38, 39] -> FREED
+DER| 0xffff9b6dc4734780 -> 0xffff9b6dc47347c0 stored=0x89441a51df831624 => s->random=0xd6fcf2f8766bae1b
+BASE-postfree| cpu: c->slab=0xffff9b6dc3034000(0xffffd4fa800c0d00) c->freelist=0xffff9b6dc3034c80 tid=0x14f93 | page: inuse=61/64 frozen=1 freelist=0xffff9b6dc4734780 next=0 | c->partial(1)=0xffff9b6dc4734000 pos=0
+BASE-postfree| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-postfree| page freelist chain: 0xffff9b6dc4734780 -> 0xffff9b6dc47347c0 -> 0xffff9b6dc4734800
+BASE-postfree|   0xffff9b6dc4734780: 010000000e0000003202000033020000
+BASE-postfree|   0xffff9b6dc47347c0: 010000000e0000004002000041020000
+BASE-postfree|   0xffff9b6dc4734800: 010000000e0000004e0200004f020000
+DER| page->freelist=0xffff9b6dc4734780 (last freed was 0xffff9b6dc4734780)
+BASE-postfree2| cpu: c->slab=0xffff9b6dc3034000(0xffffd4fa800c0d00) c->freelist=0xffff9b6dc3034c80 tid=0x14f93 | page: inuse=61/64 frozen=1 freelist=0xffff9b6dc4734780 next=0 | c->partial(1)=0xffff9b6dc4734000 pos=0
+BASE-postfree2| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+BASE-postfree2| page freelist chain: 0xffff9b6dc4734780 -> 0xffff9b6dc47347c0 -> 0xffff9b6dc4734800
+BASE-postfree2|   0xffff9b6dc4734780: 010000000e0000003202000033020000
+BASE-postfree2|   0xffff9b6dc47347c0: 010000000e0000004002000041020000
+BASE-postfree2|   0xffff9b6dc4734800: 010000000e0000004e0200004f020000
+BASE| at spray start: c->slab=0xffff9b6dc3034000 holds 38 free objects (c->freelist=0xffff9b6dc3034c80)
+BASE| target -> first OPEN index that put a name there: 0xffff9b6dc4734780->None, 0xffff9b6dc47347c0->None, 0xffff9b6dc4734800->None
+BASE| order of consumption: 
+BASE| delay vs free objects in the old c->slab: None vs 38
+BASE| (i, page_inuse, frozen, c->freelist, hit): [(0, 61, 1, '0xffff9b6dc3034c80', None), (1, 61, 1, '0xffff9b6dc3034c80', None), (2, 61, 1, '0xffff9b6dc3034c80', None), (3, 61, 1, '0xffff9b6dc3034c80', None), (4, 61, 1, '0xffff9b6dc3034c80', None), (5, 61, 1, '0xffff9b6dc3034c80', None), (6, 61, 1, '0xffff9b6dc3034c80', None), (7, 61, 1, '0xffff9b6dc3034c80', None), (8, 61, 1, '0xffff9b6dc3034c80', None), (9, 61, 1, '0xffff9b6dc3034c80', None), (10, 61, 1, '0xffff9b6dc3034c80', None), (11, 61, 1, '0xffff9b6dc3034c80', None), (16, 61, 1, '0xffff9b6dc3034c80', None), (32, 61, 1, '0xffff9b6dc3034c80', None), (48, 61, 1, '0xffff9b6dc3034c80', None), (64, 61, 1, '0xffff9b6dc3034c80', None), (80, 61, 1, '0xffff9b6dc3034c80', None), (96, 61, 1, '0xffff9b6dc3034c80', None), (112, 61, 1, '0xffff9b6dc3034c80', None), (128, 61, 1, '0xffff9b6dc3034c80', None), (144, 61, 1, '0xffff9b6dc3034c80', None)]
+[*] base done in 4.4s -> /home/lab/nfs2root/experiments/recl_slab-base-1.json
+TRIAL_END| base

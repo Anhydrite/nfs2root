@@ -1,0 +1,92 @@
+# tail_emp_facts.log -- measured facts behind experiments/tail_emp.py
+# inst-1 (10.0.3.50:2049, 5.10.0-46-cloud-amd64), 2026-11-27
+
+## 1. The 0xF60 slot cannot be replayed safely with a single 64-byte tag.
+# Measured oops (one corrupt_tag(4096) store on w, then ONE replay with
+# seqid == kcore t.sl_seqid, cachethis=1, AUTH_NULL):
+[ 1331.0] RIP: 0010:nfsd4_sequence_done+0xb4/0x1c0 [nfsd]
+[ 1331.0] RAX: fffffe0000000008  RBX: ffff9cc243e91f60   <-- RBX = the forged slot t
+[ 1331.0] CR2: fffffe0000000008   (#PF, write to the read-only IDT page)
+[ 1331.0] Call Trace: nfs4svc_encode_compoundres+0x5f -> nfsd_dispatch -> svc_process
+# i.e. the *encode* phase of the replay ran nfsd4_store_cache_entry():
+#   orb $0x4,0x46(%rbx)      sl_flags |= INITIALIZED
+#   mov %ax,0x44(%rbx)       sl_opcnt
+#   mov %eax,0x4(%rbx)       sl_status
+#   mov 0x10(%rbx),%rax      sl_cred.cr_group_info
+#   lock decl (%rax)         put_group_info(GROUP_INFO)  <-- fault
+# So the request was a STORE on t (free_svc_cred), not a replay skip.
+
+## 2. Why: nfserr_replay_cache is a *status value* that must survive
+# nfsd4_proc_compound().  Source (fs/nfsd/nfs4proc.c, v5.10.46):
+#      /* Only from SEQUENCE */
+#      if (cstate->status == nfserr_replay_cache) { status = op->status; goto out; }
+#   out:
+#      cstate->status = status;          <-- overwrites the sentinel with
+#                                            nfsd4_sequence()'s return value
+# and nfsd4_sequence()'s replay branch returns nfsd4_replay_cache_entry(),
+# i.e. slot->sl_status.  nfsd4_sequence_done() then does:
+#      if (cs->status != nfserr_replay_cache) nfsd4_store_cache_entry(resp);
+# Disassembly of the running module (nfsd.ko, nfsd4_sequence_done):
+#      3647e: 81 bf 3c 03 00 00 00 00 2a fa   cmpl $0xfa2a0000,0x33c(%rdi)
+#      36488: 75 55                          jne  364df   ; -> store path
+#      364da: e9 .. (R_X86_64_PLT32 __x86_return_thunk) ; replay path returns
+# 0xfa2a0000 is the little-endian view of the four bytes 00 00 2a fa, i.e.
+# htonl(11002): nfserr_replay_cache == 11002 (0x2afa).
+# => the store is skipped only if slot->sl_status == 0x2afa (BE).
+
+## 3. Where those bytes come from (byte-exact, measured)
+# A solo SEQUENCE store copies 32+taglen bytes from w+0x47; payload[i] lands
+# at w+0x47+i, so t+i (t = w+0x60) = payload[25+i].
+#   t+0x00..0x02 = the arm reply's compound status (big-endian, 3 low bytes)
+#   t+0x03..0x06 = payload[28..31] = be32(tag length)
+#   t+0x07..     = payload[32..]   = the tag itself (tag[i] -> t+0x07+i)
+# With taglen 64 + corrupt_tag:  t[0:8] = 00 00 00 00 00 00 40 00
+#                               => sl_seqid=0, sl_status=0x00400000 (garbage)
+# With taglen 42 + short_tag():  t[0:8] = 00 27 53 00 00 00 2a fa
+#                               => sl_seqid=0x00532700, sl_status=0xfa2a0000
+#                                   == nfserr_replay_cache  (store skipped)
+# For an arm whose own reply status is 0 the derived seqid is 0
+# (t[0:8] = 00 00 00 00 00 00 2a fa); read it from kcore, never assume.
+# The second store covers t+0x00..t+0x30 only, so sl_datalen (0x40),
+# sl_opcnt (0x44) and sl_flags (0x46) survive from the first store, and
+# short_tag re-plants uid/gid 0xFFFFFFFF and cr_group_info = GROUP_INFO at
+# t+0x08/0x0C/0x10, so same_creds() still matches an AUTH_NULL request.
+
+## 4. check_slot_seqid() (fs/nfsd/nfs4state.c), slot not INUSE
+#   seqid == sl_seqid + 1 -> nfs_ok               -> store (fatal on t)
+#   seqid == sl_seqid     -> nfserr_replay_cache  -> replay (wanted)
+#   otherwise             -> nfserr_seq_misordered
+# Hence: never send a candidate list; send exactly the value read from kcore.
+
+## 5. Persistent kmalloc-64 nfsd4_conn primitive
+# BIND_CONN_TO_SESSION (op 41, solo: p32(41)+sessionid+p32(dir)+p32(rdma))
+# -> alloc_conn() + nfsd4_init_conn() and the conn stays on se_conns.
+# A misordered SEQUENCE on a fresh xprt alloc_conn()s and then free_conn()s
+# immediately (check_slot_seqid fails before nfsd4_sequence_check_conn), so
+# it is only churn, never a spray.
+
+## 6. Results measured with this harness (inst-1, one boot, no oops)
+# arm: t=3 @0xffff95745c0b9f60 (page off 0xF60), w=31 @...9f00
+#   (a) corrupt_tag(4096)  status 0        -> t[0:8]=0000000000004000
+#   (b) short_tag()        status 10067    -> t[0:8]=0027530000002afa
+#   kcore: seqid=0x532700 status=0xfa2a0000 datalen=4096 opcnt=1 flags=0x0e
+#          uid=gid=0xffffffff gi=0xfffffe0000000008 flavor=0
+#   w:     uid=gid=0xffffffff flavor=0 gi=0xffff9574...48c8 ngroups=0
+#   replay: seqid=0x532700 -> compound status 11002, len(reply)=4176,
+#          blob=4096, blob == kcore.read(t+0x47,4096) byte-identical,
+#          next page at blob offset 0x59 == 89 (confirmed by searching the
+#          next page's first 16 bytes inside the blob)
+#   DRC: 30/30 consecutive replays byte-identical to a quiescent kcore read
+#   arm -> last replay: 0.56 s / 0.65 s / 1.10 s (5.27 s with a 4 s poll)
+# live change:      +128 BIND conns  -> 1990 / 2027 bytes changed, blob delta
+#                                        == kcore delta (same indices+values)
+# live free:        close 64 groom sockets -> 66 bytes changed, same equality
+# adjacency (kcore only, class of the page after the 0xF60 slot page):
+#   groom=none    : 25 classified, a=0  b=13 s=7 c=5
+#   groom=preconn : 21 classified, a=1  s=10 b=5 c=5   (1 full conn page)
+#   plus a 60-victim hunt: 1 further a-hit (1 conn) -> ~2/106 overall
+#   full conn page hit: page 0xffff95745c339000, 64/64 records, all
+#     cb=0xffffffffc0aeae10 (nfsd4_conn_lost), cn_session=0xffff95745c332e00,
+#     flags=1, cn_xprt=0xffff9574...  (nx=pr=cn_xprt+0x1e0, the xpt_users list)
+#   armed conn page: blob exposed page+0x00 xp=0xffff957458cc4000
+#     cb=0xffffffffc0aeae10 cn_session=0xffff95745c29e800 flags=1

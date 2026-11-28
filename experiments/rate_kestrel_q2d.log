@@ -1,0 +1,9 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q2 --cells rate --n 60 --variants 8:4,32:16 --tdcap 0.4 --json /home/lab/nfs2root/experiments/rate_kestrel_q2d.json
+[P0] up 0s rpc=6 carrier=dbc80a6b6bece0ec
+[q2/rate 8:4] n=60 anchors=18 pages=120 pages_conn=8 pages_dead=2 conn_any= 13.3% [ 6.9, 24.2] dead_any=  3.3% [ 0.9, 11.4] dead_anchor=  3.3% [ 0.9, 11.4] dead_vis=  0.0% [ 0.0,  6.0] rpc=3066
+[q2/rate 32:16] n=60 anchors=19 pages=120 pages_conn=8 pages_dead=4 conn_any= 11.7% [ 5.8, 22.2] dead_any=  6.7% [ 2.6, 15.9] dead_anchor=  0.0% [ 0.0,  6.0] dead_vis=  0.0% [ 0.0,  6.0] rpc=7566
+[drive] rc=0

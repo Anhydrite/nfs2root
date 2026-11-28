@@ -1,0 +1,35 @@
+[T5] leak source S=8df8096b35de1aef0400000000000000 primed=42/42, 32 safe j0, leak at j0=18 (off 0x0)
+[T5] leak j0=18 blob=4096 records=35 corrupted slot=10 order=[15, 23, 31, 17, 34, 11, 26, 21, 19, 14, 32, 22, 1, 36, 29, 27, 6, 9, 7, 3, 24, 0, 20, 16, 30, 33, 4, 12, 25, 28, 2, 8, 5, 13, 35]
+[T5] G=0xffff88c443c623c0 (slot 15): usage=1 ngroups=14 gids=[7210, 7211, 7212, 7213]  referenced by S slots [15]
+[T5] G2=0xffff88c443c62c80 (slot 23): usage=1 ngroups=14 gids=[7322, 7323, 7324, 7325]  referenced by S slots [23]
+
+[T5] destroy target D=8df8096b35de1aef0500000000000000 primed=42/42; 18 feasible j0, 9 consecutive (t,t+1) target pairs
+[T5] targets: slot 29 (written via j0=14) and slot 30 (via j0=28); slot 28 stays untouched (its group_info = the expected fp)
+[T5] slot 28 group_info (expected next of the first kfree) = 0xffff88c4447e7f80
+[T5] tag via j0=14 -> slot 29 (0xffff88c44452a9c0), reply status=(0, [])
+[T5]   before: uid=6029 gid=0 gi=0xffff88c4447e7cc0 prin=0x0 raw=0x0 targ=0x0 gss=0x0 datalen=0 flags=0x0e
+[T5]   after : uid=0xfffffffe gid=0xfffffffe gi=0x0 prin=0xffff88c443c62c80 raw=0x0 targ=0x0 gss=0x0 datalen=0 flags=0x0e
+[T5]   CHECK neighbour+0x28 == 0xffff88c443c62c80 : True ; neighbour+0x10 == 0 : True
+[T5] tag via j0=28 -> slot 30 (0xffff88c44452a720), reply status=(0, [])
+[T5]   before: uid=6030 gid=0 gi=0xffff88c4447e7d80 prin=0x0 raw=0x0 targ=0x0 gss=0x0 datalen=0 flags=0x0e
+[T5]   after : uid=0xfffffffe gid=0xfffffffe gi=0x0 prin=0xffff88c443c623c0 raw=0x0 targ=0x0 gss=0x0 datalen=0 flags=0x0e
+[T5]   CHECK neighbour+0x28 == 0xffff88c443c623c0 : True ; neighbour+0x10 == 0 : True
+[T5] before DESTROY, 0xffff88c443c62c80 = 010000000e0000009a1c00009b1c00009c1c00009d1c00009e1c00009f1c0000a01c0000a11c0000a21c0000a31c0000a41c0000a51c0000a61c0000a71c0000
+[T5] before DESTROY, 0xffff88c443c623c0 = 010000000e0000002a1c00002b1c00002c1c00002d1c00002e1c00002f1c0000301c0000311c0000321c0000331c0000341c0000351c0000361c0000371c0000
+[T5] pre-DESTROY se_ref=0 se_flags=0x0 (want ref==0, DEAD(0x10) clear)
+[T5] DESTROY 8df8096b35de1aef0500000000000000 -> reply (0, [(53, 0, 20), (44, 0, 64)])
+[T5] session D found again in kcore: None (None == freed)
+[T5] after  DESTROY, 0xffff88c443c62c80 = 010000000e0000009a1c00009b1c00009c1c00009d1c00009e1c00009f1c0000ae7438da15d54c7aa21c0000a31c0000a41c0000a51c0000a61c0000a71c0000
+[T5]   changed bytes: 0x20:a0>ae,0x21:1c>74,0x22:00>38,0x23:00>da,0x24:a1>15,0x25:1c>d5,0x26:00>4c,0x27:00>7a
+[T5] after  DESTROY, 0xffff88c443c623c0 = 010000000e0000002a1c00002b1c00002c1c00002d1c00002e1c00002f1c0000ee7338da15d5433a321c0000331c0000341c0000351c0000361c0000371c0000
+[T5]   changed bytes: 0x20:30>ee,0x21:1c>73,0x22:00>38,0x23:00>da,0x24:31>15,0x25:1c>d5,0x26:00>43,0x27:00>3a
+[T5] predicted freelist: next(0xffff88c443c623c0)=0xffff88c443c62c80  next(0xffff88c443c62c80)=0xffff88c4447e7f80
+[T5] predicted LIFO relation: next(0xffff88c443c623c0) == 0xffff88c443c62c80
+[T5] implied kmem_cache->random = 0x259f9b925d76a091
+[T5] decode: next(0xffff88c443c623c0)=0xffff88c443c62c80 (want 0xffff88c443c62c80 -> True), next(0xffff88c443c62c80)=0xffff88c443c62bc0 (canonical or 0 -> True)
+[T5] both frees left a SLUB freelist pointer at obj+0x20 (kmalloc-64 freepointer offset), i.e. kfree(0xffff88c443c62c80) and kfree(0xffff88c443c623c0) really happened
+[T5] (info) if the previous head had been gi(slot 28)=0xffff88c4447e7f80 the same random would be 0x259f9b925acef4d1 -> delta 0x7b85440
+[T5] kmalloc_caches[6]=0xffff88c441042b00 size=64 object_size=64 freelist_off=0x1 name@+0xa8='!' ; qword==random at ['+0xb8']
+[T5] kmalloc_caches[20]=0xffff88c441043200 size=64 object_size=64 freelist_off=0x1 name@+0xa8='!' ; qword==random at none
+[T5] kmalloc_caches[34]=0xffff88c44104c100 size=64 object_size=64 freelist_off=0x1 name@+0xa8='!' ; qword==random at none
+[T5] G still referenced by S slots [15] (read back: [15]) -- stopping here

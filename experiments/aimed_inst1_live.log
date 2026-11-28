@@ -1,0 +1,14 @@
+# mode=live args=[] host=10.0.3.50:2049 datalen=4096
+[T3] session=d40e0a6b0a5990f20700000000000000 w=0(off 0xb40) -> t=22(off 0xba0) ; window=[0xffff8b0db6985be7,0xffff8b0db6986be7) ; 3047 bytes of the next page 0xffff8b0db6986000 are inside it (other)
+[T3] armed: seqid=0x532700 datalen=4096 gi=0xfffffe0000000008 flags=0x0e ; replay seqid=0x532700 blob=4096 ; blob==kcore: False
+[BEFORE] blob[0x419:0x449]=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+[T3] AFTER 24 conns + 42 group_info: blob=4096 changed=6 (next-page part 6) ; blob2==kcore: False
+[AFTER ] blob[0x419:0x449]=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+       blob+0x4ea  9f -> a1
+       blob+0x4f0  96 -> 94
+       blob+0x500  51 -> ad
+       blob+0x503  23 -> 34
+       blob+0x504  bd -> 11
+       blob+0x514  9f -> b6
+[DRC] 30 consecutive re-reads of the same slot: 21 still byte-equal to live kcore (first failure: (0, 4096))
+[2.1s]

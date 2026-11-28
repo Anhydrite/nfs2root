@@ -1,0 +1,25 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+kernel.kptr_restrict = 0
+[drive] argv=--variant v1 --n 15 --prespray 8 --vslots 42 --maxtry 40 --maxopen 64 --hardcap 256 --json /home/lab/nfs2root/experiments/zo2_v1b15.json
+[P0] up 0s rpc=6 carrier=44090b6b6f945d0b
+[P1] gi sessions=8 bases=8 watch pool=0
+[v1 00] park=1 tri=0xffff9d2b842c69c0 hunt=55 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 8.8s
+[v1 01] park=1 tri=0xffff9d2b842c6900 hunt=2 delay={'A': 55, 'S': 1, 'T': 1} opens={'A': 55, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 0.7s
+[v1 02] park=1 tri=0xffff9d2b842c6840 hunt=60 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 0.9s
+[v1 03] park=1 tri=0xffff9d2b842c6780 hunt=2 delay={'A': 60, 'S': 1, 'T': 1} opens={'A': 60, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 0.7s
+[v1 04] park=1 tri=0xffff9d2b842c66c0 hunt=65 delay={'A': 64, 'S': 1, 'T': 1} opens={'A': 64, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 2.5s
+[v1 05] park=1 tri=0xffff9d2b842c6600 hunt=2 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 1.2s
+[v1 06] park=1 tri=0xffff9d2b842c6540 hunt=2 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 0.9s
+[v1 07] park=1 tri=0xffff9d2b842c6ec0 hunt=2 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 0.8s
+[v1 08] park=1 tri=0xffff9d2b842c6480 hunt=2 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 0.8s
+[v1 09] park=1 tri=0xffff9d2b842c6e00 hunt=2 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 0.8s
+[v1 10] park=1 tri=0xffff9d2b842c63c0 hunt=2 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 0.7s
+[v1 11] park=1 tri=0xffff9d2b842c6d40 hunt=2 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 0.7s
+[v1 12] park=1 tri=0xffff9d2b842c6300 hunt=2 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 0.8s
+[v1 13] park=1 tri=0xffff9d2b842c6c80 hunt=2 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 1.0s
+[v1 14] park=1 tri=0xffff9d2b842c6240 hunt=2 delay={'A': 65, 'S': 1, 'T': 1} opens={'A': 65, 'S': 1, 'T': 1} fb={'A': 'foreign'} landed=['A', 'S', 'T'] struct=True chain=True healthy=True err=None 2.7s
+[v1] all-three 15/15 100.0% [79.6,100.0] ; ok 15/100.0% [79.6,100.0]
+[drive] rc=0

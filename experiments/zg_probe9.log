@@ -1,0 +1,27 @@
+[drive] run probe --vslots 42 --discover leak --json /home/lab/nfs2root/experiments/zg_probe9.json
+[P0] up 0s rpc=6 carrier=7afd0a6bd8583574
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/./zg_zero_oracle.py", line 732, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/./zg_zero_oracle.py", line 728, in main
+    return dict(probe=mode_probe, v1=mode_v1)[a.mode](a)
+  File "/home/lab/nfs2root/experiments/./zg_zero_oracle.py", line 672, in mode_probe
+    r = v1_trial(lab, q3, nslots=a.vslots, taglen=a.taglen,
+  File "/home/lab/nfs2root/experiments/./zg_zero_oracle.py", line 493, in v1_trial
+    sel = select_anchor_leak(lab, s, nvict=3, m=m, verbose=verbose,
+  File "/home/lab/nfs2root/experiments/./zg_zero_oracle.py", line 410, in select_anchor_leak
+    reprime(lab, s, k)
+  File "/home/lab/nfs2root/experiments/./zg_zero_oracle.py", line 300, in reprime
+    st = RK.st_seq(ch, s, i, b"", 0, F.AUTH_NULL)
+  File "/home/lab/nfs2root/experiments/rate_kestrel.py", line 1096, in st_seq
+    st = ch.seq(s.sid, q, cachethis, i, tag, flavor)
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 368, in seq
+    return sock.call(F.compound(tag, [F.sequence(sid, seqid, cachethis,
+  File "/home/lab/nfs2root/experiments/rate_kestrel.py", line 168, in counting
+    return _orig(self_, body, flavor)
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 122, in call
+    d = self.recv()
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 138, in recv
+    h = self.s.recv(4)
+socket.timeout: timed out
+[drive] rc=1

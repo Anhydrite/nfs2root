@@ -1,0 +1,68 @@
+[P0] _text=0xffffffff93c00000 (the only oracle value) -> call_usermodehelper_exec_work=0xffffffff93c9cdc0  /bin/sh=0xffffffff94c753d1
+[P0] cross-check: kallsyms says 0xffffffff93c9cdc0 (MATCH)
+[P0] cross-check: rodata at /bin/sh offset = b'/bin/sh\x00p'
+[P0] RECLAIM_COMPLETE -> 0/OK
+[P0] OPEN sanity -> 0/OK
+[groom] gipre:2016 -> 48 sessions / 2016 group_infos
+[v00] sid=f79d0a6b39a60da23300 t=0.4s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(0) is not a slot of this session -> next writer
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(1) is not a slot of this session -> next writer
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [12]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=12 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=2 ; group_infos seen 0 (ours 0) ; visible slot idx [None, None]
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v01] sid=f79d0a6b39a60da23400 t=0.5s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [11]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=11 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=0 ; group_infos seen 3 (ours 3) ; visible slot idx []
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 3, ours 3)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [16]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=16 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=0 ; group_infos seen 3 (ours 3) ; visible slot idx []
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 3, ours 3)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(2) is not a slot of this session -> next writer
+   no window: no usable writer in 3 tries
+[v02] sid=f79d0a6b39a60da23500 t=0.6s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(0) is not a slot of this session -> next writer
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(1) is not a slot of this session -> next writer
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [11]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=11 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=0 ; group_infos seen 0 (ours 0) ; visible slot idx []
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v03] sid=f79d0a6b39a60da23600 t=0.7s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [8]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=8 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=0 ; group_infos seen 0 (ours 0) ; visible slot idx []
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(1) is not a slot of this session -> next writer
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [14]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=14 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=0 ; group_infos seen 0 (ours 0) ; visible slot idx []
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 1300, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 1294, in main
+    return mode_run(a)
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 1125, in mode_run
+    s = ch.new_session(42, ngids=14)
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 456, in new_session
+    self.prime(s, cachethis)
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 469, in prime
+    st = self.seq(s.sid, 1, cachethis, i, b"",
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 367, in seq
+    return sock.call(F.compound(tag, [F.sequence(sid, seqid, cachethis,
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 121, in call
+    d = self.recv()
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 137, in recv
+    h = self.s.recv(4)
+socket.timeout: timed out

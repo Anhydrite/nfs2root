@@ -1,0 +1,34 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q1 --cells 48 --n 150 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p48.json
+[P0] up 0s rpc=6 carrier=d7bb0a6b1bcd9497
+[q1/48] 10 victims 9.6s rpc=21086
+[q1/48] 20 victims 13.9s rpc=42164
+[q1/48] 30 victims 16.6s rpc=63238
+[q1/48] 40 victims 18.9s rpc=84324
+[q1/48] 50 victims 22.9s rpc=105402
+[q1/48] 60 victims 26.1s rpc=126484
+[q1/48] 70 victims 28.3s rpc=147570
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1586, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1547, in main
+    return dict(q1=mode_q1, q2=mode_q2, q3=mode_q3)[a.mode](a)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 480, in mode_q1
+    rows.append(q1_victim(lab, pre, arm=a.arm))
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 317, in q1_victim
+    s, sess, m = lab.victim()
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 181, in victim
+    m = P.map_slots(self.kc, sess, s.n)
+  File "/home/lab/nfs2root/experiments/perm_inst1.py", line 145, in map_slots
+    return [read_slot(kc, slot_addr(kc, sess, i)) for i in range(n)]
+  File "/home/lab/nfs2root/experiments/perm_inst1.py", line 145, in <listcomp>
+    return [read_slot(kc, slot_addr(kc, sess, i)) for i in range(n)]
+  File "/home/lab/nfs2root/experiments/perm_inst1.py", line 130, in read_slot
+    raw = kc.read(a, SLOT)
+  File "/home/lab/nfs2root/experiments/kcore.py", line 40, in read
+    raise ValueError("no PT_LOAD segment for %#x" % addr)
+ValueError: no PT_LOAD segment for 0x0
+[drive] rc=1

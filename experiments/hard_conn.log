@@ -1,0 +1,101 @@
+# hard_inst2.py mode=conn n=8 2026-11-28 10:56:39
+[P0] physmap segment 0xffff965940100000-0xffff9659fffdd000 (2 GiB), scan default 0x40000000
+[P0] carrier=0eb20a6b6c45f868 opensid=0eb20a6b6c45f868 export fh=36 bytes
+[conn 01] no window in this session shows one of our group_infos
+[conn 02] no window in this session shows one of our group_infos
+[conn 03] no window in this session shows one of our group_infos
+[conn 04] no window in this session shows one of our group_infos
+[conn 05] no window in this session shows one of our group_infos
+[conn 06] no window in this session shows one of our group_infos
+[conn 07] no window in this session shows one of our group_infos
+[conn 08] no window in this session shows one of our group_infos
+[conn 09] no window in this session shows one of our group_infos
+[conn 10] no window in this session shows one of our group_infos
+[conn 11] no window in this session shows one of our group_infos
+[conn 12] no window in this session shows one of our group_infos
+[conn 13] no window in this session shows one of our group_infos
+[conn 14] no window in this session shows one of our group_infos
+[conn 15] no window in this session shows one of our group_infos
+[conn 16] no window in this session shows one of our group_infos
+[conn 17] no window in this session shows one of our group_infos
+[conn 18] no window in this session shows one of our group_infos
+[conn 19] no window in this session shows one of our group_infos
+[conn 20] no window in this session shows one of our group_infos
+[conn 21] no window in this session shows one of our group_infos
+[conn 22] no window in this session shows one of our group_infos
+[conn 23] no window in this session shows one of our group_infos
+[conn 24] sid=0eb20a6b6c45f868 t_off=0xde0 G=0xffff9659444ab140 (blob+0x319 idx 15, owner slot 15) ; owner-slot store -> 0/OK ; freed=True
+[conn 24] per-attempt xpt_users counts: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+[conn 25] no window in this session shows one of our group_infos
+[conn 26] no window in this session shows one of our group_infos
+[conn 27] no window in this session shows one of our group_infos
+[conn 28] no window in this session shows one of our group_infos
+[conn 29] no window in this session shows one of our group_infos
+[conn 30] no window in this session shows one of our group_infos
+[conn 31] no window in this session shows one of our group_infos
+[conn 32] no window in this session shows one of our group_infos
+[conn 33] no window in this session shows one of our group_infos
+[conn 34] no window in this session shows one of our group_infos
+[conn 35] no window in this session shows one of our group_infos
+[conn 36] no window in this session shows one of our group_infos
+[conn 37] sid=0eb20a6b6c45f868 t_off=0xde0 G=0xffff9659444e7040 (blob+0x219 idx 11, owner slot 11) ; owner-slot store -> 0/OK ; freed=True
+[conn 37] per-attempt xpt_users counts: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+[conn 38] sid=0eb20a6b6c45f868 t_off=0xf60 G=0xffff9659444e2000 (blob+0x59 idx 43, owner slot 43) ; owner-slot store -> 0/OK ; freed=True
+[conn 38] landing 0eb20a6b6f45 ; xpt_users now [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27] -> cleaning 26 earlier session(s)
+[conn 38] conn at G after 26 CREATE_SESSION(s) (0.40s) ; session match=True ; xp==first attempt's xp: True ; leak sees conn=True ; after clean: xpt_users count=1 cx_nx/np=('0xffff9659444f31e0', '0xffff9659444f31e0') singleton=True
+[conn 38] per-attempt xpt_users counts: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+[conn 39] no window in this session shows one of our group_infos
+[conn 40] no window in this session shows one of our group_infos
+[conn 41] no window in this session shows one of our group_infos
+[conn 42] sid=0eb20a6b6c45f868 t_off=0xde0 G=0xffff96594450d040 (blob+0x219 idx 57, owner slot 57) ; owner-slot store -> 0/OK ; freed=True
+[conn 42] landing 0eb20a6b7045 ; xpt_users now [2] -> cleaning 1 earlier session(s)
+[conn 42] conn at G after 1 CREATE_SESSION(s) (0.26s) ; session match=True ; xp==first attempt's xp: True ; leak sees conn=True ; after clean: xpt_users count=1 cx_nx/np=('0xffff9659444f31e0', '0xffff9659444f31e0') singleton=True
+[conn 42] per-attempt xpt_users counts: [2]
+[conn 43] no window in this session shows one of our group_infos
+[conn 44] no window in this session shows one of our group_infos
+[conn 45] no window in this session shows one of our group_infos
+[conn 46] no window in this session shows one of our group_infos
+[conn 47] no window in this session shows one of our group_infos
+[conn 48] no window in this session shows one of our group_infos
+[conn 49] no window in this session shows one of our group_infos
+[conn 50] no window in this session shows one of our group_infos
+[conn 51] no window in this session shows one of our group_infos
+[conn 52] no window in this session shows one of our group_infos
+[conn 53] no window in this session shows one of our group_infos
+[conn 54] no window in this session shows one of our group_infos
+[conn 55] no window in this session shows one of our group_infos
+[conn 56] no window in this session shows one of our group_infos
+[conn 57] no window in this session shows one of our group_infos
+[conn 58] no window in this session shows one of our group_infos
+[conn 59] no window in this session shows one of our group_infos
+[conn 60] sid=0eb20a6b6c45f868 t_off=0xde0 G=0xffff96594456a080 (blob+0x259 idx 36, owner slot 36) ; owner-slot store -> 0/OK ; freed=True
+[conn 60] landing 0eb20a6b7145 ; xpt_users now [2, 3] -> cleaning 2 earlier session(s)
+[conn 60] conn at G after 2 CREATE_SESSION(s) (0.20s) ; session match=True ; xp==first attempt's xp: True ; leak sees conn=True ; after clean: xpt_users count=1 cx_nx/np=('0xffff9659444f31e0', '0xffff9659444f31e0') singleton=True
+[conn 60] per-attempt xpt_users counts: [2, 3]
+[conn 61] sid=0eb20a6b6c45f868 t_off=0xde0 G=0xffff965944564000 (blob+0x1d9 idx 6, owner slot 6) ; owner-slot store -> 0/OK ; freed=True
+[conn 61] landing 0eb20a6b7245 ; xpt_users now [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31] -> cleaning 30 earlier session(s)
+[conn 61] conn at G after 30 CREATE_SESSION(s) (0.25s) ; session match=True ; xp==first attempt's xp: True ; leak sees conn=True ; after clean: xpt_users count=1 cx_nx/np=('0xffff9659444f31e0', '0xffff9659444f31e0') singleton=True
+[conn 61] per-attempt xpt_users counts: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+[conn 62] no window in this session shows one of our group_infos
+[conn 63] no window in this session shows one of our group_infos
+[conn 64] no window in this session shows one of our group_infos
+[conn 65] no window in this session shows one of our group_infos
+[conn 66] no window in this session shows one of our group_infos
+[conn 67] sid=0eb20a6b6c45f868 t_off=0xde0 G=0xffff965944590600 (blob+0x7d9 idx 56, owner slot 56) ; owner-slot store -> 0/OK ; freed=True
+[conn 67] landing 0eb20a6b7345 ; xpt_users now [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] -> cleaning 22 earlier session(s)
+[conn 67] conn at G after 22 CREATE_SESSION(s) (0.30s) ; session match=True ; xp==first attempt's xp: True ; leak sees conn=True ; after clean: xpt_users count=1 cx_nx/np=('0xffff9659444f31e0', '0xffff9659444f31e0') singleton=True
+[conn 67] per-attempt xpt_users counts: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+[conn 68] no window in this session shows one of our group_infos
+[conn 69] no window in this session shows one of our group_infos
+[conn 70] no window in this session shows one of our group_infos
+[conn 71] no window in this session shows one of our group_infos
+[conn 72] no window in this session shows one of our group_infos
+[conn 73] no window in this session shows one of our group_infos
+[conn 74] sid=0eb20a6b6c45f868 t_off=0xde0 G=0xffff9659445990c0 (blob+0x299 idx 5, owner slot 5) ; owner-slot store -> 0/OK ; freed=True
+[conn 74] per-attempt xpt_users counts: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+
+[conn] 5/8 trials landed a conn at G ; attempts needed: [None, None, 26, 1, 2, 30, 22, None]
+[conn] xpt_users of X: at landing counts=[1, 1, 1, 1, 1] (always 1 per attempt) ; after cleaning the other sessions counts=[1, 1, 1, 1, 1] singleton=[True, True, True, True, True]
+[conn] conn's cn_session == the attempt's sessionid: 5/5 ; leak sees the conn: 5/5
+[conn] cost: 1 RPC per attempt (CREATE_SESSION on one socket) versus EXCHANGE_ID+CREATE_SESSION+close (3 RPC + 1 TCP socket) per attempt; 2 sockets in total here vs one per attempt
+[done] 25.9s rc=0

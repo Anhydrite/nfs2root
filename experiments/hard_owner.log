@@ -1,0 +1,49 @@
+# hard_inst2.py mode=owner n=8 2026-11-28 11:06:29
+[P0] physmap segment 0xffff965940100000-0xffff9659fffdd000 (2 GiB), scan default 0x40000000
+[P0] carrier=0eb20a6bee45f868 opensid=0eb20a6bee45f868 export fh=36 bytes
+[own 00] slot 0 gi=0xffff965944093a00 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim=None (status [0, 0, 0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710b18 (hdr 0300000000000000)
+[own 00] slot 1 gi=0xffff965944093980 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim=None (status [0, 0, 0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710108 (hdr 0300000000000000)
+[own 00] DESTROY_SESSION -> 0/OK ; chunks still content: ['000000000e000000', '000000000e000000']
+[own 01] slot 0 gi=0xffff965943e08300 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim=None (status [0, 0, 0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710950 (hdr 0300000000000000)
+[own 01] slot 1 gi=0xffff965943e08f80 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim={'tries': 1, 'status': 0} (status [0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710b40 (hdr 0300000000000000)
+[own 01] DESTROY_SESSION -> 0/OK ; chunks still content: ['0000000000000000', '4e45504f01000000']
+[own 02] slot 0 gi=0xffff965943e08c80 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim={'tries': 2, 'status': 0} (status [0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710c58 (hdr 0300000000000000)
+[own 02] slot 1 gi=0xffff965943e083c0 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim={'tries': 12, 'status': 0} (status [0, 0, 0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710470 (hdr 0300000000000000)
+[own 02] DESTROY_SESSION -> 0/OK ; chunks still content: ['4e45504f02000000', '4e45504f0c000000']
+[own 03] slot 0 gi=0xffff965943e08880 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim=None (status [0, 0, 0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710548 (hdr 0300000000000000)
+[own 03] slot 1 gi=0xffff965943e081c0 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim=None (status [0, 0, 0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710f70 (hdr 0300000000000000)
+[own 03] DESTROY_SESSION -> 0/OK ; chunks still content: ['000000000e000000', '000000000e000000']
+[own 04] slot 0 gi=0xffff96595085e840 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim={'tries': 2, 'status': 0} (status [0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710910 (hdr 0300000000000000)
+[own 04] slot 1 gi=0xffff96595085e900 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim=None (status [0, 0, 0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710300 (hdr 0300000000000000)
+[own 04] DESTROY_SESSION -> 0/OK ; chunks still content: ['4e45504f02000000', '000000000e000000']
+[own 05] slot 0 gi=0xffff965943e08780 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim={'tries': 13, 'status': 0} (status [0, 0, 0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff9659447107c8 (hdr 0300000000000000)
+[own 05] slot 1 gi=0xffff965943e08b00 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim=None (status [0, 0, 0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710f08 (hdr 0300000000000000)
+[own 05] DESTROY_SESSION -> 0/OK ; chunks still content: ['4e45504f0d000000', '000000000e000000']
+[own 06] slot 0 gi=0xffff9659422fc100 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim={'tries': 12, 'status': 0} (status [0, 0, 0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710878 (hdr 0300000000000000)
+[own 06] slot 1 gi=0xffff9659422fcec0 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim={'tries': 2, 'status': 0} (status [0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710ce0 (hdr 0300000000000000)
+[own 06] DESTROY_SESSION -> 0/OK ; chunks still content: ['4e45504f0c000000', '4e45504f02000000']
+[own 07] slot 0 gi=0xffff9659422fc740 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim={'tries': 2, 'status': 0} (status [0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710cb8 (hdr 0300000000000000)
+[own 07] slot 1 gi=0xffff9659422fc480 store-> 0/OK freed=True (changed [0, 32, 33, 34, 35, 36, 37, 38, 39]) ; 2nd store 0/OK freed_again=False ; OPEN reclaim={'tries': 2, 'status': 0} (status [0, 0])
+         slot cred now uid=0xffffffff gid=0xffffffff gi=0xffff965944710648 (hdr 0300000000000000)
+[own 07] DESTROY_SESSION -> 0/OK ; chunks still content: ['4e45504f02000000', '4e45504f02000000']
+
+[own] 16/16 owner-slot frees worked ; 9/16 reclaimed by an OPEN ; reclaim tries [None, None, None, 1, 2, 12, None, None, 2, None, 13, None, 12, 2, 2, 2]
+[own] exactly-once (2nd store on the slot changed nothing in the freed chunk): 15/16
+[own/cmp] forged cr_principal route: armed seqid=0x0 status=0x00400000 datalen=0 opcnt=1 flags=0x0e uid=0x12345678 gid=0x0 gi=0x0 flav=0 ; DESTROY -> 0/OK ; S=0xffff9659422fcf80 freed-once=True (fp=0xee15fe71105f847e, changed [32, 33, 34, 35, 36, 37, 38, 39])
+[own/cmp] S is the cr_group_info of session V slot [0], which still points at it (gi=0xffff9659422fcf80) -> a later store or DESTROY of V runs put_group_info() on a freed chunk (double free / freelist corruption). The route also needs an OOB write (2 stores) and a whole session destroy, vs one SEQUENCE store for the owner route.
+[done] 2.8s rc=0

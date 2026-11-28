@@ -1,0 +1,9 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q3 --n 1 --broken 1 --json /home/lab/nfs2root/experiments/rate_kestrel_q3br3.json
+[P0] up 0s rpc=6 carrier=c2ce0a6b58b782e7
+[q3] cumh=0xffffffff9309cdc0 sh=0xffffffff940753d1
+[q3 00] bait={'ok': True, 'run': 10, 'page': '0xffffa039c474f000'} triple={'A': '0xffffa039c474fa40', 'S': '0xffffa039c474fa80', 'T': '0xffffa039c474fac0', 'owners': [25, 7, 8]} free={'destroy': 0, 'freed': True, 'fp_before': 'c8010000c9010000', 'fp_after': '71f40f091a58655d'} hunt={'k': 1, 'singleton': False, 'err': None} spray=None consec=None norepair=None delay=None err=forge verification failed (['T', 'S', 'A']) 0.0s
+[drive] rc=0

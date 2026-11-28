@@ -1,0 +1,230 @@
+=== inst-1 kernel-cache measurement, 2026-11-27T21:41Z ===
+
+--- T1 CONFIG (/proc/config.gz, /sys/kernel/slab) ---
+CONFIG_SLUB=y                      CONFIG_SLAB_FREELIST_RANDOM=y
+CONFIG_SLAB_MERGE_DEFAULT=y        CONFIG_SLAB_FREELIST_HARDENED=y
+CONFIG_SLUB_DEBUG=y (not _ON)      CONFIG_SLUB_CPU_PARTIAL=y
+CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y  INIT_ON_FREE: not set
+CONFIG_SLUB_TINY: absent (>=6.2 only)
+kmalloc-96: object_size=96 objs_per_slab=42 order=0 cpu_partial=30 slabs=20 objects=840 aliases=0
+kmalloc-64: object_size=64 objs_per_slab=64 order=0 cpu_partial=30 slabs=56 objects=3584 aliases=0
+
+--- T2/T3 layout run (clean boot) ---
+[T2] session=ddf8096bb3c898200100000000000000  granted maxreqs=42 maxresp_cached=100
+[T2] primed 42/42 slots (AUTH_UNIX, uid=5000+i, 14 gids=7000+14i..); byte-map session W=ddf8096bb3c898200200000000000000 primed 42/42
+[T2] kcore session object 0xffff907f82fa0600 (sessionid hit at 0xffff907f82fa0638) se_slots=0xffff907f848928a0
+
+[T2] index  slot_addr   page        off   uid(r)  gi(r)              fl datalen flags seqid
+      0  0xffff907f848928a0  0xffff907f84892000  8a0   5000  0xffff907f95588940   1     0   0x0e  1
+      1  0xffff907f848921e0  0xffff907f84892000  1e0   5001  0xffff907f95588e40   1     0   0x0e  1
+      2  0xffff907f84892180  0xffff907f84892000  180   5002  0xffff907f955885c0   1     0   0x0e  1
+      3  0xffff907f84892540  0xffff907f84892000  540   5003  0xffff907f95588100   1     0   0x0e  1
+      4  0xffff907f84892480  0xffff907f84892000  480   5004  0xffff907f95588000   1     0   0x0e  1
+      5  0xffff907f848920c0  0xffff907f84892000  0c0   5005  0xffff907f95588b00   1     0   0x0e  1
+      6  0xffff907f84892e40  0xffff907f84892000  e40   5006  0xffff907f955888c0   1     0   0x0e  1
+      7  0xffff907f84892b40  0xffff907f84892000  b40   5007  0xffff907f95588c00   1     0   0x0e  1
+      8  0xffff907f84892a20  0xffff907f84892000  a20   5008  0xffff907f955883c0   1     0   0x0e  1
+      9  0xffff907f84892420  0xffff907f84892000  420   5009  0xffff907f95588580   1     0   0x0e  1
+     10  0xffff907f84892600  0xffff907f84892000  600   5010  0xffff907f95588fc0   1     0   0x0e  1
+     11  0xffff907f84892780  0xffff907f84892000  780   5011  0xffff907f95588c80   1     0   0x0e  1
+     12  0xffff907f84892840  0xffff907f84892000  840   5012  0xffff907f95588200   1     0   0x0e  1
+     13  0xffff907f84892f00  0xffff907f84892000  f00   5013  0xffff907f95588ac0   1     0   0x0e  1
+     14  0xffff907f84892d20  0xffff907f84892000  d20   5014  0xffff907f95588e80   1     0   0x0e  1
+     15  0xffff907f84892ba0  0xffff907f84892000  ba0   5015  0xffff907f95588540   1     0   0x0e  1
+     16  0xffff907f84892960  0xffff907f84892000  960   5016  0xffff907f95588080   1     0   0x0e  1
+     17  0xffff907f84892000  0xffff907f84892000  000   5017  0xffff907f95588e00   1     0   0x0e  1
+     18  0xffff907f84892c60  0xffff907f84892000  c60   5018  0xffff907f95588140   1     0   0x0e  1
+     19  0xffff907f848929c0  0xffff907f84892000  9c0   5019  0xffff907f95588d40   1     0   0x0e  1
+     20  0xffff907f84892a80  0xffff907f84892000  a80   5020  0xffff907f95588c40   1     0   0x0e  1
+     21  0xffff907f84892ae0  0xffff907f84892000  ae0   5021  0xffff907f955887c0   1     0   0x0e  1
+     22  0xffff907f84892660  0xffff907f84892000  660   5022  0xffff907f95588800   1     0   0x0e  1
+     23  0xffff907f848923c0  0xffff907f84892000  3c0   5023  0xffff907f95588440   1     0   0x0e  1
+     24  0xffff907f84892d80  0xffff907f84892000  d80   5024  0xffff907f95588480   1     0   0x0e  1
+     25  0xffff907f84892060  0xffff907f84892000  060   5025  0xffff907f95588240   1     0   0x0e  1
+     26  0xffff907f84892cc0  0xffff907f84892000  cc0   5026  0xffff907f95588d00   1     0   0x0e  1
+     27  0xffff907f84892900  0xffff907f84892000  900   5027  0xffff907f95588a40   1     0   0x0e  1
+     28  0xffff907f848922a0  0xffff907f84892000  2a0   5028  0xffff907f95588740   1     0   0x0e  1
+     29  0xffff907f848927e0  0xffff907f84892000  7e0   5029  0xffff907f95588180   1     0   0x0e  1
+     30  0xffff907f84892f60  0xffff907f84892000  f60   5030  0xffff907f95588640   1     0   0x0e  1
+     31  0xffff907f84892de0  0xffff907f84892000  de0   5031  0xffff907f95588700   1     0   0x0e  1
+     32  0xffff907f84892720  0xffff907f84892000  720   5032  0xffff907f95588ec0   1     0   0x0e  1
+     33  0xffff907f84892300  0xffff907f84892000  300   5033  0xffff907f955886c0   1     0   0x0e  1
+     34  0xffff907f848926c0  0xffff907f84892000  6c0   5034  0xffff907f95588980   1     0   0x0e  1
+     35  0xffff907f848924e0  0xffff907f84892000  4e0   5035  0xffff907f955881c0   1     0   0x0e  1
+     36  0xffff907f84892c00  0xffff907f84892000  c00   5036  0xffff907f95588880   1     0   0x0e  1
+     37  0xffff907f84892240  0xffff907f84892000  240   5037  0xffff907f955882c0   1     0   0x0e  1
+     38  0xffff907f84892360  0xffff907f84892000  360   5038  0xffff907f955889c0   1     0   0x0e  1
+     39  0xffff907f848925a0  0xffff907f84892000  5a0   5039  0xffff907f95588680   1     0   0x0e  1
+     40  0xffff907f838ea9c0  0xffff907f838ea000  9c0   5040  0xffff907f95588600   1     0   0x0e  1
+     41  0xffff907f82e4b840  0xffff907f82e4b000  840   5041  0xffff907f955884c0   1     0   0x0e  1
+
+[T2] pages=3  distinct_addrs=42/42  stride_set=0x60,0xc0,0xa9f180,0xfa7640  offsets=0x8a0,0x1e0,0x180,0x540,0x480,0xc0,0xe40,0xb40,0xa20,0x420,0x600,0x780,0x840,0xf00,0xd20,0xba0,0x960,0x0,0xc60,0x9c0,0xa80,0xae0,0x660,0x3c0,0xd80,0x60,0xcc0,0x900,0x2a0,0x7e0,0xf60,0xde0,0x720,0x300,0x6c0,0x4e0,0xc00,0x240,0x360,0x5a0,0x9c0,0x840
+[T2] priming survived on 42/42 slots (uid read back == 5000+i); gi distinct=42  gi in one kmalloc-64 page=1
+[T2] allocation-order permutation (index -> page slot rank): 23,5,4,14,12,2,38,30,27,11,16,20,22,40,35,31,25,0,33,26,28,29,17,10,36,1,34,24,7,21,41,37,19,8,18,13,32,6,9,15,26,22
+[T2] leak order (index by ascending address): 41,40,17,25,5,2,1,37,28,33,38,23,9,4,35,3,39,10,22,34,32,11,29,12,0,27,16,19,8,20,21,7,15,36,18,26,14,24,31,6,13,30
+[T2] page 0xffff907f82e4b000: 1 slots, allocation-order offsets 840
+[T2] page 0xffff907f838ea000: 1 slots, allocation-order offsets 9c0
+[T2] page 0xffff907f84892000: 40 slots, allocation-order offsets 8a0,1e0,180,540,480,c0,e40,b40,a20,420,600,780,840,f00,d20,ba0,960,0,c60,9c0,a80,ae0,660,3c0,d80,60,cc0,900,2a0,7e0,f60,de0,720,300,6c0,4e0,c00,240,360,5a0
+[T2] page 0xffff907f82e4b000 allocation order shares a 0-long run with the longest page (one cache-wide s->random_seq, per-slab random start)
+[T2] page 0xffff907f838ea000 allocation order shares a 0-long run with the longest page (one cache-wide s->random_seq, per-slab random start)
+[T2] slots whose S(i)+0x60 is a live slot of this session: 37/42
+
+[T3-map] session W: pages=2 safe j0=35/42, probing j0=0 slot=0xffff907f95497b40 neighbour=0xffff907f95497ba0 (slot 1)
+
+[T3-map] j0=0 slot=0xffff907f95497b40 neighbour=0xffff907f95497ba0  (tag = 0xA0..0xDF pattern)
+[T3-map] j0 after the write: sl_datalen=100 (== OOB copy length), sl_opcnt=1 sl_flags=0x0e sl_seqid=2 sl_status=0x0
+[T3-map] neighbour: seqid=0 status=0xa0400000 datalen=3705395929 opcnt=57053 flags=0xdf
+[T3-map] neighbour offset  field                before            after             <- tag[i]
+         +00                sl_seqid           01                00                payload[25] (hdr)  = sl_seqid
+         +06                                   00                40                payload[31] (hdr)
+         +07                                   00                a0                tag[0]
+         +08                cr_uid             89                a1                tag[1]  = cr_uid
+         +09                                   13                a2                tag[2]
+         +0a                                   00                a3                tag[3]
+         +0b                                   00                a4                tag[4]
+         +0c                cr_gid             00                a5                tag[5]  = cr_gid
+         +0d                                   00                a6                tag[6]
+         +0e                                   00                a7                tag[7]
+         +0f                                   00                a8                tag[8]
+         +10                cr_group_info      40                a9                tag[9]  = cr_group_info
+         +11                                   83                aa                tag[10]
+         +12                                   58                ab                tag[11]
+         +13                                   95                ac                tag[12]
+         +14                                   7f                ad                tag[13]
+         +15                                   90                ae                tag[14]
+         +16                                   ff                af                tag[15]
+         +17                                   ff                b0                tag[16]
+         +18                cr_flavor          01                b1                tag[17]  = cr_flavor
+         +19                                   00                b2                tag[18]
+         +1a                                   00                b3                tag[19]
+         +1b                                   00                b4                tag[20]
+         +1c                                   00                b5                tag[21]
+         +1d                                   00                b6                tag[22]
+         +1e                                   00                b7                tag[23]
+         +1f                                   00                b8                tag[24]
+         +20                cr_raw_principal   00                b9                tag[25]  = cr_raw_principal
+         +21                                   00                ba                tag[26]
+         +22                                   00                bb                tag[27]
+         +23                                   00                bc                tag[28]
+         +24                                   00                bd                tag[29]
+         +25                                   00                be                tag[30]
+         +26                                   00                bf                tag[31]
+         +27                                   00                c0                tag[32]
+         +28                cr_principal       00                c1                tag[33]  = cr_principal
+         +29                                   00                c2                tag[34]
+         +2a                                   00                c3                tag[35]
+         +2b                                   00                c4                tag[36]
+         +2c                                   00                c5                tag[37]
+         +2d                                   00                c6                tag[38]
+         +2e                                   00                c7                tag[39]
+         +2f                                   00                c8                tag[40]
+         +30                cr_targ_princ      00                c9                tag[41]  = cr_targ_princ
+         +31                                   00                ca                tag[42]
+         +32                                   00                cb                tag[43]
+         +33                                   00                cc                tag[44]
+         +34                                   00                cd                tag[45]
+         +35                                   00                ce                tag[46]
+         +36                                   00                cf                tag[47]
+         +37                                   00                d0                tag[48]
+         +38                cr_gss_mech        00                d1                tag[49]  = cr_gss_mech
+         +39                                   00                d2                tag[50]
+         +3a                                   00                d3                tag[51]
+         +3b                                   00                d4                tag[52]
+         +3c                                   00                d5                tag[53]
+         +3d                                   00                d6                tag[54]
+         +3e                                   00                d7                tag[55]
+         +3f                                   00                d8                tag[56]
+         +40                sl_datalen         00                d9                tag[57]  = sl_datalen
+         +41                                   00                da                tag[58]
+         +42                                   00                db                tag[59]
+         +43                                   00                dc                tag[60]
+         +44                sl_opcnt           01                dd                tag[61]  = sl_opcnt
+         +45                                   00                de                tag[62]
+         +46                sl_flags           0e                df                tag[63]  = sl_flags
+         +4a                                   00                01                payload[99] (hdr)
+[T3-map] 67/96 neighbour bytes changed by one 64-byte tag
+[T3-map] neighbour bytes 0x47.. (sl_data of the neighbour) untouched: False
+[dbg] j0=17 st2=0x2753 sc=0x532700
+[dbg] j0=17 corrupted slot=25 blob=4152 st2=0x2753 sc=0x532700
+
+[T3-leak] j0=17 neighbour=0xffff907f84892060  scan-seqid=0x532700  blob=4096
+[T3-leak] slot answering the replay (machinery's own answer): 25
+[T3-leak] kcore truth: owner(S(j0)+0x60) = slot index 25 (0xffff907f84892060)
+[T3-blob] anchor test: 0 records match window=[S(j0)+0x47,..), 38 match [S(j0)+0xA7,..)
+[T3-blob] (a) memory order above the anchor (blob only): [5, 2, 1, 37, 28, 33, 38, 23, 9, 4, 35, 3, 39, 10, 22, 34, 32, 11, 29, 12, 0, 27, 16, 19, 8, 20, 21, 7, 15, 36, 18, 26, 14, 24, 31, 6, 13, 30]
+[T3-blob]     kcore truth (same page, off > off_j)   : [5, 2, 1, 37, 28, 33, 38, 23, 9, 4, 35, 3, 39, 10, 22, 34, 32, 11, 29, 12, 0, 27, 16, 19, 8, 20, 21, 7, 15, 36, 18, 26, 14, 24, 31, 6, 13, 30]
+[T3-blob]     EXACT MATCH: True  (38/38)
+[T3-blob] (b) page end at blob 3929 (last slot position 0xF60 = blob 3769), page slack=00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, next-page head=0000000000000000000000000000000000000000000000000000000000000000
+[T3-blob]     first non-slot content in the page: blob 0x19..0x19 = 
+[T3-blob] (c) anchor (corrupted slot) page offset: blob-only 0x60, kcore 0x60 ; j0 offset: blob-only 0x0, kcore 0x0
+[T3-blob] (d) anchor slot index from the blob: IMPOSSIBLE -- the window starts 0x47 bytes into the anchor, blob[0..0x18]=00000001000000000000000000000000000000000000000000 (reply header only)
+[T3-blob] provably safe (j0 -> victim) pairs above the anchor: [(2, 1), (1, 37), (37, 28), (28, 33), (33, 38), (38, 23), (23, 9), (9, 4), (4, 35), (35, 3), (3, 39), (39, 10), (10, 22), (22, 34), (34, 32), (32, 11), (11, 29), (29, 12), (12, 0), (0, 27), (27, 16), (16, 19), (19, 8), (8, 20), (20, 21), (21, 7), (7, 15), (15, 36), (36, 18), (18, 26), (26, 14), (14, 24), (24, 31), (31, 6), (13, 30)]
+[T3-leak] machinery's protocol-side answer for the anchor: slot 25 (kcore: 25) -> agreement True
+
+[T3] distinct 14-gid group_info addresses of this session (42): 0xffff907f95588000,0xffff907f95588080,0xffff907f95588100,0xffff907f95588140,0xffff907f95588180,0xffff907f955881c0
+[T3] blob -> /home/lab/nfs2root/experiments/perm_inst1_blob.bin (4096 bytes), json -> perm_inst1_layout.json
+
+--- T4 neighbour safety (42/84/126) ---
+
+[T4]   page 0xffff9dce82fbe000 (40 slots) alloc-order c00,de0,9c0,6c0,240,4e0,120,960,780,660,e40,a80,f60,540,840,900,d80,2a0,d20,ea0,f00,3c0,0,b40,720,1e0,480,cc0,300,60,5a0,360,7e0,a20,ba0,180,420,8a0,ae0,600
+[T4]   page 0xffff9dce839a5000 (1 slots) alloc-order d20
+[T4]   page 0xffff9dce841e6000 (1 slots) alloc-order d80
+[T4] maxreqs=42  granted=42 primed=42 pages=3 slots/page=40,1,1
+[T4] maxreqs=42  live-neighbour j0: 37/42 = 0.881
+[T4] maxreqs=42  not-forgeable j0: 0,12,29,40,41
+
+[T4]   page 0xffff9dce82fca000 (5 slots) alloc-order d80,420,ba0,ea0,c0
+[T4]   page 0xffff9dce84393000 (1 slots) alloc-order ba0
+[T4]   page 0xffff9dce84820000 (36 slots) alloc-order 8a0,300,d20,780,120,a80,7e0,1e0,360,2a0,480,de0,4e0,f00,e40,6c0,cc0,f60,960,0,540,60,660,c00,600,a20,b40,240,d80,420,ba0,ea0,c0,9c0,840,c60
+[T4]   page 0xffff9dce84ab6000 (42 slots) alloc-order 5a0,ae0,900,720,180,8a0,300,d20,780,120,a80,7e0,1e0,360,2a0,480,de0,4e0,f00,e40,6c0,cc0,f60,960,0,540,60,660,c00,600,a20,b40,240,d80,420,ba0,ea0,c0,9c0,840,c60,3c0
+[T4] maxreqs=84  granted=84 primed=84 pages=4 slots/page=5,1,36,42
+[T4] maxreqs=84  live-neighbour j0: 70/84 = 0.833
+[T4] maxreqs=84  not-forgeable j0: 0,4,5,8,15,17,20,36,59,79,80,81,82,83
+
+[T4]   page 0xffff9dce83cb4000 (37 slots) alloc-order 360,2a0,480,de0,4e0,f00,e40,6c0,cc0,f60,960,0,540,60,660,c00,600,a20,b40,240,d80,420,ba0,ea0,c0,9c0,840,c60,3c0,5a0,ae0,900,720,180,8a0,300,d20
+[T4]   page 0xffff9dce959dd000 (42 slots) alloc-order 4e0,f00,e40,6c0,cc0,f60,960,0,540,60,660,c00,600,a20,b40,240,d80,420,ba0,ea0,c0,9c0,840,c60,3c0,5a0,ae0,900,720,180,8a0,300,d20,780,120,a80,7e0,1e0,360,2a0,480,de0
+[T4]   page 0xffff9dce959fe000 (42 slots) alloc-order b40,240,d80,420,ba0,ea0,c0,9c0,840,c60,3c0,5a0,ae0,900,720,180,8a0,300,d20,780,120,a80,7e0,1e0,360,2a0,480,de0,4e0,f00,e40,6c0,cc0,f60,960,0,540,60,660,c00,600,a20
+[T4]   page 0xffff9dceb6808000 (5 slots) alloc-order 120,a80,7e0,1e0,360
+[T4] maxreqs=126 granted=126 primed=126 pages=4 slots/page=37,42,42,5
+[T4] maxreqs=126 live-neighbour j0: 114/126 = 0.905
+[T4] maxreqs=126 not-forgeable j0: 9,17,24,32,33,70,84,121,122,123,124,125
+[T4] DESTROY 3cf8096b9d4e15710100000000000000 -> (0, [(53, 0, 20), (44, 0, 64)])
+[T4] DESTROY 3cf8096b9d4e15710200000000000000 -> (0, [(53, 0, 20), (44, 0, 64)])
+[T4] DESTROY 3cf8096b9d4e15710300000000000000 -> (0, [(53, 0, 20), (44, 0, 64)])
+
+--- T5 one safe free proof ---
+[T5] leak source S=8df8096b35de1aef0400000000000000 primed=42/42, 32 safe j0, leak at j0=18 (off 0x0)
+[T5] leak j0=18 blob=4096 records=35 corrupted slot=10 order=[15, 23, 31, 17, 34, 11, 26, 21, 19, 14, 32, 22, 1, 36, 29, 27, 6, 9, 7, 3, 24, 0, 20, 16, 30, 33, 4, 12, 25, 28, 2, 8, 5, 13, 35]
+[T5] G=0xffff88c443c623c0 (slot 15): usage=1 ngroups=14 gids=[7210, 7211, 7212, 7213]  referenced by S slots [15]
+[T5] G2=0xffff88c443c62c80 (slot 23): usage=1 ngroups=14 gids=[7322, 7323, 7324, 7325]  referenced by S slots [23]
+
+[T5] destroy target D=8df8096b35de1aef0500000000000000 primed=42/42; 18 feasible j0, 9 consecutive (t,t+1) target pairs
+[T5] targets: slot 29 (written via j0=14) and slot 30 (via j0=28); slot 28 stays untouched (its group_info = the expected fp)
+[T5] slot 28 group_info (expected next of the first kfree) = 0xffff88c4447e7f80
+[T5] tag via j0=14 -> slot 29 (0xffff88c44452a9c0), reply status=(0, [])
+[T5]   before: uid=6029 gid=0 gi=0xffff88c4447e7cc0 prin=0x0 raw=0x0 targ=0x0 gss=0x0 datalen=0 flags=0x0e
+[T5]   after : uid=0xfffffffe gid=0xfffffffe gi=0x0 prin=0xffff88c443c62c80 raw=0x0 targ=0x0 gss=0x0 datalen=0 flags=0x0e
+[T5]   CHECK neighbour+0x28 == 0xffff88c443c62c80 : True ; neighbour+0x10 == 0 : True
+[T5] tag via j0=28 -> slot 30 (0xffff88c44452a720), reply status=(0, [])
+[T5]   before: uid=6030 gid=0 gi=0xffff88c4447e7d80 prin=0x0 raw=0x0 targ=0x0 gss=0x0 datalen=0 flags=0x0e
+[T5]   after : uid=0xfffffffe gid=0xfffffffe gi=0x0 prin=0xffff88c443c623c0 raw=0x0 targ=0x0 gss=0x0 datalen=0 flags=0x0e
+[T5]   CHECK neighbour+0x28 == 0xffff88c443c623c0 : True ; neighbour+0x10 == 0 : True
+[T5] before DESTROY, 0xffff88c443c62c80 = 010000000e0000009a1c00009b1c00009c1c00009d1c00009e1c00009f1c0000a01c0000a11c0000a21c0000a31c0000a41c0000a51c0000a61c0000a71c0000
+[T5] before DESTROY, 0xffff88c443c623c0 = 010000000e0000002a1c00002b1c00002c1c00002d1c00002e1c00002f1c0000301c0000311c0000321c0000331c0000341c0000351c0000361c0000371c0000
+[T5] pre-DESTROY se_ref=0 se_flags=0x0 (want ref==0, DEAD(0x10) clear)
+[T5] DESTROY 8df8096b35de1aef0500000000000000 -> reply (0, [(53, 0, 20), (44, 0, 64)])
+[T5] session D found again in kcore: None (None == freed)
+[T5] after  DESTROY, 0xffff88c443c62c80 = 010000000e0000009a1c00009b1c00009c1c00009d1c00009e1c00009f1c0000ae7438da15d54c7aa21c0000a31c0000a41c0000a51c0000a61c0000a71c0000
+[T5]   changed bytes: 0x20:a0>ae,0x21:1c>74,0x22:00>38,0x23:00>da,0x24:a1>15,0x25:1c>d5,0x26:00>4c,0x27:00>7a
+[T5] after  DESTROY, 0xffff88c443c623c0 = 010000000e0000002a1c00002b1c00002c1c00002d1c00002e1c00002f1c0000ee7338da15d5433a321c0000331c0000341c0000351c0000361c0000371c0000
+[T5]   changed bytes: 0x20:30>ee,0x21:1c>73,0x22:00>38,0x23:00>da,0x24:31>15,0x25:1c>d5,0x26:00>43,0x27:00>3a
+[T5] predicted freelist: next(0xffff88c443c623c0)=0xffff88c443c62c80  next(0xffff88c443c62c80)=0xffff88c4447e7f80
+[T5] predicted LIFO relation: next(0xffff88c443c623c0) == 0xffff88c443c62c80
+[T5] implied kmem_cache->random = 0x259f9b925d76a091
+[T5] decode: next(0xffff88c443c623c0)=0xffff88c443c62c80 (want 0xffff88c443c62c80 -> True), next(0xffff88c443c62c80)=0xffff88c443c62bc0 (canonical or 0 -> True)
+[T5] both frees left a SLUB freelist pointer at obj+0x20 (kmalloc-64 freepointer offset), i.e. kfree(0xffff88c443c62c80) and kfree(0xffff88c443c623c0) really happened
+[T5] (info) if the previous head had been gi(slot 28)=0xffff88c4447e7f80 the same random would be 0x259f9b925acef4d1 -> delta 0x7b85440
+[T5] kmalloc_caches[6]=0xffff88c441042b00 size=64 object_size=64 freelist_off=0x1 name@+0xa8='!' ; qword==random at ['+0xb8']
+[T5] kmalloc_caches[20]=0xffff88c441043200 size=64 object_size=64 freelist_off=0x1 name@+0xa8='!' ; qword==random at none
+[T5] kmalloc_caches[34]=0xffff88c44104c100 size=64 object_size=64 freelist_off=0x1 name@+0xa8='!' ; qword==random at none
+[T5] G still referenced by S slots [15] (read back: [15]) -- stopping here

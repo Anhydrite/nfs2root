@@ -1,0 +1,16 @@
+[drive] run probe --nodestroy 1 --vsplots --json /home/lab/nfs2root/experiments/zg_probe1.json
+usage: zg_zero_oracle.py [-h] [--host HOST] [--port PORT] [--n N]
+                         [--vslots VSLOTS] [--taglen TAGLEN]
+                         [--verbose VERBOSE] [--nodestroy NODESTROY]
+                         [--json JSON]
+                         {probe,v1,v2,v3}
+zg_zero_oracle.py: error: unrecognized arguments: --vsplots
+[drive] rc=2
+[drive] run probe --nodestroy 1 --vslots 12 --json /home/lab/nfs2root/experiments/zg_probe1.json
+[P0] up 0s rpc=6 carrier=51fa0a6b782de119
+{
+ "nslots": 12,
+ "taglen": 64,
+ "err": "no bait run>=3"
+}
+[drive] rc=0

@@ -1,0 +1,20 @@
+#cloud-config
+hostname: nfs2root-lab
+manage_etc_hosts: true
+users:
+  - name: lab
+    gecos: nfs2root lab
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    lock_passwd: false
+    ssh_authorized_keys:
+      - @SSH_PUBKEY@
+ssh_pwauth: false
+disable_root: true
+package_update: false
+package_upgrade: false
+growpart:
+  mode: auto
+  devices: ["/"]
+  ignore_growroot_disabled: true
+resize_rootfs: true

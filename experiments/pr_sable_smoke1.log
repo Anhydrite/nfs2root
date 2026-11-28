@@ -1,0 +1,43 @@
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run smoke --cells pre=48,align=1 --json /home/lab/nfs2root/experiments/pr_sable_smoke1.json
+[P0] up 0s rpc=6 carrier=f4df0a6b5853c700
+{
+ "cfg": "pre=48,j=42,align=1",
+ "align": {
+  "ruler_first": 31,
+  "ruler_last": 2,
+  "pad": 0,
+  "npages": 6
+ },
+ "sid": "f4df0a6b5853c7003400000000000000",
+ "gid0": 31502,
+ "anchors": 0,
+ "slots_per_page": {
+  "18446614395986526208": 3,
+  "18446614395829252096": 39
+ },
+ "one_page": false,
+ "n_gi_pages": 1,
+ "gi_page_hist": {
+  "42389": 42
+ },
+ "pages": [],
+ "run3": false,
+ "run3_all": false,
+ "vote2": false,
+ "joint": false,
+ "joint_leak": false,
+ "best_n_live": 0,
+ "best_run_live": 0,
+ "gi_adjacent": false,
+ "gi_instances": 0,
+ "diag": [],
+ "rpc": 2108,
+ "secs": 4.22
+}
+cost {'rpc': 2114, 'secs': 4.23}
+[drive] rc=0

@@ -1,0 +1,30 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (90s)
+[guest] nfsd grace period ended
+[drive] run q1 --cells 4 --n 150 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p4.json
+[P0] up 0s rpc=6 carrier=3bba0a6b6b6d5fba
+[q1/4] 10 victims 9.3s rpc=2162
+[q1/4] 20 victims 11.0s rpc=4324
+[q1/4] 30 victims 14.0s rpc=6498
+[q1/4] 40 victims 15.2s rpc=8676
+[q1/4] 50 victims 17.3s rpc=10858
+[q1/4] 60 victims 18.4s rpc=13020
+[q1/4] 70 victims 19.6s rpc=15194
+[q1/4] 80 victims 20.7s rpc=17360
+[q1/4] 90 victims 22.6s rpc=19538
+[q1/4] 100 victims 24.4s rpc=21700
+[q1/4] 110 victims 25.7s rpc=23878
+[q1/4] 120 victims 27.2s rpc=26056
+[q1/4] 130 victims 28.3s rpc=28222
+[q1/4] 140 victims 29.4s rpc=30384
+[q1/4] 150 victims 30.5s rpc=32558
+[q1/4] n=150 anchors=77 run3=7(  4.7% [ 2.3,  9.3]) vote2=6(  4.0% [ 1.8,  8.5]) joint=0(  0.0% [ 0.0,  2.5]) arm: run3=7/77 joint=6 costs rpc=32558 30s
+[drive] rc=0
+[guest] waiting for nfsd grace (60s)
+Connection to 127.0.0.1 closed by remote host.
+[drive] run q1 --cells 4 --n 150 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p4.json
+[multi][!] inst-2: not running; ./lab/multi.sh up 2
+[drive] rc=1

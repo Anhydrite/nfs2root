@@ -1,0 +1,77 @@
+{
+ "mode": "ab",
+ "host": "10.0.3.50",
+ "port": 2049,
+ "ok": false,
+ "iters": [],
+ "done": 0,
+ "witness": [
+  {
+   "tag": "W0",
+   "ok": true,
+   "sid": "63c80a6b86ddb0460702000000000000",
+   "n": 42,
+   "targets": [
+    "0xd00d0077"
+   ],
+   "arm": {
+    "w": 0,
+    "t": 7,
+    "q": "0x532700",
+    "records": 8,
+    "pairs": 5
+   },
+   "forged": [
+    {
+     "w": 8,
+     "idx": 11,
+     "off": "0x139",
+     "target": "0xd00d0077",
+     "leak": {
+      "uid": "0xd00d000b",
+      "gid": "0x0",
+      "gi": "0x0",
+      "flavor": "0x0",
+      "rawp": "0x0",
+      "prin": "0xd00d0077",
+      "targ": "0x0",
+      "gss": "0x0",
+      "datalen": "0x0",
+      "flags": "0xe"
+     }
+    }
+   ],
+   "t": 0.317,
+   "cleanup": {
+    "ok": true,
+    "reply": 0
+   }
+  }
+ ],
+ "secs": 60.41,
+ "rpc": {
+  "connect": 89,
+  "rpc": 2124
+ },
+ "stats": {
+  "open": 1,
+  "replay": 1232
+ },
+ "gates": [
+  {
+   "gate": "P0 bootstrap (export + OPEN sanity)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "T1 1/1 witness vehicles verified and cleaned",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "T1 0/3 leak-verified vehicle DESTROY (reply 0) + kfree proven from the leak",
+   "ok": false,
+   "detail": ""
+  }
+ ]
+}

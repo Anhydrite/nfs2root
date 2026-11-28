@@ -1,0 +1,285 @@
+{
+ "nslots": 42,
+ "taglen": 64,
+ "bait_tries": [
+  [
+   10,
+   true
+  ]
+ ],
+ "bait": {
+  "ok": true,
+  "run": 10,
+  "page": "0xffff9f5dc41ec000",
+  "owners": [
+   1,
+   10,
+   27
+  ]
+ },
+ "vehicle": {
+  "sid": "7afd0a6bd55835741800000000000000",
+  "primed": [
+   42,
+   42
+  ],
+  "mr": 42,
+  "pages": {
+   "18446637823776157696": 31,
+   "18446637824022011904": 11
+  }
+ },
+ "primed_ok": true,
+ "pre_safe": [],
+ "anchors": [
+  {
+   "w": 15,
+   "t": 3,
+   "w_off": "0x0",
+   "t_off": "0x60",
+   "pairs": 12
+  },
+  {
+   "w": 3,
+   "t": 8,
+   "w_off": "0x60",
+   "t_off": "0xc0",
+   "pairs": 11
+  },
+  {
+   "w": 8,
+   "t": 28,
+   "w_off": "0xc0",
+   "t_off": "0x120",
+   "pairs": 11
+  },
+  {
+   "w": 28,
+   "t": 29,
+   "w_off": "0x120",
+   "t_off": "0x180",
+   "pairs": 10
+  },
+  {
+   "w": 29,
+   "t": 27,
+   "w_off": "0x180",
+   "t_off": "0x1e0",
+   "pairs": 10
+  },
+  {
+   "w": 27,
+   "t": 4,
+   "w_off": "0x1e0",
+   "t_off": "0x240",
+   "pairs": 9
+  },
+  {
+   "w": 4,
+   "t": 2,
+   "w_off": "0x240",
+   "t_off": "0x2a0",
+   "pairs": 9
+  },
+  {
+   "w": 21,
+   "t": 17,
+   "w_off": "0x420",
+   "t_off": "0x480",
+   "pairs": 8
+  },
+  {
+   "w": 25,
+   "t": 12,
+   "w_off": "0x600",
+   "t_off": "0x660",
+   "pairs": 7
+  },
+  {
+   "w": 12,
+   "t": 20,
+   "w_off": "0x660",
+   "t_off": "0x6c0",
+   "pairs": 7
+  },
+  {
+   "w": 0,
+   "t": 16,
+   "w_off": "0xa80",
+   "t_off": "0xae0",
+   "pairs": 6
+  },
+  {
+   "w": 16,
+   "t": 13,
+   "w_off": "0xae0",
+   "t_off": "0xb40",
+   "pairs": 6
+  },
+  {
+   "w": 13,
+   "t": 1,
+   "w_off": "0xb40",
+   "t_off": "0xba0",
+   "pairs": 5
+  },
+  {
+   "w": 1,
+   "t": 6,
+   "w_off": "0xba0",
+   "t_off": "0xc00",
+   "pairs": 5
+  },
+  {
+   "w": 6,
+   "t": 7,
+   "w_off": "0xc00",
+   "t_off": "0xc60",
+   "pairs": 4
+  },
+  {
+   "w": 7,
+   "t": 9,
+   "w_off": "0xc60",
+   "t_off": "0xcc0",
+   "pairs": 4
+  },
+  {
+   "w": 9,
+   "t": 5,
+   "w_off": "0xcc0",
+   "t_off": "0xd20",
+   "pairs": 3
+  },
+  {
+   "w": 5,
+   "t": 24,
+   "w_off": "0xd20",
+   "t_off": "0xd80",
+   "pairs": 3
+  }
+ ],
+ "anchor": {
+  "w": 15,
+  "t": 3,
+  "w_addr": "0xffff9f5dc2767000",
+  "t_addr": "0xffff9f5dc2767060",
+  "w_off": "0x0",
+  "pairs": [
+   [
+    8,
+    28,
+    "0xffff9f5dc2767120"
+   ],
+   [
+    29,
+    27,
+    "0xffff9f5dc27671e0"
+   ],
+   [
+    4,
+    2,
+    "0xffff9f5dc27672a0"
+   ]
+  ]
+ },
+ "plan": [
+  [
+   4,
+   2,
+   "0xffff9f5dc27672a0",
+   "T"
+  ],
+  [
+   29,
+   27,
+   "0xffff9f5dc27671e0",
+   "S"
+  ],
+  [
+   8,
+   28,
+   "0xffff9f5dc2767120",
+   "A"
+  ]
+ ],
+ "anchor_rule": true,
+ "arm": {
+  "st1": 0,
+  "st2": 10067,
+  "armed": true,
+  "status": "0xfa2a0000",
+  "replayable": true,
+  "seqid": "0x532700",
+  "slot": {
+   "i": -1,
+   "addr": "0xffff9f5dc2767060",
+   "off": "0x60",
+   "seqid": "0x532700",
+   "st": "0xfa2a0000",
+   "uid": "0xffffffff",
+   "gid": "0xffffffff",
+   "gi": "0xfffffe0000000008",
+   "flv": 0,
+   "raw": "0x0",
+   "prin": "0x0",
+   "targ": "0x1000000000000",
+   "gss": "0x53270000350000",
+   "dl": 4096,
+   "op": 1,
+   "fl": "0xe"
+  }
+ },
+ "replay": {
+  "st": 10063,
+  "err": "no blob",
+  "n": 0,
+  "full": 44,
+  "head": "5000062f0000000100000000000000000000000000000000",
+  "q": "0x2",
+  "i": 3
+ },
+ "err": "replay: no blob",
+ "disarm": {
+  "st": 0,
+  "succ": {
+   "i": -1,
+   "addr": "0xffff9f5dc2767060",
+   "off": "0x60",
+   "seqid": "0x0",
+   "st": "0x400000",
+   "uid": "0xfffffffe",
+   "gid": "0xfffffffe",
+   "gi": "0x0",
+   "flv": 6,
+   "raw": "0x0",
+   "prin": "0x0",
+   "targ": "0x0",
+   "gss": "0x0",
+   "dl": 0,
+   "op": 0,
+   "fl": "0x0"
+  },
+  "succ_safe": true,
+  "reprime": 0,
+  "succ2": {
+   "i": -1,
+   "addr": "0xffff9f5dc2767060",
+   "off": "0x60",
+   "seqid": "0x1",
+   "st": "0x0",
+   "uid": "0xffffffff",
+   "gid": "0xffffffff",
+   "gi": "0xffff9f5dc3010b00",
+   "flv": 0,
+   "raw": "0x0",
+   "prin": "0x0",
+   "targ": "0x0",
+   "gss": "0x0",
+   "dl": 0,
+   "op": 1,
+   "fl": "0xc"
+  },
+  "succ2_safe": true
+ }
+}

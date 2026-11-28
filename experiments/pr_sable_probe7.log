@@ -1,0 +1,250 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run probe --cells pre=48 --json /home/lab/nfs2root/experiments/pr_sable_probe7.json
+[P0] up 0s rpc=6 carrier=d2e20a6b1712003d
+{
+ "create_unprimed_42slots": {
+  "slabs": {
+   "kmalloc-128": 1,
+   "dentry": 25,
+   "io_kiocb": 10,
+   "kmalloc-192": 1,
+   "filp": -1,
+   "inode_cache": 36
+  },
+  "total_objects": {
+   "dentry": 231,
+   "io_kiocb": -16,
+   "kmalloc-192": 21,
+   "inode_cache": 208
+  },
+  "objects_partial": {
+   "io_kiocb": -25,
+   "filp": 264
+  }
+ },
+ "prime_1_slot_14gids": {
+  "slabs": {
+   "filp": 7
+  },
+  "total_objects": {
+   "io_kiocb": 32,
+   "filp": 32
+  },
+  "objects_partial": {
+   "io_kiocb": 82,
+   "filp": 38
+  }
+ },
+ "prime_41_more": {
+  "slabs": {
+   "io_kiocb": 3,
+   "filp": -4
+  },
+  "total_objects": {
+   "io_kiocb": -48,
+   "filp": -64
+  },
+  "objects_partial": {
+   "io_kiocb": -82,
+   "filp": 45
+  }
+ },
+ "prespray_48_x42": {
+  "slabs": {
+   "kmalloc-512": 4,
+   "kmalloc-96": 48,
+   "kmalloc-64": 31,
+   "io_kiocb": -13,
+   "filp": -9
+  },
+  "total_objects": {
+   "kmalloc-512": 32,
+   "kmalloc-96": 2016,
+   "kmalloc-64": 1984,
+   "io_kiocb": -80,
+   "filp": 112
+  },
+  "objects_partial": {
+   "kmalloc-512": -35,
+   "io_kiocb": 443,
+   "filp": -181
+  }
+ },
+ "_counters_create": {
+  "c64": {
+   "objects": "5696 N0=5696",
+   "slabs": "89 N0=89",
+   "cpu_slabs": "1 N0=1",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "0(0)",
+   "objects_partial": "0"
+  },
+  "c96": {
+   "objects": "2940 N0=2940",
+   "slabs": "70 N0=70",
+   "cpu_slabs": "1 N0=1",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "0(0)",
+   "objects_partial": "0"
+  },
+  "drc": {
+   "objects": "16832 N0=16832",
+   "slabs": "526 N0=526",
+   "cpu_slabs": "4 N0=4",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "3(3) C0=3(3)",
+   "objects_partial": "0"
+  },
+  "cred": {
+   "objects": "231 N0=231",
+   "slabs": "11 N0=11",
+   "cpu_slabs": "8 N0=8",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "7(7) C0=7(7)",
+   "objects_partial": "0"
+  }
+ },
+ "victim_create": {
+  "slabs": {
+   "kmalloc-96": 1,
+   "dentry": 1,
+   "io_kiocb": 6,
+   "filp": 4,
+   "inode_cache": 1
+  },
+  "total_objects": {
+   "kmalloc-96": 42,
+   "dentry": 21,
+   "inode_cache": 13
+  },
+  "objects_partial": {
+   "io_kiocb": -443,
+   "filp": 444
+  }
+ },
+ "victim_prime": {
+  "slabs": {
+   "kmalloc-128": 1,
+   "kmalloc-64": 1,
+   "io_kiocb": 3,
+   "filp": 2
+  },
+  "total_objects": {
+   "kmalloc-128": 32,
+   "kmalloc-64": 64,
+   "io_kiocb": 32,
+   "filp": -64
+  },
+  "objects_partial": {
+   "io_kiocb": 78,
+   "filp": -362
+  }
+ },
+ "_counters_end": {
+  "c64": {
+   "objects": "5760 N0=5760",
+   "slabs": "90 N0=90",
+   "cpu_slabs": "1 N0=1",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "0(0)",
+   "objects_partial": "0"
+  },
+  "c96": {
+   "objects": "2982 N0=2982",
+   "slabs": "71 N0=71",
+   "cpu_slabs": "1 N0=1",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "0(0)",
+   "objects_partial": "0"
+  },
+  "drc": {
+   "objects": "16832 N0=16832",
+   "slabs": "526 N0=526",
+   "cpu_slabs": "4 N0=4",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "3(3) C0=3(3)",
+   "objects_partial": "0"
+  },
+  "cred": {
+   "objects": "231 N0=231",
+   "slabs": "11 N0=11",
+   "cpu_slabs": "8 N0=8",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "7(7) C0=7(7)",
+   "objects_partial": "0"
+  }
+ },
+ "victim": {
+  "sid": "d2e20a6b1712003d3400000000000000",
+  "gid0": 31502,
+  "anchors": 1,
+  "slots_per_page": {
+   "18446614858594918400": 2,
+   "18446614858594795520": 40
+  },
+  "one_page": false,
+  "n_gi_pages": 1,
+  "own_hi": [],
+  "gi_page_hist": {
+   "29": 42
+  },
+  "pages": [
+   {
+    "run": 0,
+    "run_live": 0,
+    "run_live_vis": 0,
+    "n_gi": 0,
+    "n_live": 0,
+    "n_ours": 0,
+    "kind": "slot",
+    "delta": [
+     29
+    ],
+    "own_hi": [],
+    "t_off": 3552,
+    "vote": {
+     "n_votes": 0,
+     "n_records": 0,
+     "agree2": false,
+     "top_eq": false,
+     "idx": []
+    }
+   }
+  ],
+  "run3": false,
+  "run3_all": false,
+  "vote2": false,
+  "joint": false,
+  "joint_leak": false,
+  "best_n_live": 0,
+  "best_run_live": 0,
+  "gi_adjacent": false,
+  "gi_instances": 0,
+  "diag": [
+   [
+    3552,
+    0,
+    0,
+    "slot",
+    [
+     29
+    ]
+   ]
+  ]
+ }
+}
+cost {'rpc': 2156, 'secs': 0.34}
+[drive] rc=0

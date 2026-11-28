@@ -1,0 +1,62 @@
+veh2_delve -- run log (inst-2, ssh 2224, nfsd 10.0.3.50:2049, 5.10.0-46-cloud-amd64)
+all numbers: /proc/kcore ground truth + the leak-visible 4096-byte window
+
+M1 m1a: slots/veh=12 vehicles=12 in_session_succ=32 arms=32 correct=32 wrong=0 skip_foreign=112 skip_unclean=0 disarm0=32 disarmed_clean=32 collateral=0 unreadable=0 rearm=12 destroy0=12 probes=672 secs=1.8 succ_seqid_after={'0x0': 32}
+   veh  0 pages=[12] pairs_found=3/3 secs=0.10 destroy=0
+   veh  1 pages=[12] pairs_found=3/3 secs=0.16 destroy=0
+   veh  2 pages=[2, 2, 8] pairs_found=1/1 secs=0.22 destroy=0
+   veh  3 pages=[12] pairs_found=1/1 secs=0.04 destroy=0
+   veh  4 pages=[12] pairs_found=4/4 secs=0.13 destroy=0
+   veh  5 pages=[12] pairs_found=3/3 secs=0.19 destroy=0
+   veh  6 pages=[12] pairs_found=1/1 secs=0.04 destroy=0
+   veh  7 pages=[12] pairs_found=3/3 secs=0.11 destroy=0
+   veh  8 pages=[12] pairs_found=3/3 secs=0.12 destroy=0
+   veh  9 pages=[12] pairs_found=4/4 secs=0.15 destroy=0
+   veh 10 pages=[12] pairs_found=3/3 secs=0.45 destroy=0
+   veh 11 pages=[12] pairs_found=3/3 secs=0.13 destroy=0
+M1 m1b: slots/veh=42 vehicles=3 in_session_succ=88 arms=88 correct=88 wrong=0 skip_foreign=38 skip_unclean=0 disarm0=88 disarmed_clean=88 collateral=0 unreadable=0 rearm=3 destroy0=3 probes=7128 secs=3.3 succ_seqid_after={'0x0': 88}
+   veh  0 pages=[15, 27] pairs_found=22/22 secs=0.78 destroy=0
+   veh  1 pages=[42] pairs_found=41/41 secs=2.12 destroy=0
+   veh  2 pages=[12, 1, 29] pairs_found=25/25 secs=0.38 destroy=0
+
+M2: 3-forge vehicle + ONE one-op DESTROY, n=10, ok=10
+   0 d=18(off 0x0) t=32(off 0x60) pairs=['0x180', '0x300', '0x3c0'] forge=True disarm=True destroy=0 victim_ch=[26, 27, 28] conn_ch=[21] kinds=['conn', 'victim'] gi={'live': 35, 'dangling': 4} health=True
+   1 d=17(off 0x0) t=3(off 0x60) pairs=['0x180', '0x300', '0x3c0'] forge=True disarm=True destroy=0 victim_ch=[5, 6, 7] conn_ch=[2] kinds=['conn', 'victim'] gi={'live': 37, 'dangling': 2} health=True
+   2 d=18(off 0x0) t=32(off 0x60) pairs=['0x180', '0x300', '0x3c0'] forge=True disarm=True destroy=0 victim_ch=[17, 18, 19] conn_ch=[] kinds=['conn', 'victim'] gi={'live': 36, 'dangling': 3} health=True
+   3 d=17(off 0x0) t=3(off 0x60) pairs=['0x180', '0x300', '0x3c0'] forge=True disarm=True destroy=0 victim_ch=[29, 30, 31] conn_ch=[35] kinds=['conn', 'victim'] gi={'live': 35, 'dangling': 4} health=True
+   4 d=21(off 0x0) t=40(off 0x60) pairs=['0x120', '0x1e0', '0x2a0'] forge=True disarm=True destroy=0 victim_ch=[9, 10, 11] conn_ch=[] kinds=['victim'] gi={'live': 36, 'dangling': 3} health=True
+   5 d=19(off 0x0) t=0(off 0x60) pairs=['0x120', '0x1e0', '0x2a0'] forge=True disarm=True destroy=0 victim_ch=[29, 30, 31] conn_ch=[] kinds=['conn', 'victim'] gi={'live': 35, 'dangling': 4} health=True
+   6 d=21(off 0x0) t=40(off 0x60) pairs=['0x120', '0x1e0', '0x2a0'] forge=True disarm=True destroy=0 victim_ch=[17, 18, 19] conn_ch=[56] kinds=['conn', 'victim'] gi={'live': 35, 'dangling': 4} health=True
+   7 d=23(off 0x0) t=37(off 0x60) pairs=['0x120', '0x1e0', '0x2a0'] forge=True disarm=True destroy=0 victim_ch=[38, 39, 40] conn_ch=[15] kinds=['conn', 'victim'] gi={'dangling': 4, 'live': 35} health=True
+   8 d=17(off 0x0) t=31(off 0x60) pairs=['0x120', '0x1e0', '0x2a0'] forge=True disarm=True destroy=0 victim_ch=[11, 12, 13] conn_ch=[] kinds=['conn', 'victim'] gi={'live': 35, 'dangling': 4} health=True
+   9 d=0(off 0xc0) t=28(off 0x120) pairs=['0x1e0', '0x2a0', '0x360'] forge=True disarm=True destroy=0 victim_ch=[57, 58, 59] conn_ch=[] kinds=['conn', 'victim'] gi={'live': 36, 'dangling': 3} health=True
+   sample forged cred (leak == kcore): {"kind": "T", "off": "0x319", "pass_": true, "leak": {"uid": "0x12345678", "prin": "0xffff947ac55f3700", "gi": "0x0", "rawp": "0x0", "targ": "0x0", "gss": "0x0", "flags": "0xe", "datalen": 0}, "kc": {"uid": "0x12345678", "prin": "0xffff947ac55f3700", "gi": "0x0", "rawp": "0x0", "targ": "0x0", "gss": "0x0", "flags": "0xe", "datalen": 0}}
+
+M3: disarm sufficiency, n=10 ok=10 armed_shape=10 all_zero=10 destroy0=10
+   armed   : {"i": null, "addr": "0xffff947ac1aaf3c0", "off": "0x3c0", "seqid": "0x532700", "status": "0xfa2a0000", "uid": "0xffffffff", "gid": "0xffffffff", "gi": "0xfffffe0000000008", "flavor": 0, "rawp": "0x0", "prin": "0x0", "targ": "0x1000000000000", "gss": "0x53270000350000", "datalen": 4096, "opcnt": 1, "flags": "0xe"}
+   disarmed: {"i": null, "addr": "0xffff947ac1aaf3c0", "off": "0x3c0", "seqid": "0x0", "status": "0x400000", "uid": "0xfffffffe", "gid": "0xfffffffe", "gi": "0x0", "flavor": 6, "rawp": "0x0", "prin": "0x0", "targ": "0x0", "gss": "0x0", "datalen": 0, "opcnt": 0, "flags": "0x0"}
+
+M4 A split: n=20 kcore_freelist_A->S->T=20 fl_err=0 landed_any=14 all_landed=13 consecutive=6 A_delay=[1, 1, 1, 1, 21, 24, 31, 38, 39, 40, 40, 41, 48] extra_opens=0 destroy0=20 forge_ok=20 health=20
+   sent/OPENs per trial: [192, 192, 93, 3, 192, 93, 192, 93, 42, 26, 151, 52, 23, 3, 40, 5, 192, 93, 192, 93]
+   compound ops: [None, None, None, None]
+   landing: [{}, {}, {'A': 39, 'S': 40, 'T': 93}, {'A': 1, 'S': 2, 'T': 3}, {}, {'A': 1, 'S': 30, 'T': 93}, {}, {'A': 48, 'S': 49, 'T': 93}, {'A': 40, 'S': 41, 'T': 42}, {'A': 24, 'S': 25, 'T': 26}, {'T': 151}, {'A': 41, 'S': 42, 'T': 52}, {'A': 21, 'S': 22, 'T': 23}, {'A': 1, 'S': 2, 'T': 3}, {'A': 38, 'S': 39, 'T': 40}, {'A': 1, 'S': 2, 'T': 5}, {}, {'A': 31, 'S': 33, 'T': 93}, {}, {'A': 40, 'S': 41, 'T': 93}]
+M4 B compound: n=20 kcore_freelist_A->S->T=14 fl_err=6 landed_any=6 all_landed=12 consecutive=6 A_delay=['compound', 'compound', 'compound', 'compound', 'compound', 'compound'] extra_opens=1522 destroy0=20 forge_ok=20 health=20
+   sent/OPENs per trial: [3, 15, 3, 53, 52, 29, 3, 195, 96, 18, 195, 195, 195, 3, 195, 3, 3, 195, 96, 35]
+   compound ops: [[[53, 0], [44, 0], [22, 0], [18, 0]], [[53, 0], [44, 0], [22, 0], [18, 0]], [[53, 0], [44, 0], [22, 0], [18, 0]], [[53, 0], [44, 0], [22, 0], [18, 0]]]
+   landing: [{'A': 'compound', 'S': 'compound', 'T': 'compound'}, {}, {'A': 'compound', 'S': 'compound', 'T': 'compound'}, {}, {}, {}, {'A': 'compound', 'S': 'compound', 'T': 'compound'}, {}, {}, {}, {}, {}, {}, {'A': 'compound', 'S': 'compound', 'T': 'compound'}, {}, {'A': 'compound', 'S': 'compound', 'T': 'compound'}, {'A': 'compound', 'S': 'compound', 'T': 'compound'}, {}, {}, {}]
+
+M5: n=40 users_list_same=40 conn_unchanged=40 n_conns_after==1:40 fresh_sock_n_conns==2:40 fresh_users_list_same=40 fresh_page_perturbed=40 page_unchanged(keepalive)=19
+   sample: {"conn": "0xffff8ba541a65b00", "xp": "0xffff8ba5411d8000", "n_conns": 1, "xpt_users_next_before": "0xffff8ba541a65b18", "xpt_users_prev_before": "0xffff8ba541a65b18", "users_empty_before": false, "keepalive_st": 0, "xpt_users_next_after": "0xffff8ba541a65b18", "xpt_users_prev_after": "0xffff8ba541a65b18", "users_list_same": true, "conn_unchanged": true, "page_unchanged": false, "n_conns_after": 1, "fresh_sock_users_list_same": true, "fresh_sock_next": "0xffff8ba541a65b18", "n_conns_fresh": 2, "page_perturbed": true}
+
+M1-blind (no kcore veto, 42 writers): arms=42 hits=19 no_store_10063=9 disarm0=33 succ_before_kinds={'nfsd4_slot': 37, 'other': 5} dbytes=[0, 14, 16, 19, 22, 27] health_ok=42 oops=True
+   dmesg during the blind runs: 'refcount_t: addition on 0; use-after-free.' (lib/refcount.c:25)
+                                 'refcount_t: underflow; use-after-free.'  (lib/refcount.c:28)
+   earlier blind run (blind-1): writer 27's successor was another session's nfsd4_slot;
+   the carrier session then answered SEQ_MISORDERED for ever (wedged, no panic).
+
+M4 probe (compound legality, n=1 each):
+   SEQ,DESTROY            -> [53:0, 44:0]
+   SEQ,DESTROY,PUTFH,OPEN -> [53:0, 44:0, 22:0, 18:0]     (OPEN after DESTROY: legal)
+   SEQ,OPEN,PUTFH,OPEN    -> [53:0, 22:0, 18:0]           (control)
+   OPEN without SEQUENCE  -> [22:10071] (NFS4ERR_OP_NOT_IN_SESSION)
+   (OPEN with AUTH_NULL   -> 10016 WRONGSEC on this export; AUTH_UNIX required)

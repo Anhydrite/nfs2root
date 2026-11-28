@@ -1,0 +1,591 @@
+{
+ "mode": "vehtest",
+ "host": "10.0.3.50",
+ "port": 2049,
+ "ok": false,
+ "free": [],
+ "witness": [],
+ "holds": [],
+ "hunts": {
+  "slide": {
+   "rows": [
+    {
+     "it": 0,
+     "sid": "63c80a6b85ddb0461200000000000000",
+     "binds": 64,
+     "primed": 42,
+     "pre": 64,
+     "wb": null,
+     "t_off": "0xf60",
+     "J": 0,
+     "vote": {
+      "best": "0x39e00000",
+      "best_hits": 19,
+      "second": 2,
+      "n_words": 19,
+      "distinct": [
+       [
+        "+0xe458e0",
+        15
+       ],
+       [
+        "+0xe37420",
+        2
+       ],
+       [
+        "+0xe010e0",
+        1
+       ],
+       [
+        "+0xe010c0",
+        1
+       ]
+      ],
+      "confirmed": false,
+      "reason": "accepted"
+     },
+     "census": {
+      "residue": 1,
+      "counts": [
+       0,
+       19,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "core_words": 19,
+      "mod_words": 0,
+      "heap_words": 189,
+      "zero_bytes": 2072,
+      "n": 4096,
+      "corevals": [
+       [
+        "0xffffffffbbc458e0",
+        15
+       ],
+       [
+        "0xffffffffbbc37420",
+        2
+       ],
+       [
+        "0xffffffffbbc010e0",
+        1
+       ],
+       [
+        "0xffffffffbbc010c0",
+        1
+       ]
+      ],
+      "nxt": 89,
+      "next_head": "0040050ea47f000000c0050ea47f0000c8e0b4c3b195ffff98e8b4c3b195ffffb9e8b4c3b195ffff000000000000000000000000000000000000000000000000",
+      "next_zero": 1984,
+      "named": [
+       {
+        "o": 233,
+        "off": "0xe458e0",
+        "sym": "+0xe458e0"
+       },
+       {
+        "o": 433,
+        "off": "0xe458e0",
+        "sym": "+0xe458e0"
+       },
+       {
+        "o": 633,
+        "off": "0xe458e0",
+        "sym": "+0xe458e0"
+       },
+       {
+        "o": 833,
+        "off": "0xe458e0",
+        "sym": "+0xe458e0"
+       },
+       {
+        "o": 1233,
+        "off": "0xe458e0",
+        "sym": "+0xe458e0"
+       },
+       {
+        "o": 1433,
+        "off": "0xe458e0",
+        "sym": "+0xe458e0"
+       }
+      ]
+     },
+     "writes": null,
+     "slide": "0xffffffffbae00000"
+    },
+    {
+     "it": 1,
+     "sid": "63c80a6b85ddb0461400000000000000",
+     "binds": 64,
+     "primed": 42,
+     "pre": 64,
+     "wb": null,
+     "t_off": "0xf60",
+     "J": 0,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "census": {
+      "residue": null,
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "core_words": 0,
+      "mod_words": 0,
+      "heap_words": 0,
+      "zero_bytes": 1612,
+      "n": 4096,
+      "corevals": [],
+      "nxt": 89,
+      "next_head": "00000000000000000000000000000000000000000000000000000000000000000100000000000000a010000000000000d04122c3b195ffff0100000000000000",
+      "next_zero": 1538
+     },
+     "writes": null,
+     "slide": null
+    },
+    {
+     "it": 2,
+     "sid": "63c80a6b85ddb0461600000000000000",
+     "binds": 64,
+     "primed": 42,
+     "pre": 64,
+     "wb": null,
+     "t_off": "0xde0",
+     "J": 4,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "census": {
+      "residue": null,
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "core_words": 0,
+      "mod_words": 0,
+      "heap_words": 0,
+      "zero_bytes": 3673,
+      "n": 4096,
+      "corevals": [],
+      "nxt": 473,
+      "next_head": "00000000000000000000000000000000000000000000000000000000000000000100000000000000ae10000000000000084122c3b195ffff0100000000000000",
+      "next_zero": 3257
+     },
+     "writes": null,
+     "slide": null
+    },
+    {
+     "it": 3,
+     "sid": "63c80a6b85ddb0461800000000000000",
+     "binds": 64,
+     "primed": 42,
+     "pre": 64,
+     "wb": null,
+     "t_off": "0xea0",
+     "J": 2,
+     "vote": {
+      "best": "0x39e00000",
+      "best_hits": 1,
+      "second": 0,
+      "n_words": 2,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "too few hits (1 < 10)"
+     },
+     "census": {
+      "residue": 1,
+      "counts": [
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "core_words": 2,
+      "mod_words": 0,
+      "heap_words": 61,
+      "zero_bytes": 3074,
+      "n": 4096,
+      "corevals": [
+       [
+        "0xffffffffbbf180cb",
+        1
+       ],
+       [
+        "0xffffffffbc5bdc60",
+        1
+       ]
+      ],
+      "nxt": 281,
+      "next_head": "00000000000000000000000000000000000000000000000000000000000000000100000000000000a310000000000000f0fe75c3b195ffff0100000000000000",
+      "next_zero": 2865,
+      "named": [
+       {
+        "o": 2873,
+        "off": "0x17bdc60",
+        "sym": "kset_ktype"
+       }
+      ]
+     },
+     "writes": null,
+     "slide": null
+    },
+    {
+     "it": 4,
+     "sid": "63c80a6b85ddb0461a00000000000000",
+     "binds": 64,
+     "primed": 42,
+     "pre": 64,
+     "wb": null,
+     "t_off": "0xcc0",
+     "J": 7,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "census": {
+      "residue": null,
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "core_words": 0,
+      "mod_words": 0,
+      "heap_words": 0,
+      "zero_bytes": 3562,
+      "n": 4096,
+      "corevals": [],
+      "nxt": 761,
+      "next_head": "00000000000000000000000000000000000000000000000000000000000000000100000000000000aa1000000000000078f575c3b195ffff0100000000000000",
+      "next_zero": 2899
+     },
+     "writes": null,
+     "slide": null
+    },
+    {
+     "it": 5,
+     "sid": "63c80a6b85ddb0461c00000000000000",
+     "binds": 64,
+     "primed": 42,
+     "pre": 64,
+     "wb": null,
+     "t_off": "0xc00",
+     "J": 9,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "census": {
+      "residue": null,
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "core_words": 0,
+      "mod_words": 0,
+      "heap_words": 0,
+      "zero_bytes": 2265,
+      "n": 4096,
+      "corevals": [],
+      "nxt": 953,
+      "next_head": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "next_zero": 1439
+     },
+     "writes": null,
+     "slide": null
+    },
+    {
+     "it": 6,
+     "sid": "63c80a6b85ddb0461e00000000000000",
+     "binds": 64,
+     "primed": 42,
+     "pre": 64,
+     "wb": null,
+     "t_off": "0xba0",
+     "J": 10,
+     "vote": {
+      "best": "0x39e00000",
+      "best_hits": 21,
+      "second": 4,
+      "n_words": 21,
+      "distinct": [
+       [
+        "tcp_prot",
+        4
+       ],
+       [
+        "+0x7983e0",
+        2
+       ],
+       [
+        "+0x181a4c0",
+        1
+       ],
+       [
+        "+0x6b5160",
+        1
+       ],
+       [
+        "sock_def_readable",
+        1
+       ],
+       [
+        "+0x6c7920",
+        1
+       ],
+       [
+        "+0x6b6200",
+        1
+       ],
+       [
+        "+0x79d0d0",
+        1
+       ]
+      ],
+      "confirmed": false,
+      "reason": "accepted"
+     },
+     "census": {
+      "residue": 1,
+      "counts": [
+       0,
+       21,
+       0,
+       2,
+       0,
+       0,
+       0,
+       0
+      ],
+      "core_words": 21,
+      "mod_words": 1,
+      "heap_words": 54,
+      "zero_bytes": 2945,
+      "n": 4096,
+      "corevals": [
+       [
+        "0xffffffffbc6334e0",
+        4
+       ],
+       [
+        "0xffffffffbb5983e0",
+        2
+       ],
+       [
+        "0xffffffffbc61a4c0",
+        1
+       ],
+       [
+        "0xffffffffbb4b5160",
+        1
+       ],
+       [
+        "0xffffffffbb4b6190",
+        1
+       ],
+       [
+        "0xffffffffbb4c7920",
+        1
+       ],
+       [
+        "0xffffffffbb4b6200",
+        1
+       ],
+       [
+        "0xffffffffbb59d0d0",
+        1
+       ]
+      ],
+      "nxt": 1049,
+      "next_head": "00000000000000000000000000000000000000000000000000000000000000000100000000000000a410000000000000d8fd75c3b195ffff0100000000000000",
+      "next_zero": 2036,
+      "named": [
+       {
+        "o": 1281,
+        "off": "0x18334e0",
+        "sym": "tcp_prot"
+       },
+       {
+        "o": 1289,
+        "off": "0x181a4c0",
+        "sym": "+0x181a4c0"
+       },
+       {
+        "o": 1681,
+        "off": "0x7983e0",
+        "sym": "+0x7983e0"
+       },
+       {
+        "o": 1793,
+        "off": "0x18334e0",
+        "sym": "tcp_prot"
+       },
+       {
+        "o": 1929,
+        "off": "0x6b5160",
+        "sym": "+0x6b5160"
+       },
+       {
+        "o": 1937,
+        "off": "0x6b6190",
+        "sym": "sock_def_readable"
+       }
+      ]
+     },
+     "writes": null,
+     "slide": "0xffffffffbae00000"
+    }
+   ],
+   "victims_done": 7,
+   "accepted": [
+    [
+     970981376,
+     "R1",
+     0
+    ],
+    [
+     970981376,
+     "R1",
+     6
+    ]
+   ]
+  },
+  "page": {
+   "rows": [
+    {
+     "it": 0,
+     "sid": "63c80a6b85ddb0464f00000000000000",
+     "pre": 48,
+     "gid_base": "0x7f58",
+     "why": "no window met either anchor in 6 tries"
+    },
+    {
+     "it": 1,
+     "sid": "63c80a6b85ddb0468000000000000000",
+     "pre": 48,
+     "gid_base": "0xfc24",
+     "why": "no window met either anchor in 6 tries"
+    },
+    {
+     "it": 2,
+     "sid": "63c80a6b85ddb046b100000000000000",
+     "pre": 48,
+     "gid_base": "0x178f0",
+     "why": "no window met either anchor in 6 tries"
+    },
+    {
+     "it": 3,
+     "sid": "63c80a6b85ddb046e200000000000000",
+     "pre": 48,
+     "gid_base": "0x1f5bc",
+     "why": "no window met either anchor in 6 tries"
+    },
+    {
+     "it": 4,
+     "sid": "63c80a6b85ddb0461301000000000000",
+     "pre": 48,
+     "gid_base": "0x27288",
+     "why": "no window met either anchor in 6 tries"
+    },
+    {
+     "it": 5,
+     "sid": "63c80a6b85ddb0464401000000000000",
+     "pre": 48,
+     "gid_base": "0x2ef54",
+     "why": "no window met either anchor in 6 tries"
+    },
+    {
+     "it": 6,
+     "sid": "63c80a6b85ddb0467501000000000000",
+     "pre": 48,
+     "gid_base": "0x36c20",
+     "why": "no window met either anchor in 6 tries"
+    },
+    {
+     "it": 7,
+     "sid": "63c80a6b85ddb046a601000000000000",
+     "pre": 48,
+     "gid_base": "0x3e8ec",
+     "why": "no window met either anchor in 6 tries"
+    }
+   ],
+   "victims_done": 8
+  }
+ },
+ "slide": "0x39e00000",
+ "text": "0xffffffffbae00000",
+ "why": "no watched page",
+ "secs": 38.35,
+ "gates": [
+  {
+   "gate": "P0 bootstrap (export + OPEN sanity)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "slide hunt: 2 windows agree",
+   "ok": true,
+   "detail": "_text=0xffffffffbae00000"
+  },
+  {
+   "gate": "page hunt: usable watched page",
+   "ok": false,
+   "detail": "no victim gave a triple"
+  }
+ ]
+}

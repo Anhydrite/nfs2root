@@ -1,0 +1,259 @@
+{
+ "summary": "DECISIVE REMOTENESS TEST.  The nfsd server was reached from a CLIENT IN A DIFFERENT KERNEL (inst-3, 1 vCPU, own kernel) over the real virtio NIC path (slirp->hostfwd->socat->container).  The page-hunt rate did NOT recover: 0/160 victims over four cross-VM configurations (0/120 in the three clean ones), vs 0/262 in the historic same-guest unpinned baseline.  RX was provably single-CPU (95,003/95,003, 95,701/95,701 and 93,725/93,725 net interrupts on one CPU), and even with the nfsd kthreads - and then the whole server interrupt/thread set - pinned to that very RX CPU the rate stayed 0%.  Mechanism: the victim's 42 group_infos ARE compact (one full kmalloc-64 slab page in 40/40 victims) but the kmalloc-96 slot page is 0.5-280 MB away from it, so the 'page after the slot page' window is empty.  TASK 2 is NOT triggered (gate: wide joint >= 10%).",
+ "runs": [
+  {
+   "tag": "run4",
+   "cfg": "XVM unpinned",
+   "n": 40,
+   "anchor": 22,
+   "run3": 0,
+   "joint": 0,
+   "run3_w": 0,
+   "joint_w": 0,
+   "arm_run3": 0,
+   "arm": 25,
+   "ci_run3": [
+    -0.0,
+    8.8
+   ],
+   "ci_jointw": [
+    -0.0,
+    8.8
+   ],
+   "dpos": 0,
+   "dn": 80,
+   "dmed": -69795,
+   "dmin": -113674,
+   "dmax": -471,
+   "gi_full": 40,
+   "rpc": 88680,
+   "secs": 156.8
+  },
+  {
+   "tag": "run5",
+   "cfg": "XVM + nfsd->RX cpu2",
+   "n": 40,
+   "anchor": 22,
+   "run3": 0,
+   "joint": 0,
+   "run3_w": 0,
+   "joint_w": 0,
+   "arm_run3": 0,
+   "arm": 23,
+   "ci_run3": [
+    -0.0,
+    8.8
+   ],
+   "ci_jointw": [
+    -0.0,
+    8.8
+   ],
+   "dpos": 0,
+   "dn": 80,
+   "dmed": -51492,
+   "dmin": -58423,
+   "dmax": 11294,
+   "gi_full": 0,
+   "rpc": 88672,
+   "secs": 137.9
+  },
+  {
+   "tag": "run6",
+   "cfg": "XVM + everything->cpu0",
+   "n": 40,
+   "anchor": 27,
+   "run3": 0,
+   "joint": 0,
+   "run3_w": 0,
+   "joint_w": 0,
+   "arm_run3": 0,
+   "arm": 27,
+   "ci_run3": [
+    -0.0,
+    8.8
+   ],
+   "ci_jointw": [
+    -0.0,
+    8.8
+   ],
+   "dpos": 0,
+   "dn": 80,
+   "dmed": -54715,
+   "dmin": -62761,
+   "dmax": 3146,
+   "gi_full": 40,
+   "rpc": 88688,
+   "secs": 132.1
+  },
+  {
+   "tag": "run3",
+   "cfg": "XVM (srv=inst-1, old srv)",
+   "n": 40,
+   "anchor": 29,
+   "run3": 0,
+   "joint": 0,
+   "run3_w": 0,
+   "joint_w": 0,
+   "arm_run3": 0,
+   "arm": 32,
+   "ci_run3": [
+    -0.0,
+    8.8
+   ],
+   "ci_jointw": [
+    -0.0,
+    8.8
+   ],
+   "dpos": 0,
+   "dn": 0,
+   "dmed": null,
+   "dmin": null,
+   "dmax": null,
+   "gi_full": 0,
+   "rpc": 88708,
+   "secs": 137.7
+  },
+  {
+   "tag": "selfF",
+   "cfg": "same-guest, nfsd pinned only",
+   "n": 40,
+   "anchor": 38,
+   "run3": 0,
+   "joint": 0,
+   "run3_w": 0,
+   "joint_w": 0,
+   "arm_run3": 0,
+   "arm": 38,
+   "ci_run3": [
+    -0.0,
+    8.8
+   ],
+   "ci_jointw": [
+    -0.0,
+    8.8
+   ],
+   "dpos": 0,
+   "dn": 80,
+   "dmed": -57697,
+   "dmin": -62166,
+   "dmax": 6439,
+   "gi_full": 0,
+   "rpc": 88732,
+   "secs": 54.9
+  },
+  {
+   "tag": "selfG",
+   "cfg": "same-guest, all->cpu0 (dirty heap)",
+   "n": 40,
+   "anchor": 21,
+   "run3": 0,
+   "joint": 0,
+   "run3_w": 0,
+   "joint_w": 0,
+   "arm_run3": 0,
+   "arm": 22,
+   "ci_run3": [
+    -0.0,
+    8.8
+   ],
+   "ci_jointw": [
+    -0.0,
+    8.8
+   ],
+   "dpos": 0,
+   "dn": 80,
+   "dmed": -58569,
+   "dmin": -62521,
+   "dmax": 13896,
+   "gi_full": 0,
+   "rpc": 88668,
+   "secs": 41.1
+  },
+  {
+   "tag": "selfG2",
+   "cfg": "same-guest, all->cpu0 fresh heap",
+   "n": 40,
+   "anchor": 25,
+   "run3": 0,
+   "joint": 0,
+   "run3_w": 0,
+   "joint_w": 0,
+   "arm_run3": 0,
+   "arm": 34,
+   "ci_run3": [
+    -0.0,
+    8.8
+   ],
+   "ci_jointw": [
+    -0.0,
+    8.8
+   ],
+   "dpos": 0,
+   "dn": 80,
+   "dmed": -59760,
+   "dmin": -74301,
+   "dmax": -399,
+   "gi_full": 40,
+   "rpc": 88716,
+   "secs": 37.7
+  },
+  {
+   "tag": "selfG3",
+   "cfg": "same-guest, all->cpu0, 256 thr",
+   "n": 20,
+   "anchor": 15,
+   "run3": 0,
+   "joint": 0,
+   "run3_w": 0,
+   "joint_w": 0,
+   "arm_run3": 0,
+   "arm": 19,
+   "ci_run3": [
+    -0.0,
+    16.1
+   ],
+   "ci_jointw": [
+    -0.0,
+    16.1
+   ],
+   "dpos": 0,
+   "dn": 40,
+   "dmed": -109959,
+   "dmin": -110969,
+   "dmax": -91101,
+   "gi_full": 20,
+   "rpc": 46516,
+   "secs": 18.7
+  }
+ ],
+ "structural": {
+  "svc_pools": 1,
+  "pool_source": "/proc/fs/nfsd/pool_stats has a single 'pool' line on a 4-vCPU guest (single NUMA node): the brief's '4 vCPU = 4 nfsd svc_pools' does not hold on 5.10.0-46-cloud-amd64",
+  "nfsd_threads_default": 8,
+  "nfsd_threads_historic": 256,
+  "kthread_cpus_allowed": "0-3 for every nfsd kthread (NOT hard-pinned per CPU)",
+  "census_420s": {
+   "cpu0": 14617,
+   "cpu1": 15512,
+   "cpu2": 13284,
+   "cpu3": 5507,
+   "switched": 2658,
+   "threads": 8
+  },
+  "rx_irq": {
+   "run4": "virtio0-input.0 +95003 all on cpu2",
+   "run5": "+95701 all on cpu2 (nfsd also pinned to cpu2)",
+   "run6": "+93725 all on cpu0 (cfg d: nfsd+IRQs+mountd/rpcbind -> cpu0)"
+  }
+ },
+ "leak_integrity": {
+  "armed_replays": 75,
+  "blob_equals_kcore": 75,
+  "note": "every armed replay returned 4096 B, status 11002 (replay_cache), and differed from the /proc/kcore page by exactly 1 byte (the arm tag)"
+ },
+ "reproduce_historic": {
+  "claim": "same-guest, everything pinned -> 45.0% wide joint (pd_nova_q1_final.json, 16:14 on inst-1)",
+  "attempts": "fin_quill.py rate --cfg c (the exact historical instrument) on a fresh reset of the inst-4 clone: 0/40 (0.0%).  Also 0/40 selfG2 (all pinned, fresh heap, 8 threads) and 0/20 selfG3 (256 threads)",
+  "conclusion": "the 45% cell is not reproducible on the same host/image/config today; it is a heap/timing lottery, so it cannot be used as a yardstick"
+ }
+}

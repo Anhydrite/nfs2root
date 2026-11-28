@@ -1,0 +1,108 @@
+{
+ "trials": [
+  {
+   "leakverify": false,
+   "broken": true,
+   "bait": {
+    "ok": true,
+    "run": 10,
+    "page": "0xffffa039c474f000"
+   },
+   "triple": {
+    "A": "0xffffa039c474fa40",
+    "S": "0xffffa039c474fa80",
+    "T": "0xffffa039c474fac0",
+    "owners": [
+     25,
+     7,
+     8
+    ]
+   },
+   "free_A": {
+    "destroy": 0,
+    "freed": true,
+    "fp_before": "c8010000c9010000",
+    "fp_after": "71f40f091a58655d"
+   },
+   "hunt": {
+    "k": 1,
+    "singleton": false,
+    "err": null
+   },
+   "conn": {
+    "addr": "0xffffa039c474fa40",
+    "cb": "0xffffffffc08f9e10",
+    "q0": "0xffffa039f6ade8d8",
+    "q8": "0xffffa039f6ade8d8",
+    "xp": "0xffffa039c2e6a000",
+    "nx": "0xffffa039c2e6a1e0",
+    "pr": "0xffffa039c2e6a1e0",
+    "ses": "0xffffa039f6ade840",
+    "flags": "0x1",
+    "mod": "0x1",
+    "self_pers": "0x0",
+    "self_u": "0x0",
+    "fp": "e0a1e6c239a0ffff"
+   },
+   "S_live": true,
+   "T_live": true,
+   "vehicle": {
+    "sid": "c2ce0a6b58b782e70600000000000000",
+    "primed": [
+     42,
+     42
+    ],
+    "pairs": 3,
+    "conn": "0xffffa039c474fec0"
+   },
+   "forge": [
+    {
+     "kind": "T",
+     "src": 24,
+     "dst": 17,
+     "addr": "0xffffa039c3aaf1e0",
+     "target": "0xffffa039c474fac0",
+     "st": 10067,
+     "ok": false,
+     "gi": "0x0",
+     "prin": "0xffffa039c474fac0",
+     "targ": "0x10000000000fa",
+     "rawp": "0x0",
+     "uid": "0xf0000011"
+    },
+    {
+     "kind": "S",
+     "src": 37,
+     "dst": 20,
+     "addr": "0xffffa039c3aaf0c0",
+     "target": "0xffffa039c474fa80",
+     "st": 10067,
+     "ok": false,
+     "gi": "0x0",
+     "prin": "0xffffa039c474fa80",
+     "targ": "0x10000000000fa",
+     "rawp": "0x0",
+     "uid": "0xf0000014"
+    },
+    {
+     "kind": "A",
+     "src": 15,
+     "dst": 40,
+     "addr": "0xffffa039c3aaf300",
+     "target": "0xffffa039c474fa40",
+     "st": 10067,
+     "ok": false,
+     "gi": "0x0",
+     "prin": "0xffffa039c474fa40",
+     "targ": "0x10000000000fa",
+     "rawp": "0x0",
+     "uid": "0xf0000028"
+    }
+   ],
+   "err": "forge verification failed (['T', 'S', 'A'])",
+   "i": 0
+  }
+ ],
+ "leak": [],
+ "broken": []
+}

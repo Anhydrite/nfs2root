@@ -1,0 +1,7 @@
+[drive] argv=settle --n 3 --settle 1.0 --prespray 8 --vslots 42 --maxtry 40 --maxopen 64 --hardcap 256 --json /home/lab/nfs2root/experiments/zo2_settle.json
+[P0] up 0s rpc=6 carrier=44090b6bdd995d0b
+[P1] gi sessions=8 bases=8 watch pool=0
+[settle 00] {"hunt": 27, "settle": {"n": 5, "settled": 5, "times": ["0.000", "0.000", "0.000", "0.000", "0.000"], "max": 4.601478576660156e-05, "timeout": 1.0, "closed_at": 0.0}, "delay": 27, "landed": ["A", "S", "T"], "err": null}
+[settle 01] {"hunt": 1, "settle": {"n": 1, "settled": 0, "times": [], "max": null, "timeout": 1.0, "closed_at": 0.0}, "delay": 65, "landed": ["A", "S", "T"], "err": null}
+[settle 02] {"hunt": 62, "settle": {"n": 5, "settled": 5, "times": ["0.000", "0.000", "0.000", "0.000", "0.000"], "max": 3.790855407714844e-05, "timeout": 1.0, "closed_at": 0.0}, "delay": 62, "landed": ["A", "S", "T"], "err": null}
+[drive] rc=0

@@ -1,0 +1,602 @@
+{
+ "mode": "run",
+ "host": "10.0.3.50",
+ "port": 2049,
+ "ok": false,
+ "hunts": {
+  "slide": {
+   "rows": [
+    {
+     "it": 0,
+     "sid": "bfdc0a6b3d0768430400000000000000",
+     "binds": 64,
+     "primed": 42,
+     "wb": null,
+     "t_off": "0xf00",
+     "J": 1,
+     "vote": {
+      "best": "0x2cc00000",
+      "best_hits": 1,
+      "second": 0,
+      "n_words": 2,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "too few hits (1 < 10)"
+     },
+     "slide": null
+    },
+    {
+     "it": 1,
+     "sid": "bfdc0a6b3d0768430600000000000000",
+     "binds": 64,
+     "primed": 42,
+     "wb": null,
+     "t_off": "0xf60",
+     "J": 0,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "slide": null
+    },
+    {
+     "it": 2,
+     "sid": "bfdc0a6b3d0768430800000000000000",
+     "binds": 64,
+     "primed": 42,
+     "wb": null,
+     "t_off": "0xe40",
+     "J": 3,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "slide": null
+    },
+    {
+     "it": 3,
+     "sid": "bfdc0a6b3d0768430a00000000000000",
+     "binds": 64,
+     "primed": 42,
+     "wb": null,
+     "t_off": "0xf00",
+     "J": 1,
+     "vote": {
+      "best": "0x2cc00000",
+      "best_hits": 3,
+      "second": 1,
+      "n_words": 5,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "too few hits (3 < 10)"
+     },
+     "slide": null
+    },
+    {
+     "it": 4,
+     "sid": "bfdc0a6b3d0768430c00000000000000",
+     "binds": 64,
+     "primed": 42,
+     "wb": null,
+     "t_off": "0xde0",
+     "J": 4,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "slide": null
+    },
+    {
+     "it": 5,
+     "sid": "bfdc0a6b3d0768430e00000000000000",
+     "binds": 64,
+     "primed": 42,
+     "why": "no window met the mark anchor gate in 6 writers"
+    },
+    {
+     "it": 6,
+     "sid": "bfdc0a6b3d0768431000000000000000",
+     "binds": 64,
+     "primed": 42,
+     "wb": null,
+     "t_off": "0xf00",
+     "J": 1,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "slide": null
+    },
+    {
+     "it": 7,
+     "sid": "bfdc0a6b3d0768431200000000000000",
+     "binds": 64,
+     "primed": 42,
+     "wb": null,
+     "t_off": "0xf00",
+     "J": 1,
+     "vote": {
+      "best": "0x2cc00000",
+      "best_hits": 18,
+      "second": 6,
+      "n_words": 24,
+      "distinct": [
+       [
+        "tcp_prot",
+        6
+       ],
+       [
+        "+0x181a4c0",
+        6
+       ],
+       [
+        "+0x77b250",
+        6
+       ]
+      ],
+      "confirmed": false,
+      "reason": "accepted"
+     },
+     "slide": "0xffffffffadc00000"
+    },
+    {
+     "it": 8,
+     "sid": "bfdc0a6b3d0768431400000000000000",
+     "binds": 64,
+     "primed": 42,
+     "wb": null,
+     "t_off": "0xa80",
+     "J": 13,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "slide": null
+    },
+    {
+     "it": 9,
+     "sid": "bfdc0a6b3d0768431600000000000000",
+     "binds": 64,
+     "primed": 42,
+     "wb": null,
+     "t_off": "0xd20",
+     "J": 6,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "slide": null
+    },
+    {
+     "it": 10,
+     "sid": "bfdc0a6b3d0768431800000000000000",
+     "binds": 64,
+     "primed": 42,
+     "wb": null,
+     "t_off": "0xea0",
+     "J": 2,
+     "vote": {
+      "best": null,
+      "best_hits": 0,
+      "second": 0,
+      "n_words": 0,
+      "distinct": [],
+      "confirmed": null,
+      "reason": "no kernel-text-range word in the blob"
+     },
+     "slide": null
+    },
+    {
+     "it": 11,
+     "sid": "bfdc0a6b3d0768431a00000000000000",
+     "binds": 64,
+     "primed": 42,
+     "why": "no window met the mark anchor gate in 6 writers"
+    }
+   ],
+   "victims_done": 11,
+   "accepted": [
+    [
+     750780416,
+     "R2",
+     7
+    ],
+    [
+     750780416,
+     "R1",
+     3
+    ]
+   ],
+   "victims": 11,
+   "secs": 0.89
+  },
+  "page": {
+   "rows": [
+    {
+     "it": 0,
+     "sid": "bfdc0a6b3d0768434b00000000000000",
+     "pre": 48,
+     "gid_base": "0x82b4",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 1,
+     "sid": "bfdc0a6b3d0768438800000000000000",
+     "pre": 48,
+     "gid_base": "0xff80",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 2,
+     "sid": "bfdc0a6b3d076843d100000000000000",
+     "pre": 48,
+     "gid_base": "0x17c4c",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 3,
+     "sid": "bfdc0a6b3d0768430e01000000000000",
+     "pre": 48,
+     "gid_base": "0x1f918",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 4,
+     "sid": "bfdc0a6b3d0768435101000000000000",
+     "pre": 48,
+     "gid_base": "0x275e4",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 5,
+     "sid": "bfdc0a6b3d0768438e01000000000000",
+     "pre": 48,
+     "gid_base": "0x2f2b0",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 6,
+     "sid": "bfdc0a6b3d076843d701000000000000",
+     "pre": 48,
+     "gid_base": "0x36f7c",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 7,
+     "sid": "bfdc0a6b3d0768432c02000000000000",
+     "pre": 48,
+     "gid_base": "0x3ec48",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 8,
+     "sid": "bfdc0a6b3d0768435d02000000000000",
+     "pre": 48,
+     "gid_base": "0x46914",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 9,
+     "sid": "bfdc0a6b3d076843a602000000000000",
+     "pre": 48,
+     "gid_base": "0x4e5e0",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 10,
+     "sid": "bfdc0a6b3d076843e302000000000000",
+     "pre": 48,
+     "gid_base": "0x562ac",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 11,
+     "sid": "bfdc0a6b3d0768431403000000000000",
+     "pre": 48,
+     "gid_base": "0x5df78",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 12,
+     "sid": "bfdc0a6b3d0768435103000000000000",
+     "pre": 48,
+     "gid_base": "0x65c44",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 13,
+     "sid": "bfdc0a6b3d0768438e03000000000000",
+     "pre": 48,
+     "gid_base": "0x6d910",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 14,
+     "sid": "bfdc0a6b3d076843d703000000000000",
+     "pre": 48,
+     "gid_base": "0x755dc",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 15,
+     "sid": "bfdc0a6b3d0768432604000000000000",
+     "pre": 48,
+     "gid_base": "0x7d2a8",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 16,
+     "sid": "bfdc0a6b3d0768436f04000000000000",
+     "pre": 48,
+     "gid_base": "0x84f74",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 17,
+     "sid": "bfdc0a6b3d076843b204000000000000",
+     "pre": 48,
+     "gid_base": "0x8cc40",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 18,
+     "sid": "bfdc0a6b3d076843e904000000000000",
+     "pre": 48,
+     "gid_base": "0x9490c",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 19,
+     "sid": "bfdc0a6b3d0768433205000000000000",
+     "pre": 48,
+     "gid_base": "0x9c5d8",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 20,
+     "sid": "bfdc0a6b3d0768436305000000000000",
+     "pre": 48,
+     "gid_base": "0xa42a4",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 21,
+     "sid": "bfdc0a6b3d0768439a05000000000000",
+     "pre": 48,
+     "gid_base": "0xabf70",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 22,
+     "sid": "bfdc0a6b3d076843dd05000000000000",
+     "pre": 48,
+     "gid_base": "0xb3c3c",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 23,
+     "sid": "bfdc0a6b3d0768431a06000000000000",
+     "pre": 48,
+     "gid_base": "0xbb908",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 24,
+     "sid": "bfdc0a6b3d0768435706000000000000",
+     "pre": 48,
+     "gid_base": "0xc35d4",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 25,
+     "sid": "bfdc0a6b3d0768439406000000000000",
+     "pre": 48,
+     "gid_base": "0xcb2a0",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 26,
+     "sid": "bfdc0a6b3d076843d706000000000000",
+     "pre": 48,
+     "gid_base": "0xd2f6c",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 27,
+     "sid": "bfdc0a6b3d0768431407000000000000",
+     "pre": 48,
+     "gid_base": "0xdac38",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 28,
+     "sid": "bfdc0a6b3d0768434507000000000000",
+     "pre": 48,
+     "gid_base": "0xe2904",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 29,
+     "sid": "bfdc0a6b3d0768439407000000000000",
+     "pre": 48,
+     "gid_base": "0xea5d0",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 30,
+     "sid": "bfdc0a6b3d076843e307000000000000",
+     "pre": 48,
+     "gid_base": "0xf229c",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 31,
+     "sid": "bfdc0a6b3d0768433208000000000000",
+     "pre": 48,
+     "gid_base": "0xf9f68",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 32,
+     "sid": "bfdc0a6b3d0768437508000000000000",
+     "pre": 48,
+     "gid_base": "0x101c34",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 33,
+     "sid": "bfdc0a6b3d076843b208000000000000",
+     "pre": 48,
+     "gid_base": "0x109900",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 34,
+     "sid": "bfdc0a6b3d076843fb08000000000000",
+     "pre": 48,
+     "gid_base": "0x1115cc",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 35,
+     "sid": "bfdc0a6b3d0768432c09000000000000",
+     "pre": 48,
+     "gid_base": "0x119298",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 36,
+     "sid": "bfdc0a6b3d0768436309000000000000",
+     "pre": 48,
+     "gid_base": "0x120f64",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 37,
+     "sid": "bfdc0a6b3d0768439a09000000000000",
+     "pre": 48,
+     "gid_base": "0x128c30",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 38,
+     "sid": "bfdc0a6b3d076843dd09000000000000",
+     "pre": 48,
+     "gid_base": "0x1308fc",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    },
+    {
+     "it": 39,
+     "sid": "bfdc0a6b3d0768431a0a000000000000",
+     "pre": 48,
+     "gid_base": "0x1385c8",
+     "why": "no window met the mark anchor gate in 6 writers",
+     "gis": 0
+    }
+   ],
+   "victims_done": 40,
+   "victims": 40,
+   "secs": 15.34
+  }
+ },
+ "fixes": {
+  "open_claim": "base",
+  "marks_sent": 0,
+  "conn_limit": 220
+ },
+ "page_slide_acc": [
+  [
+   750780416,
+   "R1",
+   3
+  ]
+ ],
+ "barren_boot": true,
+ "why": "no watched page",
+ "secs": 16.23,
+ "rpc": {
+  "connect": 2173,
+  "rpc": 110218
+ },
+ "gates": [
+  {
+   "gate": "slide hunt: single window only",
+   "ok": false,
+   "detail": "_text=0xffffffffadc00000 (unconfirmed)"
+  },
+  {
+   "gate": "page hunt: usable watched page",
+   "ok": false,
+   "detail": "no victim gave a triple"
+  }
+ ]
+}

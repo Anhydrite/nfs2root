@@ -1,0 +1,32 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run run --n 100 --cells pre=48,j=16+pre=48,drc=4+pre=48,gap=64 --json /home/lab/nfs2root/experiments/pr_sable_c3.json
+[P0] up 0s rpc=6 carrier=efe50a6b15face87
+[cell] pre=48,j=16
+[pre=48,j=16] 20 victims 10s rpc=41620
+[pre=48,j=16] 40 victims 15s rpc=83240
+[pre=48,j=16] 60 victims 21s rpc=124860
+[pre=48,j=16] 80 victims 26s rpc=166480
+[pre=48,j=16] 100 victims 33s rpc=208100
+[pre=48,j=16] delta={'214091': 1, '204832': 1, '-1': 18, '2': 17, '-3': 11, '-2': 32, '41': 2, '39': 1, '18': 1, '9': 6, '1': 4, '5': 1, '10': 1, '3': 2, '7': 2} kind_next={'slot': 2, 'zero': 58, 'c64free': 36, 'gi': 4} next_run3=3 next_live=0.6
+[pre=48,j=16] n=100 anchor=91( 91.0% [83.8, 95.2]) one_page=0 run3=3(  3.0% [ 1.0,  8.5]) vote2=2(  2.0% [ 0.6,  7.0]) joint=2(  2.0% [ 0.6,  7.0]) adj=4 rpc=208100 33s
+[cell] pre=48,j=42,drc=4
+[pre=48,j=42,drc=4] 20 victims 6s rpc=45660
+[pre=48,j=42,drc=4] DRC at 25 victims: DRC('pre-spray granted 41')
+[pre=48,j=42,drc=4] DRC at 25 victims: DRC('pre-spray granted 40')
+[pre=48,j=42,drc=4] DRC at 25 victims: DRC('pre-spray granted 39')
+[pre=48,j=42,drc=4] DRC at 25 victims: DRC('pre-spray granted 38')
+[pre=48,j=42,drc=4] delta={'-5': 4, '-3': 7, '-4': 4, '-2': 1, '8': 2, '1': 3, '-6': 1, '7': 1, '2': 1, '24': 1} kind_next={'gi': 5, 'zero': 16, 'other': 4} next_run3=3 next_live=3.4
+[pre=48,j=42,drc=4] n=25 anchor=25(100.0% [86.7,100.0]) one_page=25 run3=3( 12.0% [ 4.2, 30.0]) vote2=2(  8.0% [ 2.2, 25.0]) joint=2(  8.0% [ 2.2, 25.0]) adj=5 rpc=59043 8s
+[cell] pre=48,j=42,gap=64
+[pre=48,j=42,gap=64] DRC at 0 victims: DRC('pre-spray granted 36')
+[pre=48,j=42,gap=64] DRC at 0 victims: DRC('pre-spray granted 35')
+[pre=48,j=42,gap=64] DRC at 0 victims: DRC('pre-spray granted 34')
+[pre=48,j=42,gap=64] DRC at 0 victims: DRC('pre-spray granted 33')
+[pre=48,j=42,gap=64] delta={} kind_next={} next_run3=0 next_live=0.0
+[pre=48,j=42,gap=64] n=0 anchor=0(  0.0% [ 0.0,  0.0]) one_page=0 run3=0(  0.0% [ 0.0,  0.0]) vote2=0(  0.0% [ 0.0,  0.0]) joint=0(  0.0% [ 0.0,  0.0]) adj=0 rpc=142 0s
+[drive] rc=0

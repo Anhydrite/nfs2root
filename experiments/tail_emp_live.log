@@ -1,0 +1,25 @@
+# mode=live args=[] host=10.0.3.50:2049 datalen=4096
+[live] groom: 64 BIND_CONN_TO_SESSION conns on throwaway session 71160a6ba0c680f23d00000000000000 (64 ok)
+[v00] sid=71160a6ba0c680f23e00000000000000 t=32@0xffff95745c242f60 w=21 pages={'0xffff95745c0e6000': 1, '0xffff957444a88000': 1, '0xffff95744390d000': 2, '0xffff95745c242000': 35, '0xffff957458367000': 3} ; next page 0xffff95745c243000 kind=s conns=0 slot-like=1 own-in-next=[]
+[v00] arm (a) 0/OK (b) 10067/CONN_NOT_BOUND ; t seqid=0x532700 status=0xfa2a0000 datalen=4096 opcnt=1 flags=0x0e gi=0xfffffe0000000008 uid=0xffffffff ; replay seqid=0x532700 -> 11002/? blob=4096 exact=True
+[v00] BIND_CONN_TO_SESSION x128 (128 bound) -> kmalloc-64 fill -> kcore changed in 0 bytes
+[v00] closed the groom sockets -> freed 64 nfsd4_conn -> kcore changed in 66 bytes
+[v00] replay#2 seqid=0x532700 status=11002/? blob=4096 ; blob delta=66 ; kcore delta over the same interval=66 ; same indices: True ; same values: True ; blob1==kcore: True
+       blob+0x119 18 -> d0  (next page +0xc0)
+       blob+0x11a a3 -> 98  (next page +0xc1)
+       blob+0x11b 26 -> 22  (next page +0xc2)
+       blob+0x199 18 -> 10  (next page +0x140)
+       blob+0x19a 23 -> f1  (next page +0x141)
+       blob+0x19b 2b -> 0a  (next page +0x142)
+       blob+0x219 58 -> a8  (next page +0x1c0)
+       blob+0x21a 3d -> fd  (next page +0x1c1)
+       blob+0x21b 2b -> 0a  (next page +0x1c2)
+       blob+0x499 98 -> c0  (next page +0x440)
+[v00] free-side: waited 4.0s for the deferred conn teardown
+[v00] free-side: closed 128 bound sockets -> kcore delta=0 ; blob delta=0 ; same indices: True ; same values: True ; blob2==kcore: True
+[v00] blob0[0x59:0x79]=010000000100008000cf70477495ffff400400557495ffff1830245c7495ffff
+[v00] blob1[0x59:0x79]=010000000100008000cf70477495ffff400400557495ffff1830245c7495ffff
+[v00] conn-shaped records exposed in the leaked next-page slice=0
+[v00] 30 consecutive replays: 30 byte-identical to kcore ; failures=0 []
+[v00] disarm 0/OK ; t uid=0xfffffffe gi=0x0 datalen=0 ; arm->last replay 5.27s
+[6.1s]

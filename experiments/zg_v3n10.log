@@ -1,0 +1,18 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run v3 --n 10 --vslots 12 --json /home/lab/nfs2root/experiments/zg_v3n10.json
+[P0] up 0s rpc=6 carrier=edff0a6b7f060974
+[v3 00] use=1/0 owners={'S': 35, 'T': 6} own_st={'T': 0, 'S': 0} freed={'S': 9, 'T': 34, 'A': 0} fl={'tail': ['0xffff9261f6ae2880', '0xffff9261f6ae28c0', '0x86efa14140885e1e'], 'head_is_A': True, 'A_to_S': True, 'S_to_T': False, 'no_dup': True} healthy=True err=None 0.3s
+[v3 01] use=1/0 owners={'S': 13, 'T': 10} own_st={'T': 0, 'S': 0} freed={'S': 9, 'T': 42, 'A': 0} fl={'tail': ['0xffff9261f6aaa380', '0xffff9261f6aaa3c0', '0x8664a37b40885e24'], 'head_is_A': True, 'A_to_S': True, 'S_to_T': False, 'no_dup': True} healthy=True err=None 0.3s
+[v3 02] use=1/0 owners={'S': 12, 'T': 17} own_st={'T': 0, 'S': 0} freed={'S': 9, 'T': 9, 'A': 0} fl={'tail': ['0xffff9261f6aaa9c0', '0xffff9261f6aaaa00', '0xc66ead0b408857d4'], 'head_is_A': True, 'A_to_S': True, 'S_to_T': False, 'no_dup': True} healthy=True err=None 0.2s
+[v3 03] use=1/0 owners={'S': 28, 'T': 8} own_st={'T': 0, 'S': 0} freed={'S': 9, 'T': 42, 'A': 0} fl={'tail': ['0xffff9261ce752840', '0xffff9261ce752880', '0x46ef779340885274'], 'head_is_A': True, 'A_to_S': True, 'S_to_T': False, 'no_dup': True} healthy=True err=None 0.3s
+[v3 04] use=1/0 owners={'S': 1, 'T': 10} own_st={'T': 0, 'S': 0} freed={'S': 9, 'T': 9, 'A': 0} fl={'tail': ['0xffff9261ce752ac0', '0xffff9261ce752b00', '0xc6ed759b4088507c'], 'head_is_A': True, 'A_to_S': True, 'S_to_T': False, 'no_dup': True} healthy=True err=None 6.6s
+[v3 05] use=1/0 owners={'S': 3, 'T': 9} own_st={'T': 0, 'S': 0} freed={'S': 9, 'T': 9, 'A': 0} fl={'tail': ['0xffff9261c48287c0', '0xffff9261c4828800', '0xc6409e9d40884c70'], 'head_is_A': True, 'A_to_S': True, 'S_to_T': False, 'no_dup': True} healthy=True err=None 1.2s
+[v3 06] use=1/0 owners={'S': 16, 'T': 7} own_st={'T': 0, 'S': 0} freed={'S': 9, 'T': 42, 'A': 0} fl={'tail': ['0xffff9261c4bf5500', '0xffff9261c4bf5540', '0x692a5d340884abe'], 'head_is_A': True, 'A_to_S': True, 'S_to_T': False, 'no_dup': True} healthy=True err=None 0.5s
+[v3 07] use=1/0 owners={'S': 38, 'T': 40} own_st={'T': 0, 'S': 0} freed={'S': 9, 'T': 42, 'A': 0} fl={'tail': ['0xffff9261f6b076c0', '0xffff9261f6b07700', '0xc6b1a64f40884690'], 'head_is_A': True, 'A_to_S': True, 'S_to_T': False, 'no_dup': True} healthy=True err=None 0.4s
+[v3 08] use=1/0 owners={'S': 17, 'T': 27} own_st={'T': 0, 'S': 0} freed={'S': 9, 'T': 42, 'A': 0} fl={'tail': ['0xffff9261f6b07800', '0xffff9261f6b07840', '0x6bfa4f7408844a8'], 'head_is_A': True, 'A_to_S': True, 'S_to_T': False, 'no_dup': True} healthy=True err=None 0.2s
+[v3 09] use=1/0 owners={'S': 15, 'T': 14} own_st={'T': 0, 'S': 0} freed={'S': 9, 'T': 42, 'A': 0} fl={'tail': ['0xffff9261c317e880', '0xffff9261c317e8c0', '0x862f079c408841f6'], 'head_is_A': True, 'A_to_S': True, 'S_to_T': False, 'no_dup': True} healthy=True err=None 0.2s
+[v3] 0/10 ok (  0.0% [ 0.0, 27.8])
+[drive] rc=0

@@ -1,0 +1,23 @@
+[P0] up 0s rpc=6 carrier=0de60a6b3116de82
+[dump] victim 0: phase=32+10 anchors=1 run3=False wide_run3(=0.0%)
+[dump] victim 1: phase=32+10 anchors=1 run3=False wide_run3(=0.0%)
+[dump] victim 2: phase=32+10 anchors=1 run3=False wide_run3(=100.0%)
+[dump] victim 3: phase=32+10 anchors=1 run3=False wide_run3(=0.0%)
+[dump] victim 4: phase=32+10 anchors=1 run3=True wide_run3(=100.0%)
+[dump] selected window: best run_live_vis=4 over 5 victim(s)
+[dump] sid=0de60a6b3116de823912 gid0=0x26dd4 phase=32+10 anchors=1 offs=['0xde0']
+[dump] victim GI pages: {'0xffff9687c8cd7000': 25, '0xffff9687c8cd8000': 17}
+[dump] kmalloc-64 slab before pre-spray: {'active': 197440, 'total': 197440, 'objsize': 64, 'per_slab': 64, 'pages_per_slab': 1, 'free': 0, 'slabs': 3085}
+[dump] kmalloc-64 slab after  pre-spray: {'active': 199488, 'total': 199488, 'objsize': 64, 'per_slab': 64, 'pages_per_slab': 1, 'free': 0, 'slabs': 3117}
+[dump] kmalloc-64 slab after  victim  : {'active': 199552, 'total': 199552, 'objsize': 64, 'per_slab': 64, 'pages_per_slab': 1, 'free': 0, 'slabs': 3118}
+[dump] picking anchor #0 of 1: page 0xffff9687c8cd6000, run_live_vis=4, n_gi=25
+[dump] anchor page 0xffff9687c8cd6000 t=slot 23 (off 0xde0) -> next page 0xffff9687c8cd7000
+[dump] kcore next page: {'gi_chunks': 24, 'run_vis': [4], 'run_any': [34], 'n_ours': [63], 'kind': ['gi']}
+[dump] victim GI addrs in next page: ['0xffff9687c8cd7280', '0xffff9687c8cd7c80', '0xffff9687c8cd7840', '0xffff9687c8cd7700', '0xffff9687c8cd7940', '0xffff9687c8cd75c0', '0xffff9687c8cd7380', '0xffff9687c8cd7b00', '0xffff9687c8cd7d00', '0xffff9687c8cd73c0', '0xffff9687c8cd7d40', '0xffff9687c8cd7d80', '0xffff9687c8cd7340', '0xffff9687c8cd7400', '0xffff9687c8cd7a80', '0xffff9687c8cd7080', '0xffff9687c8cd7f40', '0xffff9687c8cd7100', '0xffff9687c8cd7480', '0xffff9687c8cd7680', '0xffff9687c8cd7780', '0xffff9687c8cd7a00', '0xffff9687c8cd7580', '0xffff9687c8cd71c0', '0xffff9687c8cd7dc0']
+[dump] arm: {"status": 11002, "seqid": "0x532700", "armed": true, "blob_eq_kcore": false, "ndiff": 1, "kc_run_vis": 4, "kc_n_gi": 24, "n_gi": 24, "run_vis": 4, "run_at": 13, "agree2": false, "top_eq": true, "votes": {"0xffff9687c8cd6e27": 1}, "J": 4}
+[A rate_kestrel] chunk_gis=24 longest_run=4@13 run_live=4@13 (gate run_live>=3 -> True)
+[A rate_kestrel] idx=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20]
+[B zf2_nyx     ] J=4 gis=55 mine=24 votes=96 ok=True why='' why2=None
+[B zf2_nyx     ] gi_scan (every byte offset) found 55: [('0x1d9', '0x26b48', 21), ('0x219', '0x26b48', 40), ('0x259', '0x26dd4', 15), ('0x299', '0x26b48', 41), ('0x2d9', '0x26dd4', 17), ('0x319', '0x26b48', 29), ('0x359', '0x26b48', 10), ('0x399', '0x26dd4', 23), ('0x3d9', '0x26b48', 32), ('0x419', '0x26b48', 17), ('0x459', '0x26dd4', 0), ('0x499', '0x26b48', 11)]
+[B zf2_nyx     ] of those, victim-base: 24 [('0x259', 15), ('0x2d9', 17), ('0x399', 23), ('0x459', 0), ('0x519', 12), ('0x559', 6), ('0x599', 9), ('0x5d9', 13), ('0x659', 18), ('0x759', 22), ('0x799', 5), ('0x859', 19)]
+[chunks] 0:0x26b48/21 1:0x26b48/40 2:0x26dd4/15 3:0x26b48/41 4:0x26dd4/17 5:0x26b48/29 6:0x26b48/10 7:0x26dd4/23 8:0x26b48/32 9:0x26b48/17 10:0x26dd4/0 11:0x26b48/11 12:0x26b48/28 13:0x26dd4/12 14:0x26dd4/6 15:0x26dd4/9 16:0x26dd4/13 17:0x26b48/39 18:0x26dd4/18 19:0x26b48/16 20:0x26b48/34 21:- 22:0x26dd4/22 23:0x26dd4/5 24:0x26b48/38 25:0x26b48/23 26:0x26dd4/19 27:0x26b48/6 28:0x26dd4/3 29:0x26b48/4 30:0x26dd4/20 31:0x26b48/12 32:0x26b48/25 33:0x26dd4/2 34:0x26b48/31 35:0x26b48/30 36:0x26b48/36 37:0x26dd4/4 38:0x26b48/19 39:0x26b48/5 40:0x26dd4/21 41:0x26b48/18 42:0x26dd4/14 43:0x26b48/9 44:0x26dd4/7 45:0x26b48/20 46:0x26b48/13 47:0x26b48/35 48:0x26b48/27 49:0x26b48/22 50:0x26dd4/1 51:0x26b48/8 52:0x26dd4/8 53:0x26dd4/10 54:0x26dd4/11 55:0x26dd4/24

@@ -1,0 +1,362 @@
+S0| vmemmap=0xfffff48a80000000 page_offset=0xffff9f7540000000 kmalloc_caches=0xffffffff9693a280 max_pfn=843184
+S0| client 6b050a6b37153ff5 carrier 6b050a6b37153ff50200000000000000 (one control socket)
+S0| RECLAIM_COMPLETE st=0
+S0| OPEN sanity (22-byte owner, AUTH_UNIX) st=0
+S1| drain: 500 one-slot sessions in 0.0s (each = 1 kmalloc-64 conn)
+S1| victim 6b050a6b37153ff5f701000000000000 slots=84 maxreqs=84 primed=84 prime_fail=0
+GT| kmalloc-1k: 125 slab pages (span 8192)
+S1| ground truth: session @ 0xffff9f7543bac800, 84 slots, seqids=[1], 84 carry a live 14-gid group_info
+S1| the 84 slots live in 3 kmalloc-96 pages: 0xffff9f75439a1000:29, 0xffff9f75439b1000:13, 0xffff9f7557dde000:42
+LR| store slot[48]@0xffff9f7557dde000 (seqid 2) -> destination slot[68]@0xffff9f7557dde060: cred uid=0 gid=0 flavor=1 gi=0xffff9f7576ae65c0 datalen=4096 ; the stored header also rewrote its sl_seqid -> 0 and sl_status -> 0x400000
+LR| window 0xffff9f7557dde0a7: 40 slot creds, 40 live group_infos; exposes 40 of the 82 ground-truth group_infos; slot-address mismatches=0
+LR|   blob+33 uid=1060 -> group_info 0xffff9f7576ae6c00 ; slot from window 0xffff9f7557dde0c0 == kcore slot 0xffff9f7557dde0c0
+LR|   blob+129 uid=1031 -> group_info 0xffff9f75439c8e80 ; slot from window 0xffff9f7557dde120 == kcore slot 0xffff9f7557dde120
+LR|   blob+225 uid=1038 -> group_info 0xffff9f75439c8fc0 ; slot from window 0xffff9f7557dde180 == kcore slot 0xffff9f7557dde180
+LR|   blob+321 uid=1070 -> group_info 0xffff9f7576ae6340 ; slot from window 0xffff9f7557dde1e0 == kcore slot 0xffff9f7557dde1e0
+LR|   blob+417 uid=1063 -> group_info 0xffff9f7576ae6b80 ; slot from window 0xffff9f7557dde240 == kcore slot 0xffff9f7557dde240
+LR|   blob+513 uid=1064 -> group_info 0xffff9f7576ae6000 ; slot from window 0xffff9f7557dde2a0 == kcore slot 0xffff9f7557dde2a0
+LR| disarm slot[68]@0xffff9f7557dde060 -> gi=0x0 datalen=0 (st=0)
+S1| the 82 live group_infos sit in 2 kmalloc-64 pages: 0xffff9f75439c8000:52, 0xffff9f7576ae6000:30
+S1| kmalloc-64 page 0xffff9f75439c8000: 52/64 chunks are live 14-gid group_infos, longest consecutive run 9
+S1| kmalloc-64 page 0xffff9f7576ae6000: 31/64 chunks are live 14-gid group_infos, longest consecutive run 4
+S1| longest run 9 chunks in page 0xffff9f75439c8000 ; the 8 freed ones: 0xffff9f75439c8e00 0xffff9f75439c8e40 0xffff9f75439c8e80 0xffff9f75439c8ec0 0xffff9f75439c8f00 0xffff9f75439c8f40 0xffff9f75439c8f80 0xffff9f75439c8fc0
+S1|   0xffff9f75439c8e00 usage=1 gid_index=21 owner=slot[21]
+S1|   0xffff9f75439c8e40 usage=1 gid_index=32 owner=slot[32]
+S1|   0xffff9f75439c8e80 usage=1 gid_index=31 owner=slot[31]
+S1|   0xffff9f75439c8ec0 usage=1 gid_index=34 owner=slot[34]
+S1|   0xffff9f75439c8f00 usage=1 gid_index=1 owner=slot[1]
+S1|   0xffff9f75439c8f40 usage=1 gid_index=28 owner=slot[28]
+S1|   0xffff9f75439c8f80 usage=1 gid_index=43 owner=slot[43]
+S1|   0xffff9f75439c8fc0 usage=1 gid_index=38 owner=slot[38]
+S2F| vehicle 6b050a6b37153ff5f801000000000000 slots=84 primed=84 (0-gid creds: kmalloc-8 group_info, so no kmalloc-64 noise) fail=0
+GT| kmalloc-1k: 125 slab pages (span 8192)
+S2F| ground truth: session @ 0xffff9f7543bad400, 84 slots in 3 pages, seqids=[1]
+S2F| 68 usable (source -> destination) pairs: source slot + 0x60 is another live slot of the same session
+S2F| forge src slot[37]@0xffff9f754283b240 (seqid 2) -> dest slot[38]@0xffff9f754283b2a0 cr_principal=0xffff9f75439c8fc0 st=0 verify=OK
+S2F| forge src slot[64]@0xffff9f754283b000 (seqid 2) -> dest slot[42]@0xffff9f754283b060 cr_principal=0xffff9f75439c8f80 st=0 verify=OK
+S2F| forge src slot[54]@0xffff9f754283b180 (seqid 2) -> dest slot[44]@0xffff9f754283b1e0 cr_principal=0xffff9f75439c8f40 st=0 verify=OK
+S2F| forge src slot[48]@0xffff9f754283b3c0 (seqid 2) -> dest slot[46]@0xffff9f754283b420 cr_principal=0xffff9f75439c8f00 st=0 verify=OK
+S2F| forge src slot[34]@0xffff9f754283b0c0 (seqid 2) -> dest slot[47]@0xffff9f754283b120 cr_principal=0xffff9f75439c8ec0 st=0 verify=OK
+S2F| forge src slot[60]@0xffff9f754283b540 (seqid 2) -> dest slot[52]@0xffff9f754283b5a0 cr_principal=0xffff9f75439c8e80 st=0 verify=OK
+S2F| forge src slot[59]@0xffff9f754283b480 (seqid 2) -> dest slot[58]@0xffff9f754283b4e0 cr_principal=0xffff9f75439c8e40 st=0 verify=OK
+S2F| forge src slot[63]@0xffff9f754283b300 (seqid 2) -> dest slot[69]@0xffff9f754283b360 cr_principal=0xffff9f75439c8e00 st=0 verify=OK
+S2F| safe_check: all 84 slot creds destroy-safe
+S2F| free order = ascending destination index = descending address: 0xffff9f75439c8fc0 0xffff9f75439c8f80 0xffff9f75439c8f40 0xffff9f75439c8f00 0xffff9f75439c8ec0 0xffff9f75439c8e80 0xffff9f75439c8e40 0xffff9f75439c8e00
+S3| fresh socket opened and warmed (NULLPROC ok=True) before the frees
+S2F| kmalloc-64: 65 slab pages, frozen (per-CPU) = [('0xffff9f75439c8000', 63, 64), ('0xffff9f7576ae6000', 64, 64)]
+S2F| per-CPU slab 0xffff9f75439c8000 holds 63/64 objects -> allocating 1 filler conns
+S2F| allocated 1 filler conns; per-CPU slab now [('0xffff9f75439c8000', 63, 64), ('0xffff9f7543bb4000', 58, 64), ('0xffff9f7576ae6000', 64, 64)]
+S2F| DESTROY F -> 0
+S2F| kfree(0xffff9f75439c8e00): 8 bytes changed at [32, 33, 34, 35, 36, 37, 38, 39]
+S2F| kfree(0xffff9f75439c8e40): 7 bytes changed at [33, 34, 35, 36, 37, 38, 39]
+S2F| kfree(0xffff9f75439c8e80): 8 bytes changed at [32, 33, 34, 35, 36, 37, 38, 39]
+S2F| kfree(0xffff9f75439c8ec0): 8 bytes changed at [32, 33, 34, 35, 36, 37, 38, 39]
+S2F| kfree(0xffff9f75439c8f00): 8 bytes changed at [32, 33, 34, 35, 36, 37, 38, 39]
+S2F| kfree(0xffff9f75439c8f40): 8 bytes changed at [32, 33, 34, 35, 36, 37, 38, 39]
+S2F| kfree(0xffff9f75439c8f80): 8 bytes changed at [32, 33, 34, 35, 36, 37, 38, 39]
+S2F| kfree(0xffff9f75439c8fc0): 8 bytes changed at [32, 33, 34, 35, 36, 37, 38, 39]
+S2F| SLUB freepointer offset in kmalloc-64 = 0x20
+S2F| chain 0xffff9f75439c8e00 -> 0xffff9f75439c8e40 stored=0xc5b1e48f9935d8ea random'=0x1ac0e7b9af36a955 ; next link random''=0x1ac0e7b9af36a955 match=True
+S2F| chain 0xffff9f75439c8e40 -> 0xffff9f75439c8e80 stored=0x85b1e48f9935d82a random'=0x1ac0e7b9af36a955 ; next link random''=0x1ac0e7b9af36a955 match=True
+S2F| chain 0xffff9f75439c8e80 -> 0xffff9f75439c8ec0 stored=0x45b1e48f9935d86a random'=0x1ac0e7b9af36a955 ; next link random''=0x1ac0e7b9af36a955 match=True
+S2F| chain 0xffff9f75439c8ec0 -> 0xffff9f75439c8f00 stored=0x5b1e48f9935d9aa random'=0x1ac0e7b9af36a955 ; next link random''=0x1ac0e7b9af36a955 match=True
+S2F| chain 0xffff9f75439c8f00 -> 0xffff9f75439c8f40 stored=0xc5b0e48f9935d9ea random'=0x1ac0e7b9af36a955 ; next link random''=0x1ac0e7b9af36a955 match=True
+S2F| chain 0xffff9f75439c8f40 -> 0xffff9f75439c8f80 stored=0x85b0e48f9935d92a random'=0x1ac0e7b9af36a955 ; next link random''=0x1ac0e7b9af36a955 match=True
+S2F| chain 0xffff9f75439c8f80 -> 0xffff9f75439c8fc0 stored=0x45b0e48f9935d96a random'=0x1ac0e7b9af36a955 (last link)
+S2F| s->random=0x1ac0e7b9af36a955 ; encoded chain G0->G1->.. consistent: True
+S3| 192 CREATE_SESSIONs in 0.01s on one socket (one conn each)
+S3| indexing 86 kmalloc-192 slab pages for 192 sessionids
+S3| found 192/192 session objects
+S3| session#0 @ 0xffff9f7576851e40 slot0=0xffff9f7556830a20
+S3| session#1 @ 0xffff9f75768510c0 slot0=0xffff9f7556830060
+S3| G0=0xffff9f75439c8e00 -> CONN xprt=0xffff9f7542630000 session=0xffff9f754289f9c0 cb=0xffffffffc0aa9e10 flags=1 creation#37
+S3| G1=0xffff9f75439c8e40 -> CONN xprt=0xffff9f7542630000 session=0xffff9f754289fb40 cb=0xffffffffc0aa9e10 flags=1 creation#38
+S3| G2=0xffff9f75439c8e80 -> CONN xprt=0xffff9f7542630000 session=0xffff9f754289fcc0 cb=0xffffffffc0aa9e10 flags=1 creation#39
+S3| G3=0xffff9f75439c8ec0 -> CONN xprt=0xffff9f7542630000 session=0xffff9f754289f840 cb=0xffffffffc0aa9e10 flags=1 creation#40
+S3| G4=0xffff9f75439c8f00 -> CONN xprt=0xffff9f7542630000 session=0xffff9f754289f540 cb=0xffffffffc0aa9e10 flags=1 creation#41
+S3| G5=0xffff9f75439c8f40 -> CONN xprt=0xffff9f7542630000 session=0xffff9f754289f180 cb=0xffffffffc0aa9e10 flags=1 creation#42
+S3| G6=0xffff9f75439c8f80 -> CONN xprt=0xffff9f7542630000 session=0xffff9f754289f600 cb=0xffffffffc0aa9e10 flags=1 creation#43
+S3| G7=0xffff9f75439c8fc0 -> CONN xprt=0xffff9f7542630000 session=0xffff9f754289fc00 cb=0xffffffffc0aa9e10 flags=1 creation#44
+S3| page 0xffff9f75439c8000: 20/64 chunks are conns
+S3|   0xffff9f75439c8140 creation#45 xprt=0xffff9f7542630000 session=0xffff9f754289f240 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8200 creation#None xprt=0xffff9f7543002000 session=0xffff9f75771a7600 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8380 creation#None xprt=0xffff9f7543002000 session=0xffff9f75771a7000 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8540 creation#None xprt=0xffff9f7543002000 session=0xffff9f75771a7780 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8600 creation#None xprt=0xffff9f7543002000 session=0xffff9f75771a7a80 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8680 creation#None xprt=0xffff9f7543002000 session=0xffff9f75771a7c00 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8880 creation#None xprt=0xffff9f7543002000 session=0xffff9f75771a7840 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c88c0 creation#None xprt=0xffff9f7543002000 session=0xffff9f75771a7540 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8a80 creation#None xprt=0xffff9f7543002000 session=0xffff9f75771a7180 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8b80 creation#None xprt=0xffff9f7543002000 session=0xffff9f7543bac800 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8c00 creation#None xprt=0xffff9f7543002000 session=0xffff9f75771a76c0 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8d80 creation#None xprt=0xffff9f7543002000 session=0xffff9f75771a7240 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8e00 creation#37 xprt=0xffff9f7542630000 session=0xffff9f754289f9c0 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8e40 creation#38 xprt=0xffff9f7542630000 session=0xffff9f754289fb40 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8e80 creation#39 xprt=0xffff9f7542630000 session=0xffff9f754289fcc0 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8ec0 creation#40 xprt=0xffff9f7542630000 session=0xffff9f754289f840 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8f00 creation#41 xprt=0xffff9f7542630000 session=0xffff9f754289f540 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8f40 creation#42 xprt=0xffff9f7542630000 session=0xffff9f754289f180 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8f80 creation#43 xprt=0xffff9f7542630000 session=0xffff9f754289f600 cb=0xffffffffc0aa9e10 flags=1
+S3|   0xffff9f75439c8fc0 creation#44 xprt=0xffff9f7542630000 session=0xffff9f754289fc00 cb=0xffffffffc0aa9e10 flags=1
+S3| our chunks that became conns: 0xffff9f75439c8e00(creation#37), 0xffff9f75439c8e40(creation#38), 0xffff9f75439c8e80(creation#39), 0xffff9f75439c8ec0(creation#40), 0xffff9f75439c8f00(creation#41), 0xffff9f75439c8f40(creation#42), 0xffff9f75439c8f80(creation#43), 0xffff9f75439c8fc0(creation#44)
+S3| ascending address order == creation order: True
+S3| kmalloc-64 chunks changed while 192 conns were allocated: 46
+S3| changed chunks not in our run: 38 0xffff9f75439c8140, 0xffff9f7543bb4340, 0xffff9f7543bb4800, 0xffff9f7543bb4980, 0xffff9f7543bb4d40, 0xffff9f7543bb4d80, 0xffff9f7543bb4fc0, 0xffff9f7576ae6080, 0xffff9f7576ae60c0, 0xffff9f7576ae6100
+S4| xprt=0xffff9f7542630000 ; xpt_users head @ 0xffff9f75426301e0
+S4| head.next=0xffff9f75424f0ad8 head.prev=0xffff9f7576ae65d8
+S4|   [0] xpt_user=0xffff9f75424f0ad8 conn=0xffff9f75424f0ac0 next=0xffff9f75424f0b58 prev=0xffff9f75426301e0 cb=0xffffffffc0aa9e10
+S4|   [1] xpt_user=0xffff9f75424f0b58 conn=0xffff9f75424f0b40 next=0xffff9f75424f0bd8 prev=0xffff9f75424f0ad8 cb=0xffffffffc0aa9e10
+S4|   [2] xpt_user=0xffff9f75424f0bd8 conn=0xffff9f75424f0bc0 next=0xffff9f75424f0458 prev=0xffff9f75424f0b58 cb=0xffffffffc0aa9e10
+S4|   [3] xpt_user=0xffff9f75424f0458 conn=0xffff9f75424f0440 next=0xffff9f75424f0758 prev=0xffff9f75424f0bd8 cb=0xffffffffc0aa9e10
+S4|   [4] xpt_user=0xffff9f75424f0758 conn=0xffff9f75424f0740 next=0xffff9f75424f09d8 prev=0xffff9f75424f0458 cb=0xffffffffc0aa9e10
+S4|   [5] xpt_user=0xffff9f75424f09d8 conn=0xffff9f75424f09c0 next=0xffff9f75424f0dd8 prev=0xffff9f75424f0758 cb=0xffffffffc0aa9e10
+S4|   [6] xpt_user=0xffff9f75424f0dd8 conn=0xffff9f75424f0dc0 next=0xffff9f75424f0358 prev=0xffff9f75424f09d8 cb=0xffffffffc0aa9e10
+S4|   [7] xpt_user=0xffff9f75424f0358 conn=0xffff9f75424f0340 next=0xffff9f75424f0498 prev=0xffff9f75424f0dd8 cb=0xffffffffc0aa9e10
+S4|   [8] xpt_user=0xffff9f75424f0498 conn=0xffff9f75424f0480 next=0xffff9f75424f05d8 prev=0xffff9f75424f0358 cb=0xffffffffc0aa9e10
+S4|   [9] xpt_user=0xffff9f75424f05d8 conn=0xffff9f75424f05c0 next=0xffff9f75424f0d18 prev=0xffff9f75424f0498 cb=0xffffffffc0aa9e10
+S4|   [10] xpt_user=0xffff9f75424f0d18 conn=0xffff9f75424f0d00 next=0xffff9f75424f0198 prev=0xffff9f75424f05d8 cb=0xffffffffc0aa9e10
+S4|   [11] xpt_user=0xffff9f75424f0198 conn=0xffff9f75424f0180 next=0xffff9f75424f0f18 prev=0xffff9f75424f0d18 cb=0xffffffffc0aa9e10
+S4|   [12] xpt_user=0xffff9f75424f0f18 conn=0xffff9f75424f0f00 next=0xffff9f75424f0018 prev=0xffff9f75424f0198 cb=0xffffffffc0aa9e10
+S4|   [13] xpt_user=0xffff9f75424f0018 conn=0xffff9f75424f0000 next=0xffff9f75424f0b98 prev=0xffff9f75424f0f18 cb=0xffffffffc0aa9e10
+S4|   [14] xpt_user=0xffff9f75424f0b98 conn=0xffff9f75424f0b80 next=0xffff9f75424f0398 prev=0xffff9f75424f0018 cb=0xffffffffc0aa9e10
+S4|   [15] xpt_user=0xffff9f75424f0398 conn=0xffff9f75424f0380 next=0xffff9f75424f0558 prev=0xffff9f75424f0b98 cb=0xffffffffc0aa9e10
+S4|   [16] xpt_user=0xffff9f75424f0558 conn=0xffff9f75424f0540 next=0xffff9f75424f0c18 prev=0xffff9f75424f0398 cb=0xffffffffc0aa9e10
+S4|   [17] xpt_user=0xffff9f75424f0c18 conn=0xffff9f75424f0c00 next=0xffff9f7542f08218 prev=0xffff9f75424f0558 cb=0xffffffffc0aa9e10
+S4|   [18] xpt_user=0xffff9f7542f08218 conn=0xffff9f7542f08200 next=0xffff9f7542f08a98 prev=0xffff9f75424f0c18 cb=0xffffffffc0aa9e10
+S4|   [19] xpt_user=0xffff9f7542f08a98 conn=0xffff9f7542f08a80 next=0xffff9f7542f088d8 prev=0xffff9f7542f08218 cb=0xffffffffc0aa9e10
+S4|   [20] xpt_user=0xffff9f7542f088d8 conn=0xffff9f7542f088c0 next=0xffff9f7542f08898 prev=0xffff9f7542f08a98 cb=0xffffffffc0aa9e10
+S4|   [21] xpt_user=0xffff9f7542f08898 conn=0xffff9f7542f08880 next=0xffff9f7542f08798 prev=0xffff9f7542f088d8 cb=0xffffffffc0aa9e10
+S4|   [22] xpt_user=0xffff9f7542f08798 conn=0xffff9f7542f08780 next=0xffff9f7542f08b18 prev=0xffff9f7542f08898 cb=0xffffffffc0aa9e10
+S4|   [23] xpt_user=0xffff9f7542f08b18 conn=0xffff9f7542f08b00 next=0xffff9f7542f081d8 prev=0xffff9f7542f08798 cb=0xffffffffc0aa9e10
+S4|   [24] xpt_user=0xffff9f7542f081d8 conn=0xffff9f7542f081c0 next=0xffff9f7542f08098 prev=0xffff9f7542f08b18 cb=0xffffffffc0aa9e10
+S4|   [25] xpt_user=0xffff9f7542f08098 conn=0xffff9f7542f08080 next=0xffff9f7542f08158 prev=0xffff9f7542f081d8 cb=0xffffffffc0aa9e10
+S4|   [26] xpt_user=0xffff9f7542f08158 conn=0xffff9f7542f08140 next=0xffff9f7542f08718 prev=0xffff9f7542f08098 cb=0xffffffffc0aa9e10
+S4|   [27] xpt_user=0xffff9f7542f08718 conn=0xffff9f7542f08700 next=0xffff9f7542f08d58 prev=0xffff9f7542f08158 cb=0xffffffffc0aa9e10
+S4|   [28] xpt_user=0xffff9f7542f08d58 conn=0xffff9f7542f08d40 next=0xffff9f7542f08518 prev=0xffff9f7542f08718 cb=0xffffffffc0aa9e10
+S4|   [29] xpt_user=0xffff9f7542f08518 conn=0xffff9f7542f08500 next=0xffff9f7542f08658 prev=0xffff9f7542f08d58 cb=0xffffffffc0aa9e10
+S4|   [30] xpt_user=0xffff9f7542f08658 conn=0xffff9f7542f08640 next=0xffff9f7542f08f98 prev=0xffff9f7542f08518 cb=0xffffffffc0aa9e10
+S4|   [31] xpt_user=0xffff9f7542f08f98 conn=0xffff9f7542f08f80 next=0xffff9f7542f08418 prev=0xffff9f7542f08658 cb=0xffffffffc0aa9e10
+S4|   [32] xpt_user=0xffff9f7542f08418 conn=0xffff9f7542f08400 next=0xffff9f7542f08c58 prev=0xffff9f7542f08f98 cb=0xffffffffc0aa9e10
+S4|   [33] xpt_user=0xffff9f7542f08c58 conn=0xffff9f7542f08c40 next=0xffff9f7542f08958 prev=0xffff9f7542f08418 cb=0xffffffffc0aa9e10
+S4|   [34] xpt_user=0xffff9f7542f08958 conn=0xffff9f7542f08940 next=0xffff9f7542f086d8 prev=0xffff9f7542f08c58 cb=0xffffffffc0aa9e10
+S4|   [35] xpt_user=0xffff9f7542f086d8 conn=0xffff9f7542f086c0 next=0xffff9f7542f08fd8 prev=0xffff9f7542f08958 cb=0xffffffffc0aa9e10
+S4|   [36] xpt_user=0xffff9f7542f08fd8 conn=0xffff9f7542f08fc0 next=0xffff9f7542f083d8 prev=0xffff9f7542f086d8 cb=0xffffffffc0aa9e10
+S4|   [37] xpt_user=0xffff9f7542f083d8 conn=0xffff9f7542f083c0 next=0xffff9f7542f08998 prev=0xffff9f7542f08fd8 cb=0xffffffffc0aa9e10
+S4|   [38] xpt_user=0xffff9f7542f08998 conn=0xffff9f7542f08980 next=0xffff9f7542f08cd8 prev=0xffff9f7542f083d8 cb=0xffffffffc0aa9e10
+S4|   [39] xpt_user=0xffff9f7542f08cd8 conn=0xffff9f7542f08cc0 next=0xffff9f7542f08ed8 prev=0xffff9f7542f08998 cb=0xffffffffc0aa9e10
+S4|   [40] xpt_user=0xffff9f7542f08ed8 conn=0xffff9f7542f08ec0 next=0xffff9f7542f08a18 prev=0xffff9f7542f08cd8 cb=0xffffffffc0aa9e10
+S4|   [41] xpt_user=0xffff9f7542f08a18 conn=0xffff9f7542f08a00 next=0xffff9f7542f08e58 prev=0xffff9f7542f08ed8 cb=0xffffffffc0aa9e10
+S4|   [42] xpt_user=0xffff9f7542f08e58 conn=0xffff9f7542f08e40 next=0xffff9f7542f08e98 prev=0xffff9f7542f08a18 cb=0xffffffffc0aa9e10
+S4|   [43] xpt_user=0xffff9f7542f08e98 conn=0xffff9f7542f08e80 next=0xffff9f7542f080d8 prev=0xffff9f7542f08e58 cb=0xffffffffc0aa9e10
+S4|   [44] xpt_user=0xffff9f7542f080d8 conn=0xffff9f7542f080c0 next=0xffff9f7542f08318 prev=0xffff9f7542f08e98 cb=0xffffffffc0aa9e10
+S4|   [45] xpt_user=0xffff9f7542f08318 conn=0xffff9f7542f08300 next=0xffff9f7542f08f58 prev=0xffff9f7542f080d8 cb=0xffffffffc0aa9e10
+S4|   [46] xpt_user=0xffff9f7542f08f58 conn=0xffff9f7542f08f40 next=0xffff9f7542f08258 prev=0xffff9f7542f08318 cb=0xffffffffc0aa9e10
+S4|   [47] xpt_user=0xffff9f7542f08258 conn=0xffff9f7542f08240 next=0xffff9f7542f08118 prev=0xffff9f7542f08f58 cb=0xffffffffc0aa9e10
+S4|   [48] xpt_user=0xffff9f7542f08118 conn=0xffff9f7542f08100 next=0xffff9f7542f08818 prev=0xffff9f7542f08258 cb=0xffffffffc0aa9e10
+S4|   [49] xpt_user=0xffff9f7542f08818 conn=0xffff9f7542f08800 next=0xffff9f7542f08a58 prev=0xffff9f7542f08118 cb=0xffffffffc0aa9e10
+S4|   [50] xpt_user=0xffff9f7542f08a58 conn=0xffff9f7542f08a40 next=0xffff9f7542f08918 prev=0xffff9f7542f08818 cb=0xffffffffc0aa9e10
+S4|   [51] xpt_user=0xffff9f7542f08918 conn=0xffff9f7542f08900 next=0xffff9f7542f08598 prev=0xffff9f7542f08a58 cb=0xffffffffc0aa9e10
+S4|   [52] xpt_user=0xffff9f7542f08598 conn=0xffff9f7542f08580 next=0xffff9f7542f08e18 prev=0xffff9f7542f08918 cb=0xffffffffc0aa9e10
+S4|   [53] xpt_user=0xffff9f7542f08e18 conn=0xffff9f7542f08e00 next=0xffff9f7542f087d8 prev=0xffff9f7542f08598 cb=0xffffffffc0aa9e10
+S4|   [54] xpt_user=0xffff9f7542f087d8 conn=0xffff9f7542f087c0 next=0xffff9f7542f08298 prev=0xffff9f7542f08e18 cb=0xffffffffc0aa9e10
+S4|   [55] xpt_user=0xffff9f7542f08298 conn=0xffff9f7542f08280 next=0xffff9f7542f08858 prev=0xffff9f7542f087d8 cb=0xffffffffc0aa9e10
+S4|   [56] xpt_user=0xffff9f7542f08858 conn=0xffff9f7542f08840 next=0xffff9f7542f084d8 prev=0xffff9f7542f08298 cb=0xffffffffc0aa9e10
+S4|   [57] xpt_user=0xffff9f7542f084d8 conn=0xffff9f7542f084c0 next=0xffff9f7542f08c98 prev=0xffff9f7542f08858 cb=0xffffffffc0aa9e10
+S4|   [58] xpt_user=0xffff9f7542f08c98 conn=0xffff9f7542f08c80 next=0xffff9f7542f08058 prev=0xffff9f7542f084d8 cb=0xffffffffc0aa9e10
+S4|   [59] xpt_user=0xffff9f7542f08058 conn=0xffff9f7542f08040 next=0xffff9f7542f082d8 prev=0xffff9f7542f08c98 cb=0xffffffffc0aa9e10
+S4|   [60] xpt_user=0xffff9f7542f082d8 conn=0xffff9f7542f082c0 next=0xffff9f7542f08ad8 prev=0xffff9f7542f08058 cb=0xffffffffc0aa9e10
+S4|   [61] xpt_user=0xffff9f7542f08ad8 conn=0xffff9f7542f08ac0 next=0xffff9f7542f08b58 prev=0xffff9f7542f082d8 cb=0xffffffffc0aa9e10
+S4|   [62] xpt_user=0xffff9f7542f08b58 conn=0xffff9f7542f08b40 next=0xffff9f7542f08bd8 prev=0xffff9f7542f08ad8 cb=0xffffffffc0aa9e10
+S4|   [63] xpt_user=0xffff9f7542f08bd8 conn=0xffff9f7542f08bc0 next=0xffff9f7542f08458 prev=0xffff9f7542f08b58 cb=0xffffffffc0aa9e10
+S4|   [64] xpt_user=0xffff9f7542f08458 conn=0xffff9f7542f08440 next=0xffff9f7542f08758 prev=0xffff9f7542f08bd8 cb=0xffffffffc0aa9e10
+S4|   [65] xpt_user=0xffff9f7542f08758 conn=0xffff9f7542f08740 next=0xffff9f7542f089d8 prev=0xffff9f7542f08458 cb=0xffffffffc0aa9e10
+S4|   [66] xpt_user=0xffff9f7542f089d8 conn=0xffff9f7542f089c0 next=0xffff9f7542f08dd8 prev=0xffff9f7542f08758 cb=0xffffffffc0aa9e10
+S4|   [67] xpt_user=0xffff9f7542f08dd8 conn=0xffff9f7542f08dc0 next=0xffff9f7542f08358 prev=0xffff9f7542f089d8 cb=0xffffffffc0aa9e10
+S4|   [68] xpt_user=0xffff9f7542f08358 conn=0xffff9f7542f08340 next=0xffff9f7542f08498 prev=0xffff9f7542f08dd8 cb=0xffffffffc0aa9e10
+S4|   [69] xpt_user=0xffff9f7542f08498 conn=0xffff9f7542f08480 next=0xffff9f7542f085d8 prev=0xffff9f7542f08358 cb=0xffffffffc0aa9e10
+S4|   [70] xpt_user=0xffff9f7542f085d8 conn=0xffff9f7542f085c0 next=0xffff9f7542f08d18 prev=0xffff9f7542f08498 cb=0xffffffffc0aa9e10
+S4|   [71] xpt_user=0xffff9f7542f08d18 conn=0xffff9f7542f08d00 next=0xffff9f7542f08198 prev=0xffff9f7542f085d8 cb=0xffffffffc0aa9e10
+S4|   [72] xpt_user=0xffff9f7542f08198 conn=0xffff9f7542f08180 next=0xffff9f7542f08f18 prev=0xffff9f7542f08d18 cb=0xffffffffc0aa9e10
+S4|   [73] xpt_user=0xffff9f7542f08f18 conn=0xffff9f7542f08f00 next=0xffff9f7542f08018 prev=0xffff9f7542f08198 cb=0xffffffffc0aa9e10
+S4|   [74] xpt_user=0xffff9f7542f08018 conn=0xffff9f7542f08000 next=0xffff9f7542f08b98 prev=0xffff9f7542f08f18 cb=0xffffffffc0aa9e10
+S4|   [75] xpt_user=0xffff9f7542f08b98 conn=0xffff9f7542f08b80 next=0xffff9f7542f08398 prev=0xffff9f7542f08018 cb=0xffffffffc0aa9e10
+S4|   [76] xpt_user=0xffff9f7542f08398 conn=0xffff9f7542f08380 next=0xffff9f7542f08558 prev=0xffff9f7542f08b98 cb=0xffffffffc0aa9e10
+S4|   [77] xpt_user=0xffff9f7542f08558 conn=0xffff9f7542f08540 next=0xffff9f7542f08c18 prev=0xffff9f7542f08398 cb=0xffffffffc0aa9e10
+S4|   [78] xpt_user=0xffff9f7542f08c18 conn=0xffff9f7542f08c00 next=0xffff9f7542f08618 prev=0xffff9f7542f08558 cb=0xffffffffc0aa9e10
+S4|   [79] xpt_user=0xffff9f7542f08618 conn=0xffff9f7542f08600 next=0xffff9f7542f08d98 prev=0xffff9f7542f08c18 cb=0xffffffffc0aa9e10
+S4|   [80] xpt_user=0xffff9f7542f08d98 conn=0xffff9f7542f08d80 next=0xffff9f7542f08698 prev=0xffff9f7542f08618 cb=0xffffffffc0aa9e10
+S4|   [81] xpt_user=0xffff9f7542f08698 conn=0xffff9f7542f08680 next=0xffff9f7542672998 prev=0xffff9f7542f08d98 cb=0xffffffffc0aa9e10
+S4|   [82] xpt_user=0xffff9f7542672998 conn=0xffff9f7542672980 next=0xffff9f7542672cd8 prev=0xffff9f7542f08698 cb=0xffffffffc0aa9e10
+S4|   [83] xpt_user=0xffff9f7542672cd8 conn=0xffff9f7542672cc0 next=0xffff9f7542672ed8 prev=0xffff9f7542672998 cb=0xffffffffc0aa9e10
+S4|   [84] xpt_user=0xffff9f7542672ed8 conn=0xffff9f7542672ec0 next=0xffff9f7542672a18 prev=0xffff9f7542672cd8 cb=0xffffffffc0aa9e10
+S4|   [85] xpt_user=0xffff9f7542672a18 conn=0xffff9f7542672a00 next=0xffff9f7542672e58 prev=0xffff9f7542672ed8 cb=0xffffffffc0aa9e10
+S4|   [86] xpt_user=0xffff9f7542672e58 conn=0xffff9f7542672e40 next=0xffff9f7542672e98 prev=0xffff9f7542672a18 cb=0xffffffffc0aa9e10
+S4|   [87] xpt_user=0xffff9f7542672e98 conn=0xffff9f7542672e80 next=0xffff9f75426720d8 prev=0xffff9f7542672e58 cb=0xffffffffc0aa9e10
+S4|   [88] xpt_user=0xffff9f75426720d8 conn=0xffff9f75426720c0 next=0xffff9f7542672318 prev=0xffff9f7542672e98 cb=0xffffffffc0aa9e10
+S4|   [89] xpt_user=0xffff9f7542672318 conn=0xffff9f7542672300 next=0xffff9f7542672f58 prev=0xffff9f75426720d8 cb=0xffffffffc0aa9e10
+S4|   [90] xpt_user=0xffff9f7542672f58 conn=0xffff9f7542672f40 next=0xffff9f7542672258 prev=0xffff9f7542672318 cb=0xffffffffc0aa9e10
+S4|   [91] xpt_user=0xffff9f7542672258 conn=0xffff9f7542672240 next=0xffff9f7542672118 prev=0xffff9f7542672f58 cb=0xffffffffc0aa9e10
+S4|   [92] xpt_user=0xffff9f7542672118 conn=0xffff9f7542672100 next=0xffff9f7542672818 prev=0xffff9f7542672258 cb=0xffffffffc0aa9e10
+S4|   [93] xpt_user=0xffff9f7542672818 conn=0xffff9f7542672800 next=0xffff9f7542672a58 prev=0xffff9f7542672118 cb=0xffffffffc0aa9e10
+S4|   [94] xpt_user=0xffff9f7542672a58 conn=0xffff9f7542672a40 next=0xffff9f7542672918 prev=0xffff9f7542672818 cb=0xffffffffc0aa9e10
+S4|   [95] xpt_user=0xffff9f7542672918 conn=0xffff9f7542672900 next=0xffff9f7542672598 prev=0xffff9f7542672a58 cb=0xffffffffc0aa9e10
+S4|   [96] xpt_user=0xffff9f7542672598 conn=0xffff9f7542672580 next=0xffff9f7542672e18 prev=0xffff9f7542672918 cb=0xffffffffc0aa9e10
+S4|   [97] xpt_user=0xffff9f7542672e18 conn=0xffff9f7542672e00 next=0xffff9f75426727d8 prev=0xffff9f7542672598 cb=0xffffffffc0aa9e10
+S4|   [98] xpt_user=0xffff9f75426727d8 conn=0xffff9f75426727c0 next=0xffff9f7542672298 prev=0xffff9f7542672e18 cb=0xffffffffc0aa9e10
+S4|   [99] xpt_user=0xffff9f7542672298 conn=0xffff9f7542672280 next=0xffff9f7542672858 prev=0xffff9f75426727d8 cb=0xffffffffc0aa9e10
+S4|   [100] xpt_user=0xffff9f7542672858 conn=0xffff9f7542672840 next=0xffff9f75426724d8 prev=0xffff9f7542672298 cb=0xffffffffc0aa9e10
+S4|   [101] xpt_user=0xffff9f75426724d8 conn=0xffff9f75426724c0 next=0xffff9f7542672c98 prev=0xffff9f7542672858 cb=0xffffffffc0aa9e10
+S4|   [102] xpt_user=0xffff9f7542672c98 conn=0xffff9f7542672c80 next=0xffff9f7542672058 prev=0xffff9f75426724d8 cb=0xffffffffc0aa9e10
+S4|   [103] xpt_user=0xffff9f7542672058 conn=0xffff9f7542672040 next=0xffff9f75426722d8 prev=0xffff9f7542672c98 cb=0xffffffffc0aa9e10
+S4|   [104] xpt_user=0xffff9f75426722d8 conn=0xffff9f75426722c0 next=0xffff9f7542672ad8 prev=0xffff9f7542672058 cb=0xffffffffc0aa9e10
+S4|   [105] xpt_user=0xffff9f7542672ad8 conn=0xffff9f7542672ac0 next=0xffff9f7542672b58 prev=0xffff9f75426722d8 cb=0xffffffffc0aa9e10
+S4|   [106] xpt_user=0xffff9f7542672b58 conn=0xffff9f7542672b40 next=0xffff9f7542672bd8 prev=0xffff9f7542672ad8 cb=0xffffffffc0aa9e10
+S4|   [107] xpt_user=0xffff9f7542672bd8 conn=0xffff9f7542672bc0 next=0xffff9f7542672458 prev=0xffff9f7542672b58 cb=0xffffffffc0aa9e10
+S4|   [108] xpt_user=0xffff9f7542672458 conn=0xffff9f7542672440 next=0xffff9f7542672758 prev=0xffff9f7542672bd8 cb=0xffffffffc0aa9e10
+S4|   [109] xpt_user=0xffff9f7542672758 conn=0xffff9f7542672740 next=0xffff9f75426729d8 prev=0xffff9f7542672458 cb=0xffffffffc0aa9e10
+S4|   [110] xpt_user=0xffff9f75426729d8 conn=0xffff9f75426729c0 next=0xffff9f7542672dd8 prev=0xffff9f7542672758 cb=0xffffffffc0aa9e10
+S4|   [111] xpt_user=0xffff9f7542672dd8 conn=0xffff9f7542672dc0 next=0xffff9f7542672358 prev=0xffff9f75426729d8 cb=0xffffffffc0aa9e10
+S4|   [112] xpt_user=0xffff9f7542672358 conn=0xffff9f7542672340 next=0xffff9f7542672498 prev=0xffff9f7542672dd8 cb=0xffffffffc0aa9e10
+S4|   [113] xpt_user=0xffff9f7542672498 conn=0xffff9f7542672480 next=0xffff9f75426725d8 prev=0xffff9f7542672358 cb=0xffffffffc0aa9e10
+S4|   [114] xpt_user=0xffff9f75426725d8 conn=0xffff9f75426725c0 next=0xffff9f7542672d18 prev=0xffff9f7542672498 cb=0xffffffffc0aa9e10
+S4|   [115] xpt_user=0xffff9f7542672d18 conn=0xffff9f7542672d00 next=0xffff9f7542672198 prev=0xffff9f75426725d8 cb=0xffffffffc0aa9e10
+S4|   [116] xpt_user=0xffff9f7542672198 conn=0xffff9f7542672180 next=0xffff9f7542672f18 prev=0xffff9f7542672d18 cb=0xffffffffc0aa9e10
+S4|   [117] xpt_user=0xffff9f7542672f18 conn=0xffff9f7542672f00 next=0xffff9f7542672018 prev=0xffff9f7542672198 cb=0xffffffffc0aa9e10
+S4|   [118] xpt_user=0xffff9f7542672018 conn=0xffff9f7542672000 next=0xffff9f7542672b98 prev=0xffff9f7542672f18 cb=0xffffffffc0aa9e10
+S4|   [119] xpt_user=0xffff9f7542672b98 conn=0xffff9f7542672b80 next=0xffff9f7542672398 prev=0xffff9f7542672018 cb=0xffffffffc0aa9e10
+S4|   [120] xpt_user=0xffff9f7542672398 conn=0xffff9f7542672380 next=0xffff9f7542672558 prev=0xffff9f7542672b98 cb=0xffffffffc0aa9e10
+S4|   [121] xpt_user=0xffff9f7542672558 conn=0xffff9f7542672540 next=0xffff9f7542672c18 prev=0xffff9f7542672398 cb=0xffffffffc0aa9e10
+S4|   [122] xpt_user=0xffff9f7542672c18 conn=0xffff9f7542672c00 next=0xffff9f7542672618 prev=0xffff9f7542672558 cb=0xffffffffc0aa9e10
+S4|   [123] xpt_user=0xffff9f7542672618 conn=0xffff9f7542672600 next=0xffff9f7542672d98 prev=0xffff9f7542672c18 cb=0xffffffffc0aa9e10
+S4|   [124] xpt_user=0xffff9f7542672d98 conn=0xffff9f7542672d80 next=0xffff9f7542672698 prev=0xffff9f7542672618 cb=0xffffffffc0aa9e10
+S4|   [125] xpt_user=0xffff9f7542672698 conn=0xffff9f7542672680 next=0xffff9f7542672218 prev=0xffff9f7542672d98 cb=0xffffffffc0aa9e10
+S4|   [126] xpt_user=0xffff9f7542672218 conn=0xffff9f7542672200 next=0xffff9f7542672a98 prev=0xffff9f7542672698 cb=0xffffffffc0aa9e10
+S4|   [127] xpt_user=0xffff9f7542672a98 conn=0xffff9f7542672a80 next=0xffff9f75426728d8 prev=0xffff9f7542672218 cb=0xffffffffc0aa9e10
+S4|   [128] xpt_user=0xffff9f75426728d8 conn=0xffff9f75426728c0 next=0xffff9f7542672898 prev=0xffff9f7542672a98 cb=0xffffffffc0aa9e10
+S4|   [129] xpt_user=0xffff9f7542672898 conn=0xffff9f7542672880 next=0xffff9f7542672798 prev=0xffff9f75426728d8 cb=0xffffffffc0aa9e10
+S4|   [130] xpt_user=0xffff9f7542672798 conn=0xffff9f7542672780 next=0xffff9f7542672b18 prev=0xffff9f7542672898 cb=0xffffffffc0aa9e10
+S4|   [131] xpt_user=0xffff9f7542672b18 conn=0xffff9f7542672b00 next=0xffff9f75426721d8 prev=0xffff9f7542672798 cb=0xffffffffc0aa9e10
+S4|   [132] xpt_user=0xffff9f75426721d8 conn=0xffff9f75426721c0 next=0xffff9f7542672098 prev=0xffff9f7542672b18 cb=0xffffffffc0aa9e10
+S4|   [133] xpt_user=0xffff9f7542672098 conn=0xffff9f7542672080 next=0xffff9f7542672158 prev=0xffff9f75426721d8 cb=0xffffffffc0aa9e10
+S4|   [134] xpt_user=0xffff9f7542672158 conn=0xffff9f7542672140 next=0xffff9f7542672718 prev=0xffff9f7542672098 cb=0xffffffffc0aa9e10
+S4|   [135] xpt_user=0xffff9f7542672718 conn=0xffff9f7542672700 next=0xffff9f7542672d58 prev=0xffff9f7542672158 cb=0xffffffffc0aa9e10
+S4|   [136] xpt_user=0xffff9f7542672d58 conn=0xffff9f7542672d40 next=0xffff9f7542672518 prev=0xffff9f7542672718 cb=0xffffffffc0aa9e10
+S4|   [137] xpt_user=0xffff9f7542672518 conn=0xffff9f7542672500 next=0xffff9f7542672658 prev=0xffff9f7542672d58 cb=0xffffffffc0aa9e10
+S4|   [138] xpt_user=0xffff9f7542672658 conn=0xffff9f7542672640 next=0xffff9f7542672f98 prev=0xffff9f7542672518 cb=0xffffffffc0aa9e10
+S4|   [139] xpt_user=0xffff9f7542672f98 conn=0xffff9f7542672f80 next=0xffff9f7542672418 prev=0xffff9f7542672658 cb=0xffffffffc0aa9e10
+S4|   [140] xpt_user=0xffff9f7542672418 conn=0xffff9f7542672400 next=0xffff9f7542672c58 prev=0xffff9f7542672f98 cb=0xffffffffc0aa9e10
+S4|   [141] xpt_user=0xffff9f7542672c58 conn=0xffff9f7542672c40 next=0xffff9f7542672958 prev=0xffff9f7542672418 cb=0xffffffffc0aa9e10
+S4|   [142] xpt_user=0xffff9f7542672958 conn=0xffff9f7542672940 next=0xffff9f75426726d8 prev=0xffff9f7542672c58 cb=0xffffffffc0aa9e10
+S4|   [143] xpt_user=0xffff9f75426726d8 conn=0xffff9f75426726c0 next=0xffff9f7542672fd8 prev=0xffff9f7542672958 cb=0xffffffffc0aa9e10
+S4|   [144] xpt_user=0xffff9f7542672fd8 conn=0xffff9f7542672fc0 next=0xffff9f75426723d8 prev=0xffff9f75426726d8 cb=0xffffffffc0aa9e10
+S4|   [145] xpt_user=0xffff9f75426723d8 conn=0xffff9f75426723c0 next=0xffff9f75439c8158 prev=0xffff9f7542672fd8 cb=0xffffffffc0aa9e10
+S4|   [146] xpt_user=0xffff9f75439c8158 conn=0xffff9f75439c8140 next=0xffff9f75439c8fd8 prev=0xffff9f75426723d8 cb=0xffffffffc0aa9e10
+S4|   [147] xpt_user=0xffff9f75439c8fd8 conn=0xffff9f75439c8fc0 next=0xffff9f75439c8f98 prev=0xffff9f75439c8158 cb=0xffffffffc0aa9e10
+S4|   [148] xpt_user=0xffff9f75439c8f98 conn=0xffff9f75439c8f80 next=0xffff9f75439c8f58 prev=0xffff9f75439c8fd8 cb=0xffffffffc0aa9e10
+S4|   [149] xpt_user=0xffff9f75439c8f58 conn=0xffff9f75439c8f40 next=0xffff9f75439c8f18 prev=0xffff9f75439c8f98 cb=0xffffffffc0aa9e10
+S4|   [150] xpt_user=0xffff9f75439c8f18 conn=0xffff9f75439c8f00 next=0xffff9f75439c8ed8 prev=0xffff9f75439c8f58 cb=0xffffffffc0aa9e10
+S4|   [151] xpt_user=0xffff9f75439c8ed8 conn=0xffff9f75439c8ec0 next=0xffff9f75439c8e98 prev=0xffff9f75439c8f18 cb=0xffffffffc0aa9e10
+S4|   [152] xpt_user=0xffff9f75439c8e98 conn=0xffff9f75439c8e80 next=0xffff9f75439c8e58 prev=0xffff9f75439c8ed8 cb=0xffffffffc0aa9e10
+S4|   [153] xpt_user=0xffff9f75439c8e58 conn=0xffff9f75439c8e40 next=0xffff9f75439c8e18 prev=0xffff9f75439c8e98 cb=0xffffffffc0aa9e10
+S4|   [154] xpt_user=0xffff9f75439c8e18 conn=0xffff9f75439c8e00 next=0xffff9f7543bb4818 prev=0xffff9f75439c8e58 cb=0xffffffffc0aa9e10
+S4|   [155] xpt_user=0xffff9f7543bb4818 conn=0xffff9f7543bb4800 next=0xffff9f7543bb4d58 prev=0xffff9f75439c8e18 cb=0xffffffffc0aa9e10
+S4|   [156] xpt_user=0xffff9f7543bb4d58 conn=0xffff9f7543bb4d40 next=0xffff9f7543bb4d98 prev=0xffff9f7543bb4818 cb=0xffffffffc0aa9e10
+S4|   [157] xpt_user=0xffff9f7543bb4d98 conn=0xffff9f7543bb4d80 next=0xffff9f7543bb4358 prev=0xffff9f7543bb4d58 cb=0xffffffffc0aa9e10
+S4|   [158] xpt_user=0xffff9f7543bb4358 conn=0xffff9f7543bb4340 next=0xffff9f7543bb4fd8 prev=0xffff9f7543bb4d98 cb=0xffffffffc0aa9e10
+S4|   [159] xpt_user=0xffff9f7543bb4fd8 conn=0xffff9f7543bb4fc0 next=0xffff9f7543bb4998 prev=0xffff9f7543bb4358 cb=0xffffffffc0aa9e10
+S4|   [160] xpt_user=0xffff9f7543bb4998 conn=0xffff9f7543bb4980 next=0xffff9f7576ae6798 prev=0xffff9f7543bb4fd8 cb=0xffffffffc0aa9e10
+S4|   [161] xpt_user=0xffff9f7576ae6798 conn=0xffff9f7576ae6780 next=0xffff9f7576ae6b18 prev=0xffff9f7543bb4998 cb=0xffffffffc0aa9e10
+S4|   [162] xpt_user=0xffff9f7576ae6b18 conn=0xffff9f7576ae6b00 next=0xffff9f7576ae61d8 prev=0xffff9f7576ae6798 cb=0xffffffffc0aa9e10
+S4|   [163] xpt_user=0xffff9f7576ae61d8 conn=0xffff9f7576ae61c0 next=0xffff9f7576ae6098 prev=0xffff9f7576ae6b18 cb=0xffffffffc0aa9e10
+S4|   [164] xpt_user=0xffff9f7576ae6098 conn=0xffff9f7576ae6080 next=0xffff9f7576ae6158 prev=0xffff9f7576ae61d8 cb=0xffffffffc0aa9e10
+S4|   [165] xpt_user=0xffff9f7576ae6158 conn=0xffff9f7576ae6140 next=0xffff9f7576ae6718 prev=0xffff9f7576ae6098 cb=0xffffffffc0aa9e10
+S4|   [166] xpt_user=0xffff9f7576ae6718 conn=0xffff9f7576ae6700 next=0xffff9f7576ae6d58 prev=0xffff9f7576ae6158 cb=0xffffffffc0aa9e10
+S4|   [167] xpt_user=0xffff9f7576ae6d58 conn=0xffff9f7576ae6d40 next=0xffff9f7576ae6518 prev=0xffff9f7576ae6718 cb=0xffffffffc0aa9e10
+S4|   [168] xpt_user=0xffff9f7576ae6518 conn=0xffff9f7576ae6500 next=0xffff9f7576ae6658 prev=0xffff9f7576ae6d58 cb=0xffffffffc0aa9e10
+S4|   [169] xpt_user=0xffff9f7576ae6658 conn=0xffff9f7576ae6640 next=0xffff9f7576ae6f98 prev=0xffff9f7576ae6518 cb=0xffffffffc0aa9e10
+S4|   [170] xpt_user=0xffff9f7576ae6f98 conn=0xffff9f7576ae6f80 next=0xffff9f7576ae6418 prev=0xffff9f7576ae6658 cb=0xffffffffc0aa9e10
+S4|   [171] xpt_user=0xffff9f7576ae6418 conn=0xffff9f7576ae6400 next=0xffff9f7576ae6c58 prev=0xffff9f7576ae6f98 cb=0xffffffffc0aa9e10
+S4|   [172] xpt_user=0xffff9f7576ae6c58 conn=0xffff9f7576ae6c40 next=0xffff9f7576ae6958 prev=0xffff9f7576ae6418 cb=0xffffffffc0aa9e10
+S4|   [173] xpt_user=0xffff9f7576ae6958 conn=0xffff9f7576ae6940 next=0xffff9f7576ae66d8 prev=0xffff9f7576ae6c58 cb=0xffffffffc0aa9e10
+S4|   [174] xpt_user=0xffff9f7576ae66d8 conn=0xffff9f7576ae66c0 next=0xffff9f7576ae6fd8 prev=0xffff9f7576ae6958 cb=0xffffffffc0aa9e10
+S4|   [175] xpt_user=0xffff9f7576ae6fd8 conn=0xffff9f7576ae6fc0 next=0xffff9f7576ae63d8 prev=0xffff9f7576ae66d8 cb=0xffffffffc0aa9e10
+S4|   [176] xpt_user=0xffff9f7576ae63d8 conn=0xffff9f7576ae63c0 next=0xffff9f7576ae6998 prev=0xffff9f7576ae6fd8 cb=0xffffffffc0aa9e10
+S4|   [177] xpt_user=0xffff9f7576ae6998 conn=0xffff9f7576ae6980 next=0xffff9f7576ae6cd8 prev=0xffff9f7576ae63d8 cb=0xffffffffc0aa9e10
+S4|   [178] xpt_user=0xffff9f7576ae6cd8 conn=0xffff9f7576ae6cc0 next=0xffff9f7576ae6ed8 prev=0xffff9f7576ae6998 cb=0xffffffffc0aa9e10
+S4|   [179] xpt_user=0xffff9f7576ae6ed8 conn=0xffff9f7576ae6ec0 next=0xffff9f7576ae6a18 prev=0xffff9f7576ae6cd8 cb=0xffffffffc0aa9e10
+S4|   [180] xpt_user=0xffff9f7576ae6a18 conn=0xffff9f7576ae6a00 next=0xffff9f7576ae6e58 prev=0xffff9f7576ae6ed8 cb=0xffffffffc0aa9e10
+S4|   [181] xpt_user=0xffff9f7576ae6e58 conn=0xffff9f7576ae6e40 next=0xffff9f7576ae6e98 prev=0xffff9f7576ae6a18 cb=0xffffffffc0aa9e10
+S4|   [182] xpt_user=0xffff9f7576ae6e98 conn=0xffff9f7576ae6e80 next=0xffff9f7576ae60d8 prev=0xffff9f7576ae6e58 cb=0xffffffffc0aa9e10
+S4|   [183] xpt_user=0xffff9f7576ae60d8 conn=0xffff9f7576ae60c0 next=0xffff9f7576ae6318 prev=0xffff9f7576ae6e98 cb=0xffffffffc0aa9e10
+S4|   [184] xpt_user=0xffff9f7576ae6318 conn=0xffff9f7576ae6300 next=0xffff9f7576ae6f58 prev=0xffff9f7576ae60d8 cb=0xffffffffc0aa9e10
+S4|   [185] xpt_user=0xffff9f7576ae6f58 conn=0xffff9f7576ae6f40 next=0xffff9f7576ae6258 prev=0xffff9f7576ae6318 cb=0xffffffffc0aa9e10
+S4|   [186] xpt_user=0xffff9f7576ae6258 conn=0xffff9f7576ae6240 next=0xffff9f7576ae6118 prev=0xffff9f7576ae6f58 cb=0xffffffffc0aa9e10
+S4|   [187] xpt_user=0xffff9f7576ae6118 conn=0xffff9f7576ae6100 next=0xffff9f7576ae6818 prev=0xffff9f7576ae6258 cb=0xffffffffc0aa9e10
+S4|   [188] xpt_user=0xffff9f7576ae6818 conn=0xffff9f7576ae6800 next=0xffff9f7576ae6a58 prev=0xffff9f7576ae6118 cb=0xffffffffc0aa9e10
+S4|   [189] xpt_user=0xffff9f7576ae6a58 conn=0xffff9f7576ae6a40 next=0xffff9f7576ae6918 prev=0xffff9f7576ae6818 cb=0xffffffffc0aa9e10
+S4|   [190] xpt_user=0xffff9f7576ae6918 conn=0xffff9f7576ae6900 next=0xffff9f7576ae65d8 prev=0xffff9f7576ae6a58 cb=0xffffffffc0aa9e10
+S4|   [191] xpt_user=0xffff9f7576ae65d8 conn=0xffff9f7576ae65c0 next=0xffff9f75426301e0 prev=0xffff9f7576ae6918 cb=0xffffffffc0aa9e10
+S4| xpt_users order: 0xffff9f75424f0ac0 0xffff9f75424f0b40 0xffff9f75424f0bc0 0xffff9f75424f0440 0xffff9f75424f0740 0xffff9f75424f09c0 0xffff9f75424f0dc0 0xffff9f75424f0340 0xffff9f75424f0480 0xffff9f75424f05c0 0xffff9f75424f0d00 0xffff9f75424f0180 0xffff9f75424f0f00 0xffff9f75424f0000 0xffff9f75424f0b80 0xffff9f75424f0380 0xffff9f75424f0540 0xffff9f75424f0c00 0xffff9f7542f08200 0xffff9f7542f08a80 0xffff9f7542f088c0 0xffff9f7542f08880 0xffff9f7542f08780 0xffff9f7542f08b00 0xffff9f7542f081c0 0xffff9f7542f08080 0xffff9f7542f08140 0xffff9f7542f08700 0xffff9f7542f08d40 0xffff9f7542f08500 0xffff9f7542f08640 0xffff9f7542f08f80 0xffff9f7542f08400 0xffff9f7542f08c40 0xffff9f7542f08940 0xffff9f7542f086c0 0xffff9f7542f08fc0 0xffff9f7542f083c0 0xffff9f7542f08980 0xffff9f7542f08cc0 0xffff9f7542f08ec0 0xffff9f7542f08a00 0xffff9f7542f08e40 0xffff9f7542f08e80 0xffff9f7542f080c0 0xffff9f7542f08300 0xffff9f7542f08f40 0xffff9f7542f08240 0xffff9f7542f08100 0xffff9f7542f08800 0xffff9f7542f08a40 0xffff9f7542f08900 0xffff9f7542f08580 0xffff9f7542f08e00 0xffff9f7542f087c0 0xffff9f7542f08280 0xffff9f7542f08840 0xffff9f7542f084c0 0xffff9f7542f08c80 0xffff9f7542f08040 0xffff9f7542f082c0 0xffff9f7542f08ac0 0xffff9f7542f08b40 0xffff9f7542f08bc0 0xffff9f7542f08440 0xffff9f7542f08740 0xffff9f7542f089c0 0xffff9f7542f08dc0 0xffff9f7542f08340 0xffff9f7542f08480 0xffff9f7542f085c0 0xffff9f7542f08d00 0xffff9f7542f08180 0xffff9f7542f08f00 0xffff9f7542f08000 0xffff9f7542f08b80 0xffff9f7542f08380 0xffff9f7542f08540 0xffff9f7542f08c00 0xffff9f7542f08600 0xffff9f7542f08d80 0xffff9f7542f08680 0xffff9f7542672980 0xffff9f7542672cc0 0xffff9f7542672ec0 0xffff9f7542672a00 0xffff9f7542672e40 0xffff9f7542672e80 0xffff9f75426720c0 0xffff9f7542672300 0xffff9f7542672f40 0xffff9f7542672240 0xffff9f7542672100 0xffff9f7542672800 0xffff9f7542672a40 0xffff9f7542672900 0xffff9f7542672580 0xffff9f7542672e00 0xffff9f75426727c0 0xffff9f7542672280 0xffff9f7542672840 0xffff9f75426724c0 0xffff9f7542672c80 0xffff9f7542672040 0xffff9f75426722c0 0xffff9f7542672ac0 0xffff9f7542672b40 0xffff9f7542672bc0 0xffff9f7542672440 0xffff9f7542672740 0xffff9f75426729c0 0xffff9f7542672dc0 0xffff9f7542672340 0xffff9f7542672480 0xffff9f75426725c0 0xffff9f7542672d00 0xffff9f7542672180 0xffff9f7542672f00 0xffff9f7542672000 0xffff9f7542672b80 0xffff9f7542672380 0xffff9f7542672540 0xffff9f7542672c00 0xffff9f7542672600 0xffff9f7542672d80 0xffff9f7542672680 0xffff9f7542672200 0xffff9f7542672a80 0xffff9f75426728c0 0xffff9f7542672880 0xffff9f7542672780 0xffff9f7542672b00 0xffff9f75426721c0 0xffff9f7542672080 0xffff9f7542672140 0xffff9f7542672700 0xffff9f7542672d40 0xffff9f7542672500 0xffff9f7542672640 0xffff9f7542672f80 0xffff9f7542672400 0xffff9f7542672c40 0xffff9f7542672940 0xffff9f75426726c0 0xffff9f7542672fc0 0xffff9f75426723c0 0xffff9f75439c8140 0xffff9f75439c8fc0 0xffff9f75439c8f80 0xffff9f75439c8f40 0xffff9f75439c8f00 0xffff9f75439c8ec0 0xffff9f75439c8e80 0xffff9f75439c8e40 0xffff9f75439c8e00 0xffff9f7543bb4800 0xffff9f7543bb4d40 0xffff9f7543bb4d80 0xffff9f7543bb4340 0xffff9f7543bb4fc0 0xffff9f7543bb4980 0xffff9f7576ae6780 0xffff9f7576ae6b00 0xffff9f7576ae61c0 0xffff9f7576ae6080 0xffff9f7576ae6140 0xffff9f7576ae6700 0xffff9f7576ae6d40 0xffff9f7576ae6500 0xffff9f7576ae6640 0xffff9f7576ae6f80 0xffff9f7576ae6400 0xffff9f7576ae6c40 0xffff9f7576ae6940 0xffff9f7576ae66c0 0xffff9f7576ae6fc0 0xffff9f7576ae63c0 0xffff9f7576ae6980 0xffff9f7576ae6cc0 0xffff9f7576ae6ec0 0xffff9f7576ae6a00 0xffff9f7576ae6e40 0xffff9f7576ae6e80 0xffff9f7576ae60c0 0xffff9f7576ae6300 0xffff9f7576ae6f40 0xffff9f7576ae6240 0xffff9f7576ae6100 0xffff9f7576ae6800 0xffff9f7576ae6a40 0xffff9f7576ae6900 0xffff9f7576ae65c0
+S4| -> MIXED address order; creation order was 0xffff9f75439c8e00 0xffff9f75439c8e40 0xffff9f75439c8e80 0xffff9f75439c8ec0 0xffff9f75439c8f00 0xffff9f75439c8f40 0xffff9f75439c8f80 0xffff9f75439c8fc0
+S4|   conn 0xffff9f75439c8e00: se_conns.next=ses+0x1129440 prev=ses+0x1129440 ; cn_persession=0xffff9f754289fa58/0xffff9f754289fa58 MISMATCH
+S4|   conn 0xffff9f75439c8e40: se_conns.next=ses+0x1129300 prev=ses+0x1129300 ; cn_persession=0xffff9f754289fbd8/0xffff9f754289fbd8 MISMATCH
+S4|   conn 0xffff9f75439c8e80: se_conns.next=ses+0x11291c0 prev=ses+0x11291c0 ; cn_persession=0xffff9f754289fd58/0xffff9f754289fd58 MISMATCH
+S4|   conn 0xffff9f75439c8ec0: se_conns.next=ses+0x1129680 prev=ses+0x1129680 ; cn_persession=0xffff9f754289f8d8/0xffff9f754289f8d8 MISMATCH
+S4|   conn 0xffff9f75439c8f00: se_conns.next=ses+0x11299c0 prev=ses+0x11299c0 ; cn_persession=0xffff9f754289f5d8/0xffff9f754289f5d8 MISMATCH
+S4|   conn 0xffff9f75439c8f40: se_conns.next=ses+0x1129dc0 prev=ses+0x1129dc0 ; cn_persession=0xffff9f754289f218/0xffff9f754289f218 MISMATCH
+S4|   conn 0xffff9f75439c8f80: se_conns.next=ses+0x1129980 prev=ses+0x1129980 ; cn_persession=0xffff9f754289f698/0xffff9f754289f698 MISMATCH
+S4|   conn 0xffff9f75439c8fc0: se_conns.next=ses+0x11293c0 prev=ses+0x11293c0 ; cn_persession=0xffff9f754289fc98/0xffff9f754289fc98 MISMATCH
+S4| 0/8 conns correctly linked in their session's se_conns
+S5| targets (2nd/3rd/4th conn by address): 0xffff9f75439c8e40 0xffff9f75439c8e80 0xffff9f75439c8ec0
+S5| kfree order (descending address): 0xffff9f75439c8ec0 0xffff9f75439c8e80 0xffff9f75439c8e40 ; expected reclaim order: 0xffff9f75439c8e40 0xffff9f75439c8e80 0xffff9f75439c8ec0
+S5| 240 unique 64-byte owner names, e.g. b'RC000-a0a0a0a0a0a0a0' ... b'RC239-afafafafafafaf'
+S5F| vehicle 6b050a6b37153ff5ba02000000000000 slots=84 primed=84 (0-gid creds: kmalloc-8 group_info, so no kmalloc-64 noise) fail=0
+GT| kmalloc-1k: 125 slab pages (span 8192)
+S5F| ground truth: session @ 0xffff9f7543042000, 84 slots in 3 pages, seqids=[1]
+S5F| 74 usable (source -> destination) pairs: source slot + 0x60 is another live slot of the same session
+S5F| forge src slot[4]@0xffff9f754309e600 (seqid 2) -> dest slot[3]@0xffff9f754309e660 cr_principal=0xffff9f75439c8ec0 st=0 verify=OK
+S5F| forge src slot[78]@0xffff9f7543813000 (seqid 2) -> dest slot[56]@0xffff9f7543813060 cr_principal=0xffff9f75439c8e80 st=0 verify=OK
+S5F| forge src slot[48]@0xffff9f75438130c0 (seqid 2) -> dest slot[61]@0xffff9f7543813120 cr_principal=0xffff9f75439c8e40 st=0 verify=OK
+S5F| safe_check: all 84 slot creds destroy-safe
+S5F| DESTROY -> 0
+S5F| kfree(0xffff9f75439c8e40): changed bytes at [32, 33, 34, 35, 36, 37, 38, 39] (freepointer @0x20 => freed)
+S5F| kfree(0xffff9f75439c8e80): changed bytes at [32, 33, 34, 35, 36, 37, 38, 39] (freepointer @0x20 => freed)
+S5F| kfree(0xffff9f75439c8ec0): changed bytes at [32, 33, 34, 35, 36, 37, 38, 39] (freepointer @0x20 => freed)
+S5| OPENs on the stage-3 socket (session#0 slot0 seqid -> 1)
+S5| 240/240 OPENs accepted (each allocates one 64-byte name chunk)
+S5| 240 chunks now hold one of our owner names
+S5| name assignment: 0xffff9f75424f0040->name1, 0xffff9f75424f0080->name35, 0xffff9f75424f00c0->name16, 0xffff9f75424f0100->name12, 0xffff9f75424f0140->name34, 0xffff9f75424f01c0->name36, 0xffff9f75424f0200->name42, 0xffff9f75424f0240->name13, 0xffff9f75424f0280->name5, 0xffff9f75424f02c0->name0, 0xffff9f75424f0300->name15, 0xffff9f75424f03c0->name23, 0xffff9f75424f0400->name28, 0xffff9f75424f04c0->name3, 0xffff9f75424f0500->name31, 0xffff9f75424f0580->name8, 0xffff9f75424f0600->name45, 0xffff9f75424f0640->name30, 0xffff9f75424f0680->name43, 0xffff9f75424f06c0->name25
+S5| the three freed conn chunks: 0xffff9f75439c8e40->name46 0xffff9f75439c8e80->name47 0xffff9f75439c8ec0->name48
+S5| ascending address => ascending (and consecutive) OPEN index: True
+S5| name chunks outside the three targets: 237 0xffff9f75424f0040, 0xffff9f75424f0080, 0xffff9f75424f00c0, 0xffff9f75424f0100, 0xffff9f75424f0140, 0xffff9f75424f01c0, 0xffff9f75424f0200, 0xffff9f75424f0240
+S5| kmalloc-64 chunks changed while the OPENs ran: 50
+    [kcore] target 0xffff9f75439c8e40 0xffff9f75439c8e40:
+      +000  52 43 30 34 36 2d 61 65 61 65 61 65 61 65 61 65 RC046-aeaeaeaeae
+      +010  61 65 61 65 61 65 61 65 61 65 61 65 61 65 61 65 aeaeaeaeaeaeaeae
+      +020  61 65 61 65 61 65 61 65 61 65 61 65 61 65 61 65 aeaeaeaeaeaeaeae
+      +030  61 65 61 65 61 65 61 65 61 65 61 65 61 65 61 65 aeaeaeaeaeaeaeae
+    [kcore] target 0xffff9f75439c8e80 0xffff9f75439c8e80:
+      +000  52 43 30 34 37 2d 61 66 61 66 61 66 61 66 61 66 RC047-afafafafaf
+      +010  61 66 61 66 61 66 61 66 61 66 61 66 61 66 61 66 afafafafafafafaf
+      +020  61 66 61 66 61 66 61 66 61 66 61 66 61 66 61 66 afafafafafafafaf
+      +030  61 66 61 66 61 66 61 66 61 66 61 66 61 66 61 66 afafafafafafafaf
+    [kcore] target 0xffff9f75439c8ec0 0xffff9f75439c8ec0:
+      +000  52 43 30 34 38 2d 61 30 61 30 61 30 61 30 61 30 RC048-a0a0a0a0a0
+      +010  61 30 61 30 61 30 61 30 61 30 61 30 61 30 61 30 a0a0a0a0a0a0a0a0
+      +020  61 30 61 30 61 30 61 30 61 30 61 30 61 30 61 30 a0a0a0a0a0a0a0a0
+      +030  61 30 61 30 61 30 61 30 61 30 61 30 61 30 61 30 a0a0a0a0a0a0a0a0
+S6| dmesg tail:
+S6|   [   42.791855] Not activating Mandatory Access Control as /sbin/tomoyo-init does not exist.
+S6|   [   43.057051] RPC: Registered named UNIX socket transport module.
+S6|   [   43.058940] RPC: Registered udp transport module.
+S6|   [   43.060556] RPC: Registered tcp transport module.
+S6|   [   43.061988] RPC: Registered tcp NFSv4.1 backchannel transport module.
+S6|   [   44.348248] NFSD: attempt to initialize umh client tracking in a container ignored.
+S6|   [   44.350471] NFSD: attempt to initialize legacy client tracking in a container ignored.
+S6|   [   44.352685] NFSD: Unable to initialize client recovery tracking! (-22)
+S6|   [   44.354544] NFSD: starting 90-second grace period (net f0000159)
+S6|   [  531.389183] RPC request reserved 80 but used 4176
+S6| suspicious lines in the last 400 log lines: 0
+S6| conn parse-back (was/is): [('0xffff9f75439c8e00', True, True), ('0xffff9f75439c8e40', True, False), ('0xffff9f75439c8e80', True, False), ('0xffff9f75439c8ec0', True, False), ('0xffff9f75439c8f00', True, True), ('0xffff9f75439c8f40', True, True), ('0xffff9f75439c8f80', True, True), ('0xffff9f75439c8fc0', True, True)]
+[*] done in 2.7s, 3 sockets still open, report /home/lab/nfs2root/experiments/reclaim_report3.json
+[*] holding 300s with all sockets open (ctrl-c to stop)

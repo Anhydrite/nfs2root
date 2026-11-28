@@ -1,0 +1,34 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q2 --cells all --n 60 --variants 8:4,32:16 --arm 1 --tdcap 1.0 --json /home/lab/nfs2root/experiments/rate_kestrel_q2a.json
+[P0] up 0s rpc=6 carrier=39c50a6b287d3bc2
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1660, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1621, in main
+    return dict(q1=mode_q1, q2=mode_q2, q3=mode_q3)[a.mode](a)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 925, in mode_q2
+    out["verify"] = q2_verify(lab)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 673, in q2_verify
+    out["sess"] = "%#x" % sess
+TypeError: %x format: an integer is required, not NoneType
+[drive] rc=1
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (90s)
+[guest] nfsd grace period ended
+[drive] run q2 --cells all --n 60 --variants 8:4,32:16 --arm 1 --tdcap 1.0 --json /home/lab/nfs2root/experiments/rate_kestrel_q2a.json
+[P0] up 0s rpc=6 carrier=2cc60a6b63296533
+[q2/verify] se_conns0=['0xffff98f28202c480'] new=0xffff98f28202c2c0
+[q2/verify] t_first_change=0.0
+[q2/verify] t_dead_sig=None
+[q2/verify] dead_sig=False
+[q2/verify] idle_2s_alive=False
+[q2/verify] churn_t_gone=0.004
+[q2/verify] churn_replaced={'mod': True, 'q0': '0xffff98f28202c480', 'q8': '0xffff98f28202c980', 'nx': '0xffff98f2840161e0', 'cb': '0xffffffffc0753e10', 'ng': None, 'gi': False}
+[q2/verify] after: {'addr': '0xffff98f28202c2c0', 'cb': '0x3000200000001', 'q0': '0x7fd70118', 'q8': '0x1000100000010', 'xp': '0x2d5f950', 'nx': '0x2000100000010', 'pr': '0x7f64ef3860d9fd89', 'ses': '0x0', 'flags': '0x0', 'mod': '0x0', 'self_pers': '0x0', 'self_u': '0x0', 'fp': '89fdd96038ef647f'}
+[q2/verify] before: {'addr': '0xffff98f28202c2c0', 'cb': '0xffffffffc0753e10', 'q0': '0xffff98f28202c480', 'q8': '0xffff98f2838cef98', 'xp': '0xffff98f284016000', 'nx': '0xffff98f2840161e0', 'pr': '0xffff98f2840161e0', 'ses': '0xffff98f2838cef00', 'flags': '0x1', 'mod': '0x1', 'self_pers': '0x0', 'self_u': '0x0', 'fp': b'\xe0a\x01\x84\xf2\x98\xff\xff'}
+Connection to 127.0.0.1 closed by remote host.
+[drive] rc=255

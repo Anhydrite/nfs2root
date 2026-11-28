@@ -1,0 +1,116 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run probe --cells pre=1 --json /home/lab/nfs2root/experiments/pr_sable_probe3.json
+[P0] up 0s rpc=6 carrier=a9e00a6b04d1a750
+{
+ "create_unprimed_42slots": {},
+ "prime_1_slot_14gids": {},
+ "prime_41_more": {},
+ "prespray_1_x42": {},
+ "_counters_create": {
+  "c64": {
+   "objects": "768 N0=768",
+   "slabs": "12 N0=12",
+   "cpu_slabs": "7 N0=7",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "6(6) C0=6(6)",
+   "objects_partial": "0"
+  },
+  "c96": {
+   "objects": "1722 N0=1722",
+   "slabs": "41 N0=41",
+   "cpu_slabs": "1 N0=1",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "0(0)",
+   "objects_partial": "0"
+  }
+ },
+ "victim_create": {},
+ "victim_prime": {},
+ "_counters_end": {
+  "c64": {
+   "objects": "768 N0=768",
+   "slabs": "12 N0=12",
+   "cpu_slabs": "7 N0=7",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "6(6) C0=6(6)",
+   "objects_partial": "0"
+  },
+  "c96": {
+   "objects": "1722 N0=1722",
+   "slabs": "41 N0=41",
+   "cpu_slabs": "1 N0=1",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "0(0)",
+   "objects_partial": "0"
+  }
+ },
+ "victim": {
+  "sid": "a9e00a6b04d1a7500500000000000000",
+  "gid0": 858,
+  "anchors": 1,
+  "slots_per_page": {
+   "18446625299833724928": 5,
+   "18446625299677327360": 37
+  },
+  "one_page": false,
+  "n_gi_pages": 1,
+  "own_hi": [],
+  "gi_page_hist": {
+   "-5415": 42
+  },
+  "pages": [
+   {
+    "run": 0,
+    "run_live": 0,
+    "run_live_vis": 0,
+    "n_gi": 0,
+    "n_live": 0,
+    "n_ours": 0,
+    "kind": "other",
+    "delta": [
+     -5415
+    ],
+    "own_hi": [],
+    "t_off": 3552,
+    "vote": {
+     "n_votes": 0,
+     "n_records": 0,
+     "agree2": false,
+     "top_eq": false,
+     "idx": []
+    }
+   }
+  ],
+  "run3": false,
+  "run3_all": false,
+  "vote2": false,
+  "joint": false,
+  "joint_leak": false,
+  "best_n_live": 0,
+  "best_run_live": 0,
+  "gi_adjacent": false,
+  "gi_instances": 0,
+  "diag": [
+   [
+    3552,
+    0,
+    0,
+    "other",
+    [
+     -5415
+    ]
+   ]
+  ]
+ }
+}
+cost {'rpc': 135, 'secs': 0.15}
+[drive] rc=0

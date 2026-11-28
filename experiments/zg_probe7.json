@@ -1,0 +1,531 @@
+{
+ "nslots": 42,
+ "taglen": 64,
+ "bait_tries": [
+  [
+   6,
+   true
+  ]
+ ],
+ "bait": {
+  "ok": true,
+  "run": 6,
+  "page": "0xffff9f5dc2775000",
+  "owners": [
+   32,
+   33,
+   20
+  ]
+ },
+ "vehicle": {
+  "sid": "7afd0a6bd65835741c00000000000000",
+  "primed": [
+   42,
+   42
+  ],
+  "mr": 42,
+  "pages": {
+   "18446637823773351936": 6,
+   "18446637824653246464": 6,
+   "18446637824650014720": 2,
+   "18446637823775641600": 28
+  }
+ },
+ "primed_ok": true,
+ "pre_safe": [],
+ "anchors": [
+  {
+   "w": 17,
+   "t": 20,
+   "w_off": "0x0",
+   "t_off": "0x60",
+   "pairs": 10
+  },
+  {
+   "w": 20,
+   "t": 23,
+   "w_off": "0x60",
+   "t_off": "0xc0",
+   "pairs": 10
+  },
+  {
+   "w": 38,
+   "t": 29,
+   "w_off": "0x2a0",
+   "t_off": "0x300",
+   "pairs": 9
+  },
+  {
+   "w": 29,
+   "t": 40,
+   "w_off": "0x300",
+   "t_off": "0x360",
+   "pairs": 9
+  },
+  {
+   "w": 40,
+   "t": 25,
+   "w_off": "0x360",
+   "t_off": "0x3c0",
+   "pairs": 8
+  },
+  {
+   "w": 25,
+   "t": 31,
+   "w_off": "0x3c0",
+   "t_off": "0x420",
+   "pairs": 8
+  },
+  {
+   "w": 14,
+   "t": 37,
+   "w_off": "0x5a0",
+   "t_off": "0x600",
+   "pairs": 7
+  },
+  {
+   "w": 37,
+   "t": 22,
+   "w_off": "0x600",
+   "t_off": "0x660",
+   "pairs": 7
+  },
+  {
+   "w": 41,
+   "t": 21,
+   "w_off": "0x900",
+   "t_off": "0x960",
+   "pairs": 6
+  },
+  {
+   "w": 36,
+   "t": 16,
+   "w_off": "0xae0",
+   "t_off": "0xb40",
+   "pairs": 5
+  },
+  {
+   "w": 16,
+   "t": 15,
+   "w_off": "0xb40",
+   "t_off": "0xba0",
+   "pairs": 5
+  },
+  {
+   "w": 15,
+   "t": 26,
+   "w_off": "0xba0",
+   "t_off": "0xc00",
+   "pairs": 4
+  },
+  {
+   "w": 26,
+   "t": 32,
+   "w_off": "0xc00",
+   "t_off": "0xc60",
+   "pairs": 4
+  },
+  {
+   "w": 32,
+   "t": 27,
+   "w_off": "0xc60",
+   "t_off": "0xcc0",
+   "pairs": 3
+  },
+  {
+   "w": 27,
+   "t": 34,
+   "w_off": "0xcc0",
+   "t_off": "0xd20",
+   "pairs": 3
+  }
+ ],
+ "anchor": {
+  "w": 17,
+  "t": 20,
+  "w_addr": "0xffff9f5dc26e9000",
+  "t_addr": "0xffff9f5dc26e9060",
+  "w_off": "0x0",
+  "pairs": [
+   [
+    38,
+    29,
+    "0xffff9f5dc26e9300"
+   ],
+   [
+    40,
+    25,
+    "0xffff9f5dc26e93c0"
+   ],
+   [
+    14,
+    37,
+    "0xffff9f5dc26e9600"
+   ]
+  ]
+ },
+ "plan": [
+  [
+   40,
+   25,
+   "0xffff9f5dc26e93c0",
+   "T"
+  ],
+  [
+   38,
+   29,
+   "0xffff9f5dc26e9300",
+   "S"
+  ],
+  [
+   14,
+   37,
+   "0xffff9f5dc26e9600",
+   "A"
+  ]
+ ],
+ "anchor_rule": true,
+ "arm": {
+  "st1": 0,
+  "st2": 10067,
+  "armed": true,
+  "status": "0xfa2a0000",
+  "replayable": true,
+  "seqid": "0x532700",
+  "slot": {
+   "i": -1,
+   "addr": "0xffff9f5dc26e9060",
+   "off": "0x60",
+   "seqid": "0x532700",
+   "st": "0xfa2a0000",
+   "uid": "0xffffffff",
+   "gid": "0xffffffff",
+   "gi": "0xfffffe0000000008",
+   "flv": 0,
+   "raw": "0x0",
+   "prin": "0x0",
+   "targ": "0x1000000000000",
+   "gss": "0x53270000350000",
+   "dl": 4096,
+   "op": 1,
+   "fl": "0xe"
+  }
+ },
+ "replay": {
+  "st": 11002,
+  "n": 4096,
+  "kc_equal": true
+ },
+ "leak_recs": [
+  14,
+  15,
+  16,
+  18,
+  19,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41
+ ],
+ "recs_match_kcore": true,
+ "forge": [
+  {
+   "kind": "T",
+   "src": 40,
+   "dst": 25,
+   "st": 0,
+   "off": "0x319",
+   "target": "0xffff9f5dc2775380",
+   "uid": "0xf0000019",
+   "pass_leak": true,
+   "leak": {
+    "seqid": 0,
+    "st": 4194304,
+    "uid": 4026531865,
+    "gid": 0,
+    "gi": 0,
+    "flv": 0,
+    "raw": 0,
+    "prin": 18446637823776215936,
+    "targ": 0,
+    "gss": 0,
+    "dl": 0,
+    "op": 1,
+    "fl": 14
+   },
+   "kc": {
+    "i": -1,
+    "addr": "0xffff9f5dc26e93c0",
+    "off": "0x3c0",
+    "seqid": "0x0",
+    "st": "0x400000",
+    "uid": "0xf0000019",
+    "gid": "0x0",
+    "gi": "0x0",
+    "flv": 0,
+    "raw": "0x0",
+    "prin": "0xffff9f5dc2775380",
+    "targ": "0x0",
+    "gss": "0x0",
+    "dl": 0,
+    "op": 1,
+    "fl": "0xe"
+   },
+   "kc_ok": true,
+   "recs_after": 26
+  },
+  {
+   "kind": "S",
+   "src": 38,
+   "dst": 29,
+   "st": 0,
+   "off": "0x259",
+   "target": "0xffff9f5dc2775340",
+   "uid": "0xf000001d",
+   "pass_leak": true,
+   "leak": {
+    "seqid": 0,
+    "st": 4194304,
+    "uid": 4026531869,
+    "gid": 0,
+    "gi": 0,
+    "flv": 0,
+    "raw": 0,
+    "prin": 18446637823776215872,
+    "targ": 0,
+    "gss": 0,
+    "dl": 0,
+    "op": 1,
+    "fl": 14
+   },
+   "kc": {
+    "i": -1,
+    "addr": "0xffff9f5dc26e9300",
+    "off": "0x300",
+    "seqid": "0x0",
+    "st": "0x400000",
+    "uid": "0xf000001d",
+    "gid": "0x0",
+    "gi": "0x0",
+    "flv": 0,
+    "raw": "0x0",
+    "prin": "0xffff9f5dc2775340",
+    "targ": "0x0",
+    "gss": "0x0",
+    "dl": 0,
+    "op": 1,
+    "fl": "0xe"
+   },
+   "kc_ok": true,
+   "recs_after": 26
+  },
+  {
+   "kind": "A",
+   "src": 14,
+   "dst": 37,
+   "st": 0,
+   "off": "0x559",
+   "target": "0xffff9f5dc2775300",
+   "uid": "0xf0000025",
+   "pass_leak": true,
+   "leak": {
+    "seqid": 0,
+    "st": 4194304,
+    "uid": 4026531877,
+    "gid": 0,
+    "gi": 0,
+    "flv": 0,
+    "raw": 0,
+    "prin": 18446637823776215808,
+    "targ": 0,
+    "gss": 0,
+    "dl": 0,
+    "op": 1,
+    "fl": 14
+   },
+   "kc": {
+    "i": -1,
+    "addr": "0xffff9f5dc26e9600",
+    "off": "0x600",
+    "seqid": "0x0",
+    "st": "0x400000",
+    "uid": "0xf0000025",
+    "gid": "0x0",
+    "gi": "0x0",
+    "flv": 0,
+    "raw": "0x0",
+    "prin": "0xffff9f5dc2775300",
+    "targ": "0x0",
+    "gss": "0x0",
+    "dl": 0,
+    "op": 1,
+    "fl": "0xe"
+   },
+   "kc_ok": true,
+   "recs_after": 26
+  }
+ ],
+ "final_leak": [
+  {
+   "kind": "T",
+   "ok": true,
+   "leak": {
+    "seqid": 0,
+    "st": 4194304,
+    "uid": 4026531865,
+    "gid": 0,
+    "gi": 0,
+    "flv": 0,
+    "raw": 0,
+    "prin": 18446637823776215936,
+    "targ": 0,
+    "gss": 0,
+    "dl": 0,
+    "op": 1,
+    "fl": 14
+   }
+  },
+  {
+   "kind": "S",
+   "ok": true,
+   "leak": {
+    "seqid": 0,
+    "st": 4194304,
+    "uid": 4026531869,
+    "gid": 0,
+    "gi": 0,
+    "flv": 0,
+    "raw": 0,
+    "prin": 18446637823776215872,
+    "targ": 0,
+    "gss": 0,
+    "dl": 0,
+    "op": 1,
+    "fl": 14
+   }
+  },
+  {
+   "kind": "A",
+   "ok": true,
+   "leak": {
+    "seqid": 0,
+    "st": 4194304,
+    "uid": 4026531877,
+    "gid": 0,
+    "gi": 0,
+    "flv": 0,
+    "raw": 0,
+    "prin": 18446637823776215808,
+    "targ": 0,
+    "gss": 0,
+    "dl": 0,
+    "op": 1,
+    "fl": 14
+   }
+  }
+ ],
+ "final_ok": true,
+ "disarm": {
+  "st": 0,
+  "succ": {
+   "i": -1,
+   "addr": "0xffff9f5dc26e9060",
+   "off": "0x60",
+   "seqid": "0x0",
+   "st": "0x400000",
+   "uid": "0xfffffffe",
+   "gid": "0xfffffffe",
+   "gi": "0x0",
+   "flv": 6,
+   "raw": "0x0",
+   "prin": "0x0",
+   "targ": "0x0",
+   "gss": "0x0",
+   "dl": 0,
+   "op": 0,
+   "fl": "0x0"
+  },
+  "succ_safe": true,
+  "reprime": 0,
+  "succ2": {
+   "i": -1,
+   "addr": "0xffff9f5dc26e9060",
+   "off": "0x60",
+   "seqid": "0x1",
+   "st": "0x0",
+   "uid": "0xffffffff",
+   "gid": "0xffffffff",
+   "gi": "0xffff9f5dc3010518",
+   "flv": 0,
+   "raw": "0x0",
+   "prin": "0x0",
+   "targ": "0x0",
+   "gss": "0x0",
+   "dl": 0,
+   "op": 1,
+   "fl": "0xc"
+  },
+  "succ2_safe": true
+ },
+ "post_safe": [],
+ "victims_intact": [
+  {
+   "kind": "T",
+   "ok": true
+  },
+  {
+   "kind": "S",
+   "ok": true
+  },
+  {
+   "kind": "A",
+   "ok": true
+  }
+ ],
+ "destroy": 0,
+ "freed": {
+  "T": {
+   "changed": 16,
+   "fp": "0000000000000000",
+   "first8": "0000000000004000"
+  },
+  "S": {
+   "changed": 16,
+   "fp": "0000000000000000",
+   "first8": "0000000000004000"
+  },
+  "A": {
+   "changed": 15,
+   "fp": "0000000000000000",
+   "first8": "0000000000004000"
+  }
+ },
+ "lifo": {
+  "A_next_S": true,
+  "S_next_T": true,
+  "rnd_match": true,
+  "head_is_A": true,
+  "S_to_T": true
+ },
+ "healthy": true,
+ "ok": true,
+ "rpc": 142,
+ "secs": 3.86
+}

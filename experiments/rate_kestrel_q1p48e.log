@@ -1,0 +1,7 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (15s)
+Connection to 127.0.0.1 closed by remote host.
+[drive] run q1 --cells 48 --n 60 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p48e.json
+ssh: connect to host 127.0.0.1 port 2224: Connection refused
+[drive] rc=255

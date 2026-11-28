@@ -1,0 +1,122 @@
+[P0] _text=0xffffffffbbc00000 (the only oracle value) -> call_usermodehelper_exec_work=0xffffffffbbc9cdc0  /bin/sh=0xffffffffbcc753d1
+[P0] cross-check: kallsyms says 0xffffffffbbc9cdc0 (MATCH)
+[P0] cross-check: rodata at /bin/sh offset = b'/bin/sh\x00p'
+[P0] RECLAIM_COMPLETE -> 0/OK
+[P0] OPEN sanity -> 0/OK
+[v00] sid=05a00a6bcd5b0b6a3300 t=0.3s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [6]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=6 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=20 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 20, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [18]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=18 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=10 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 10, group_infos seen 0, ours 0)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [8]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=8 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=19 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 19, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v01] sid=05a00a6bcd5b0b6a6400 t=0.5s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(0) is not a slot of this session -> next writer
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [3]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=3 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=25 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 25, group_infos seen 0, ours 0)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [16]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=16 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=16 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 16, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v02] sid=05a00a6bcd5b0b6a9500 t=0.7s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(0) is not a slot of this session -> next writer
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(1) is not a slot of this session -> next writer
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [4]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=4 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=14 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 14, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v03] sid=05a00a6bcd5b0b6ac600 t=1.0s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [2]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=2 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=14 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 14, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [4]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=4 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=19 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 19, group_infos seen 0, ours 0)
+   w=3 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(3) is not a slot of this session -> next writer
+   no window: no usable writer in 3 tries
+[v04] sid=05a00a6bcd5b0b6af700 t=1.2s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [7]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=7 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=27 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 27, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(1) is not a slot of this session -> next writer
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [18]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=18 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=2 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v05] sid=05a00a6bcd5b0b6a2801 t=3.7s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [6]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=6 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=20 ; group_infos seen 31 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 20, group_infos seen 31, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [18]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=18 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=10 ; group_infos seen 46 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 10, group_infos seen 46, ours 0)
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [8]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=8 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=19 ; group_infos seen 2 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 19, group_infos seen 2, ours 0)
+   no window: no usable writer in 3 tries
+[v06] sid=05a00a6bcd5b0b6a5901 t=4.2s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(0) is not a slot of this session -> next writer
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(1) is not a slot of this session -> next writer
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [19]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=19 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=1 ; group_infos seen 15 (ours 13) ; 13 votes
+   [!] leak-only analysis rejected: no candidate vote passes the 0x60 grid / 0x40 grid (13 votes, 13 group_infos ours)
+   no window: no usable writer in 3 tries
+[v07] sid=05a00a6bcd5b0b6a8a01 t=4.7s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(0) is not a slot of this session -> next writer
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(1) is not a slot of this session -> next writer
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(2) is not a slot of this session -> next writer
+   no window: no usable writer in 3 tries
+[v08] sid=05a00a6bcd5b0b6abb01 t=5.2s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [7]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=7 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=27 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 27, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(1) is not a slot of this session -> next writer
+   w=2 mark=10067/CONN_NOT_BOUND -> marked slots [18]
+   arm w=2 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=18 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=2 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   no window: no usable writer in 3 tries
+[v09] sid=05a00a6bcd5b0b6aec01 t=5.5s
+   w=0 mark=10067/CONN_NOT_BOUND -> marked slots [2]
+   arm w=0 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=2 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=14 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 14, group_infos seen 0, ours 0)
+   w=1 mark=10067/CONN_NOT_BOUND -> marked slots [4]
+   arm w=1 (seq 3,4) st 0/OK/10067/CONN_NOT_BOUND ; replay t=4 seqid 0x532700 -> 11002/REPLAY_CACHE
+   blob 4096 bytes ; J=19 ; group_infos seen 0 (ours 0) ; 0 votes
+   [!] leak-only analysis rejected: no (slot cr_group_info, group_info offset) vote (visible slots 19, group_infos seen 0, ours 0)
+   w=3 mark=10067/CONN_NOT_BOUND -> marked slots []
+   Succ(3) is not a slot of this session -> next writer
+   no window: no usable writer in 3 tries
+[run] no usable watched page in 10 victims (5.5s)

@@ -1,0 +1,1370 @@
+{
+ "mode": "settle",
+ "variant": "v1",
+ "park": true,
+ "settle": 1.0,
+ "trials": [
+  {
+   "variant": "v1",
+   "park": false,
+   "settle": 1.0,
+   "ok": true,
+   "triple": {
+    "A": "0xffff9d2b92d23e00",
+    "S": "0xffff9d2b92d23e40",
+    "T": "0xffff9d2b92d23e80",
+    "c": {
+     "A": 56,
+     "S": 57,
+     "T": 58
+    },
+    "off": {
+     "A": "0xf19",
+     "S": "0xf59",
+     "T": "0xf99"
+    },
+    "owners": {
+     "A": 12,
+     "S": 15,
+     "T": 27
+    }
+   },
+   "watch": {
+    "t_off": "0xea0",
+    "nextoff": "0x119",
+    "watches": 2
+   },
+   "leak_matches_kcore": {
+    "A": true,
+    "S": true,
+    "T": true
+   },
+   "free_A_prep": {
+    "kind": "A",
+    "why": "prep",
+    "addr": "0xffff9d2b92d23e00",
+    "usage_before": 1,
+    "method": "owner_slot",
+    "slot": 12,
+    "st": 0,
+    "q": 2,
+    "full": 88,
+    "usage_after": 0,
+    "kcore_offs": [
+     0,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    "kcore_fp": "501ea80bf0bc1086"
+   },
+   "A_prep_verdict": "free",
+   "hunt": {
+    "k": 27,
+    "sock": true,
+    "singleton": false,
+    "err": null,
+    "misses": 26,
+    "tracked": 5,
+    "conn": {
+     "xp": "0xffff9d2b98194000",
+     "nx": "0xffff9d2b981941e0",
+     "pr": "0xffff9d2b981941e0",
+     "cb": "0xffffffffc093fe10",
+     "self_pers": false
+    }
+   },
+   "miss_cleanup": {
+    "closed": 26,
+    "settle": {
+     "n": 5,
+     "settled": 5,
+     "times": [
+      "0.000",
+      "0.000",
+      "0.000",
+      "0.000",
+      "0.000"
+     ],
+     "max": 4.601478576660156e-05,
+     "timeout": 1.0,
+     "closed_at": 0.0
+    },
+    "waited": 1.001
+   },
+   "pre": {
+    "verdicts": {
+     "A": "untouched",
+     "S": "untouched",
+     "T": "untouched"
+    },
+    "A_conn_shaped": true,
+    "leak_matches_kcore": {
+     "A": true,
+     "S": true,
+     "T": true
+    },
+    "S_live": true,
+    "T_live": true
+   },
+   "vehicle": {
+    "nslots": 42,
+    "mr": 42,
+    "conns": [
+     "0xffff9d2b92d20280"
+    ],
+    "stolen": [],
+    "primed": [
+     42,
+     42
+    ]
+   },
+   "forge": [
+    {
+     "kind": "T",
+     "src": 38,
+     "dst": 5,
+     "addr": "0xffff9d2b92cb42a0",
+     "target": "0xffff9d2b92d23e80",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 16,
+     "dst": 11,
+     "addr": "0xffff9d2b92cb41e0",
+     "target": "0xffff9d2b92d23e40",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 31,
+     "dst": 13,
+     "addr": "0xffff9d2b92cb4060",
+     "target": "0xffff9d2b92d23e00",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "forge_conn_not_target": true,
+   "usage_before": {
+    "S": 1,
+    "T": 1
+   },
+   "destroy": 0,
+   "chain": {
+    "tail": [
+     "0xffff9d2b92d23e00",
+     "0xffff9d2b92d23e40",
+     "0xffff9d2b92d23e80",
+     "0x0"
+    ],
+    "A_to_S": true,
+    "S_to_T": true,
+    "no_dup": true
+   },
+   "freed_diff": {
+    "A": {
+     "changed": 8,
+     "offs": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "fp": "10207a99db21ef79"
+    },
+    "S": {
+     "changed": 8,
+     "offs": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "fp": "d0207a99db21ef39"
+    },
+    "T": {
+     "changed": 8,
+     "offs": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "fp": "501ea80bf0bc1006"
+    }
+   },
+   "spray": {
+    "delay": {
+     "A": 27,
+     "S": 1,
+     "T": 1
+    },
+    "opens": {
+     "A": 27,
+     "S": 1,
+     "T": 1
+    },
+    "fallback": {
+     "A": "foreign"
+    },
+    "first_change": {
+     "A": 26,
+     "S": 1,
+     "T": 1
+    },
+    "timeline": [
+     {
+      "kind": "A",
+      "n": 1,
+      "v": {
+       "A": "free",
+       "S": "free",
+       "T": "free"
+      },
+      "fb": null,
+      "ms": 2.5,
+      "pos": null
+     },
+     {
+      "kind": "A",
+      "n": 26,
+      "v": {
+       "A": "foreign",
+       "S": "free",
+       "T": "free"
+      },
+      "fb": null,
+      "ms": 2.5,
+      "pos": null
+     },
+     {
+      "kind": "A",
+      "n": 27,
+      "v": {
+       "A": "ours_ok:A",
+       "S": "foreign",
+       "T": "free"
+      },
+      "fb": 26,
+      "ms": 3.1,
+      "pos": [
+       [
+        56,
+        "A"
+       ]
+      ]
+     },
+     {
+      "kind": "S",
+      "n": 1,
+      "v": {
+       "A": "ours_ok:A",
+       "S": "ours_ok:S",
+       "T": "foreign"
+      },
+      "fb": null,
+      "ms": 2.6,
+      "pos": [
+       [
+        56,
+        "A"
+       ],
+       [
+        57,
+        "S"
+       ]
+      ]
+     },
+     {
+      "kind": "T",
+      "n": 1,
+      "v": {
+       "A": "ours_ok:A",
+       "S": "ours_ok:S",
+       "T": "ours_ok:T"
+      },
+      "fb": null,
+      "ms": 2.3,
+      "pos": [
+       [
+        56,
+        "A"
+       ],
+       [
+        57,
+        "S"
+       ],
+       [
+        58,
+        "T"
+       ]
+      ]
+     }
+    ],
+    "sent": 29,
+    "landed_ever": {
+     "A": true,
+     "S": true,
+     "T": true
+    }
+   },
+   "delay": {
+    "A": 27,
+    "S": 1,
+    "T": 1
+   },
+   "opens": {
+    "A": 27,
+    "S": 1,
+    "T": 1
+   },
+   "fallback": {
+    "A": "foreign"
+   },
+   "sent": 29,
+   "final_verdict": {
+    "A": "ours_ok:A",
+    "S": "ours_ok:S",
+    "T": "ours_ok:T"
+   },
+   "landed": [
+    "A",
+    "S",
+    "T"
+   ],
+   "all_three": true,
+   "verify": {
+    "A": {
+     "kind": "A",
+     "cb": "0xffffffff9d89cdc0",
+     "cumh": "0xffffffff9d89cdc0",
+     "cb_eq_cumh": true,
+     "cumh_eq_text_plus_slide": true,
+     "xp": "0xffff9d2b98194000",
+     "nx": "0xffff9d2b981941e0",
+     "pr": "0xffff9d2b981941e0",
+     "nx_eq_xp_head": true,
+     "pr_eq_xp_head": true,
+     "z38_3f": true,
+     "wflags": "0x411a",
+     "ok": true
+    },
+    "S": {
+     "kind": "S",
+     "p0_shptr": "0xffffffff9e8753d1",
+     "shptr": "0xffffffff9e8753d1",
+     "p0_eq_shptr": true,
+     "p8_eq_T": true,
+     "p10_eq_T18": true,
+     "tag38": "0x53000000101b",
+     "tag38_ok": true,
+     "z18_38": true,
+     "ok": true
+    },
+    "T": {
+     "kind": "T",
+     "p0_eq_shptr": true,
+     "p8_eq_T20": true,
+     "p10_eq_T24": true,
+     "cmd0": true,
+     "cmd": true,
+     "ok": true
+    }
+   },
+   "verify_ok": {
+    "A": true,
+    "S": true,
+    "T": true
+   },
+   "structural_all": true,
+   "final_leak_vs_kcore": {
+    "A": true,
+    "S": true,
+    "T": true
+   },
+   "healthy": true,
+   "secs": 21.6,
+   "i": 0
+  },
+  {
+   "variant": "v1",
+   "park": false,
+   "settle": 1.0,
+   "ok": true,
+   "triple": {
+    "A": "0xffff9d2b92d23d40",
+    "S": "0xffff9d2b92d23d80",
+    "T": "0xffff9d2b92d23dc0",
+    "c": {
+     "A": 53,
+     "S": 54,
+     "T": 55
+    },
+    "off": {
+     "A": "0xe59",
+     "S": "0xe99",
+     "T": "0xed9"
+    },
+    "owners": {
+     "A": 21,
+     "S": 10,
+     "T": 39
+    }
+   },
+   "watch": {
+    "t_off": "0xea0",
+    "nextoff": "0x119",
+    "watches": 2
+   },
+   "leak_matches_kcore": {
+    "A": true,
+    "S": true,
+    "T": true
+   },
+   "free_A_prep": {
+    "kind": "A",
+    "why": "prep",
+    "addr": "0xffff9d2b92d23d40",
+    "usage_before": 1,
+    "method": "owner_slot",
+    "slot": 21,
+    "st": 0,
+    "q": 2,
+    "full": 88,
+    "usage_after": 0,
+    "kcore_offs": [
+     0,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    "kcore_fp": "501ea80bf0bc13c6"
+   },
+   "A_prep_verdict": "free",
+   "hunt": {
+    "k": 1,
+    "sock": true,
+    "singleton": false,
+    "err": null,
+    "misses": 0,
+    "tracked": 1,
+    "conn": {
+     "xp": "0xffff9d2b92c50000",
+     "nx": "0xffff9d2b92c501e0",
+     "pr": "0xffff9d2b92c501e0",
+     "cb": "0xffffffffc093fe10",
+     "self_pers": false
+    }
+   },
+   "miss_cleanup": {
+    "closed": 0,
+    "settle": {
+     "n": 1,
+     "settled": 0,
+     "times": [],
+     "max": null,
+     "timeout": 1.0,
+     "closed_at": 0.0
+    },
+    "waited": 1.002
+   },
+   "pre": {
+    "verdicts": {
+     "A": "untouched",
+     "S": "untouched",
+     "T": "untouched"
+    },
+    "A_conn_shaped": true,
+    "leak_matches_kcore": {
+     "A": true,
+     "S": true,
+     "T": true
+    },
+    "S_live": true,
+    "T_live": true
+   },
+   "vehicle": {
+    "nslots": 42,
+    "mr": 42,
+    "conns": [
+     "0xffff9d2b92d3b680"
+    ],
+    "stolen": [],
+    "primed": [
+     42,
+     42
+    ]
+   },
+   "forge": [
+    {
+     "kind": "T",
+     "src": 8,
+     "dst": 26,
+     "addr": "0xffff9d2b92cb4060",
+     "target": "0xffff9d2b92d23dc0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 23,
+     "dst": 28,
+     "addr": "0xffff9d2b92cb41e0",
+     "target": "0xffff9d2b92d23d80",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 22,
+     "dst": 35,
+     "addr": "0xffff9d2b92cb4120",
+     "target": "0xffff9d2b92d23d40",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "forge_conn_not_target": true,
+   "usage_before": {
+    "S": 1,
+    "T": 1
+   },
+   "destroy": 0,
+   "chain": {
+    "tail": [
+     "0xffff9d2b92d23d40",
+     "0xffff9d2b92d23d80",
+     "0xffff9d2b92d23dc0",
+     "0x0"
+    ],
+    "A_to_S": true,
+    "S_to_T": true,
+    "no_dup": true
+   },
+   "freed_diff": {
+    "A": {
+     "changed": 8,
+     "offs": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "fp": "d0237a99db21ec39"
+    },
+    "S": {
+     "changed": 8,
+     "offs": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "fp": "90237a99db21ecf9"
+    },
+    "T": {
+     "changed": 8,
+     "offs": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "fp": "501ea80bf0bc1346"
+    }
+   },
+   "spray": {
+    "delay": {
+     "A": 65,
+     "S": 1,
+     "T": 1
+    },
+    "opens": {
+     "A": 65,
+     "S": 1,
+     "T": 1
+    },
+    "fallback": {
+     "A": "foreign"
+    },
+    "first_change": {
+     "A": 64,
+     "S": 1,
+     "T": 1
+    },
+    "timeline": [
+     {
+      "kind": "A",
+      "n": 1,
+      "v": {
+       "A": "free",
+       "S": "free",
+       "T": "free"
+      },
+      "fb": null,
+      "ms": 2.1,
+      "pos": null
+     },
+     {
+      "kind": "A",
+      "n": 64,
+      "v": {
+       "A": "foreign",
+       "S": "free",
+       "T": "free"
+      },
+      "fb": null,
+      "ms": 2.8,
+      "pos": null
+     },
+     {
+      "kind": "A",
+      "n": 65,
+      "v": {
+       "A": "ours_ok:A",
+       "S": "foreign",
+       "T": "free"
+      },
+      "fb": 64,
+      "ms": 2.3,
+      "pos": [
+       [
+        53,
+        "A"
+       ]
+      ]
+     },
+     {
+      "kind": "S",
+      "n": 1,
+      "v": {
+       "A": "ours_ok:A",
+       "S": "ours_ok:S",
+       "T": "foreign"
+      },
+      "fb": null,
+      "ms": 2.0,
+      "pos": [
+       [
+        53,
+        "A"
+       ],
+       [
+        54,
+        "S"
+       ]
+      ]
+     },
+     {
+      "kind": "T",
+      "n": 1,
+      "v": {
+       "A": "ours_ok:A",
+       "S": "ours_ok:S",
+       "T": "ours_ok:T"
+      },
+      "fb": null,
+      "ms": 2.2,
+      "pos": [
+       [
+        53,
+        "A"
+       ],
+       [
+        54,
+        "S"
+       ],
+       [
+        55,
+        "T"
+       ]
+      ]
+     }
+    ],
+    "sent": 67,
+    "landed_ever": {
+     "A": true,
+     "S": true,
+     "T": true
+    }
+   },
+   "delay": {
+    "A": 65,
+    "S": 1,
+    "T": 1
+   },
+   "opens": {
+    "A": 65,
+    "S": 1,
+    "T": 1
+   },
+   "fallback": {
+    "A": "foreign"
+   },
+   "sent": 67,
+   "final_verdict": {
+    "A": "ours_ok:A",
+    "S": "ours_ok:S",
+    "T": "ours_ok:T"
+   },
+   "landed": [
+    "A",
+    "S",
+    "T"
+   ],
+   "all_three": true,
+   "verify": {
+    "A": {
+     "kind": "A",
+     "cb": "0xffffffff9d89cdc0",
+     "cumh": "0xffffffff9d89cdc0",
+     "cb_eq_cumh": true,
+     "cumh_eq_text_plus_slide": true,
+     "xp": "0xffff9d2b92c50000",
+     "nx": "0xffff9d2b92c501e0",
+     "pr": "0xffff9d2b92c501e0",
+     "nx_eq_xp_head": true,
+     "pr_eq_xp_head": true,
+     "z38_3f": true,
+     "wflags": "0x415d",
+     "ok": true
+    },
+    "S": {
+     "kind": "S",
+     "p0_shptr": "0xffffffff9e8753d1",
+     "shptr": "0xffffffff9e8753d1",
+     "p0_eq_shptr": true,
+     "p8_eq_T": true,
+     "p10_eq_T18": true,
+     "tag38": "0x53000000105e",
+     "tag38_ok": true,
+     "z18_38": true,
+     "ok": true
+    },
+    "T": {
+     "kind": "T",
+     "p0_eq_shptr": true,
+     "p8_eq_T20": true,
+     "p10_eq_T24": true,
+     "cmd0": true,
+     "cmd": true,
+     "ok": true
+    }
+   },
+   "verify_ok": {
+    "A": true,
+    "S": true,
+    "T": true
+   },
+   "structural_all": true,
+   "final_leak_vs_kcore": {
+    "A": true,
+    "S": true,
+    "T": true
+   },
+   "healthy": true,
+   "secs": 4.0,
+   "i": 1
+  },
+  {
+   "variant": "v1",
+   "park": false,
+   "settle": 1.0,
+   "ok": true,
+   "triple": {
+    "A": "0xffff9d2b92d23c80",
+    "S": "0xffff9d2b92d23cc0",
+    "T": "0xffff9d2b92d23d00",
+    "c": {
+     "A": 50,
+     "S": 51,
+     "T": 52
+    },
+    "off": {
+     "A": "0xd99",
+     "S": "0xdd9",
+     "T": "0xe19"
+    },
+    "owners": {
+     "A": 26,
+     "S": 40,
+     "T": 21
+    }
+   },
+   "watch": {
+    "t_off": "0xea0",
+    "nextoff": "0x119",
+    "watches": 2
+   },
+   "leak_matches_kcore": {
+    "A": true,
+    "S": true,
+    "T": true
+   },
+   "free_A_prep": {
+    "kind": "A",
+    "why": "prep",
+    "addr": "0xffff9d2b92d23c80",
+    "usage_before": 1,
+    "method": "owner_slot",
+    "slot": 26,
+    "st": 0,
+    "q": 2,
+    "full": 88,
+    "usage_after": 0,
+    "kcore_offs": [
+     0,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    "kcore_fp": "501ea80bf0bc1206"
+   },
+   "A_prep_verdict": "free",
+   "hunt": {
+    "k": 62,
+    "sock": true,
+    "singleton": false,
+    "err": null,
+    "misses": 61,
+    "tracked": 5,
+    "conn": {
+     "xp": "0xffff9d2b92e06000",
+     "nx": "0xffff9d2b92e061e0",
+     "pr": "0xffff9d2b92e061e0",
+     "cb": "0xffffffffc093fe10",
+     "self_pers": false
+    }
+   },
+   "miss_cleanup": {
+    "closed": 61,
+    "settle": {
+     "n": 5,
+     "settled": 5,
+     "times": [
+      "0.000",
+      "0.000",
+      "0.000",
+      "0.000",
+      "0.000"
+     ],
+     "max": 3.790855407714844e-05,
+     "timeout": 1.0,
+     "closed_at": 0.0
+    },
+    "waited": 1.003
+   },
+   "pre": {
+    "verdicts": {
+     "A": "untouched",
+     "S": "untouched",
+     "T": "untouched"
+    },
+    "A_conn_shaped": true,
+    "leak_matches_kcore": {
+     "A": true,
+     "S": true,
+     "T": true
+    },
+    "S_live": true,
+    "T_live": true
+   },
+   "vehicle": {
+    "nslots": 42,
+    "mr": 42,
+    "conns": [
+     "0xffff9d2b92d391c0"
+    ],
+    "stolen": [],
+    "primed": [
+     42,
+     42
+    ]
+   },
+   "forge": [
+    {
+     "kind": "T",
+     "src": 37,
+     "dst": 20,
+     "addr": "0xffff9d2b97429120",
+     "target": "0xffff9d2b92d23d00",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 36,
+     "dst": 31,
+     "addr": "0xffff9d2b974291e0",
+     "target": "0xffff9d2b92d23cc0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 9,
+     "dst": 33,
+     "addr": "0xffff9d2b97429060",
+     "target": "0xffff9d2b92d23c80",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "forge_conn_not_target": true,
+   "usage_before": {
+    "S": 1,
+    "T": 1
+   },
+   "destroy": 0,
+   "chain": {
+    "tail": [
+     "0xffff9d2b92d23c80",
+     "0xffff9d2b92d23cc0",
+     "0xffff9d2b92d23d00",
+     "0x0"
+    ],
+    "A_to_S": true,
+    "S_to_T": true,
+    "no_dup": true
+   },
+   "freed_diff": {
+    "A": {
+     "changed": 8,
+     "offs": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "fp": "90227a99db21edf9"
+    },
+    "S": {
+     "changed": 8,
+     "offs": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "fp": "50237a99db21edb9"
+    },
+    "T": {
+     "changed": 8,
+     "offs": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+     ],
+     "fp": "501ea80bf0bc1386"
+    }
+   },
+   "spray": {
+    "delay": {
+     "A": 62,
+     "S": 1,
+     "T": 1
+    },
+    "opens": {
+     "A": 62,
+     "S": 1,
+     "T": 1
+    },
+    "fallback": {
+     "A": "foreign"
+    },
+    "first_change": {
+     "A": 61,
+     "S": 1,
+     "T": 1
+    },
+    "timeline": [
+     {
+      "kind": "A",
+      "n": 1,
+      "v": {
+       "A": "free",
+       "S": "free",
+       "T": "free"
+      },
+      "fb": null,
+      "ms": 2.3,
+      "pos": null
+     },
+     {
+      "kind": "A",
+      "n": 61,
+      "v": {
+       "A": "foreign",
+       "S": "free",
+       "T": "free"
+      },
+      "fb": null,
+      "ms": 2.9,
+      "pos": null
+     },
+     {
+      "kind": "A",
+      "n": 62,
+      "v": {
+       "A": "ours_ok:A",
+       "S": "foreign",
+       "T": "free"
+      },
+      "fb": 61,
+      "ms": 2.5,
+      "pos": [
+       [
+        50,
+        "A"
+       ]
+      ]
+     },
+     {
+      "kind": "S",
+      "n": 1,
+      "v": {
+       "A": "ours_ok:A",
+       "S": "ours_ok:S",
+       "T": "foreign"
+      },
+      "fb": null,
+      "ms": 2.7,
+      "pos": [
+       [
+        50,
+        "A"
+       ],
+       [
+        51,
+        "S"
+       ]
+      ]
+     },
+     {
+      "kind": "T",
+      "n": 1,
+      "v": {
+       "A": "ours_ok:A",
+       "S": "ours_ok:S",
+       "T": "ours_ok:T"
+      },
+      "fb": null,
+      "ms": 2.0,
+      "pos": [
+       [
+        50,
+        "A"
+       ],
+       [
+        51,
+        "S"
+       ],
+       [
+        52,
+        "T"
+       ]
+      ]
+     }
+    ],
+    "sent": 64,
+    "landed_ever": {
+     "A": true,
+     "S": true,
+     "T": true
+    }
+   },
+   "delay": {
+    "A": 62,
+    "S": 1,
+    "T": 1
+   },
+   "opens": {
+    "A": 62,
+    "S": 1,
+    "T": 1
+   },
+   "fallback": {
+    "A": "foreign"
+   },
+   "sent": 64,
+   "final_verdict": {
+    "A": "ours_ok:A",
+    "S": "ours_ok:S",
+    "T": "ours_ok:T"
+   },
+   "landed": [
+    "A",
+    "S",
+    "T"
+   ],
+   "all_three": true,
+   "verify": {
+    "A": {
+     "kind": "A",
+     "cb": "0xffffffff9d89cdc0",
+     "cumh": "0xffffffff9d89cdc0",
+     "cb_eq_cumh": true,
+     "cumh_eq_text_plus_slide": true,
+     "xp": "0xffff9d2b92e06000",
+     "nx": "0xffff9d2b92e061e0",
+     "pr": "0xffff9d2b92e061e0",
+     "nx_eq_xp_head": true,
+     "pr_eq_xp_head": true,
+     "z38_3f": true,
+     "wflags": "0x419d",
+     "ok": true
+    },
+    "S": {
+     "kind": "S",
+     "p0_shptr": "0xffffffff9e8753d1",
+     "shptr": "0xffffffff9e8753d1",
+     "p0_eq_shptr": true,
+     "p8_eq_T": true,
+     "p10_eq_T18": true,
+     "tag38": "0x53000000109e",
+     "tag38_ok": true,
+     "z18_38": true,
+     "ok": true
+    },
+    "T": {
+     "kind": "T",
+     "p0_eq_shptr": true,
+     "p8_eq_T20": true,
+     "p10_eq_T24": true,
+     "cmd0": true,
+     "cmd": true,
+     "ok": true
+    }
+   },
+   "verify_ok": {
+    "A": true,
+    "S": true,
+    "T": true
+   },
+   "structural_all": true,
+   "final_leak_vs_kcore": {
+    "A": true,
+    "S": true,
+    "T": true
+   },
+   "healthy": true,
+   "secs": 6.6,
+   "i": 2
+  }
+ ],
+ "free_log": [
+  {
+   "trial": 0,
+   "addr": "0xffff9d2b92d23e00",
+   "kind": "A",
+   "method": "owner_slot",
+   "usage": 1
+  },
+  {
+   "trial": 0,
+   "addr": "0xffff9d2b92d23e00",
+   "kind": "A",
+   "method": "forge3-destroy",
+   "usage": null
+  },
+  {
+   "trial": 0,
+   "addr": "0xffff9d2b92d23e40",
+   "kind": "S",
+   "method": "forge3-destroy",
+   "usage": 1
+  },
+  {
+   "trial": 0,
+   "addr": "0xffff9d2b92d23e80",
+   "kind": "T",
+   "method": "forge3-destroy",
+   "usage": 1
+  },
+  {
+   "trial": 4,
+   "addr": "0xffff9d2b92d23d40",
+   "kind": "A",
+   "method": "owner_slot",
+   "usage": 1
+  },
+  {
+   "trial": 4,
+   "addr": "0xffff9d2b92d23d40",
+   "kind": "A",
+   "method": "forge3-destroy",
+   "usage": null
+  },
+  {
+   "trial": 4,
+   "addr": "0xffff9d2b92d23d80",
+   "kind": "S",
+   "method": "forge3-destroy",
+   "usage": 1
+  },
+  {
+   "trial": 4,
+   "addr": "0xffff9d2b92d23dc0",
+   "kind": "T",
+   "method": "forge3-destroy",
+   "usage": 1
+  },
+  {
+   "trial": 8,
+   "addr": "0xffff9d2b92d23c80",
+   "kind": "A",
+   "method": "owner_slot",
+   "usage": 1
+  },
+  {
+   "trial": 8,
+   "addr": "0xffff9d2b92d23c80",
+   "kind": "A",
+   "method": "forge3-destroy",
+   "usage": null
+  },
+  {
+   "trial": 8,
+   "addr": "0xffff9d2b92d23cc0",
+   "kind": "S",
+   "method": "forge3-destroy",
+   "usage": 1
+  },
+  {
+   "trial": 8,
+   "addr": "0xffff9d2b92d23d00",
+   "kind": "T",
+   "method": "forge3-destroy",
+   "usage": 1
+  }
+ ],
+ "args": {
+  "mode": "settle",
+  "variant": "v1",
+  "park": 1,
+  "settle": 1.0,
+  "n": 3,
+  "attempts": 3,
+  "host": "10.0.3.50",
+  "port": 2049,
+  "prespray": 8,
+  "vslots": 42,
+  "maxsocks": 140,
+  "maxopen": 64,
+  "hardcap": 256,
+  "maxtry": 40,
+  "verbose": 0,
+  "json": "/home/lab/nfs2root/experiments/zo2_settle.json"
+ },
+ "summary": {
+  "variant": "settle",
+  "park": false,
+  "n": 3,
+  "ok": 3,
+  "all_three": 3,
+  "rate_all_three": "100.0% [43.8,100.0]",
+  "rate_ok": "100.0% [43.8,100.0]",
+  "positions": {
+   "A": 3,
+   "S": 3,
+   "T": 3
+  },
+  "setup_stages": {
+   "ok": 3
+  },
+  "delay": {
+   "A": {
+    "n": 3,
+    "mean": 51.33,
+    "min": 27,
+    "max": 65,
+    "vals": [
+     27,
+     62,
+     65
+    ]
+   },
+   "S": {
+    "n": 3,
+    "mean": 1.0,
+    "min": 1,
+    "max": 1,
+    "vals": [
+     1,
+     1,
+     1
+    ]
+   },
+   "T": {
+    "n": 3,
+    "mean": 1.0,
+    "min": 1,
+    "max": 1,
+    "vals": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "fallbacks": 3,
+  "chain_ok": 3,
+  "healthy": 3
+ }
+}

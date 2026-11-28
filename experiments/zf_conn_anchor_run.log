@@ -1,0 +1,22 @@
+[P0] RECLAIM_COMPLETE -> 0/OK
+[P0] OPEN sanity -> 0/OK
+     [PASS] P0 bootstrap (export + OPEN sanity)        ok
+[AB0] attempt 1/6 (done 0) t=0.0s
+   [A0] 63c80a6bdfddb046 n=42 gid_base=0x64 primed null=42 unix=42
+   [w] arm w=3 -> slot 6 ; J=8 pairs=1 ; gis 0 (ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [w] arm w=4 -> slot 11 ; J=2 pairs=0 ; gis 0 (ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+[AB0] no usable leak-source window -> next
+   [!] ABANDON vehicle 63c80a6bdfddb046: no window (never destroyed)
+[AB1] attempt 2/6 (done 0) t=0.2s
+   [A1] 63c80a6bdfddb046 n=42 gid_base=0x2f0 primed null=42 unix=42
+   [w] arm w=0 -> slot 4 ; J=9 pairs=4 ; gis 0 (ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [w] arm w=2 -> slot 9 ; J=4 pairs=2 ; gis 0 (ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [w] arm w=5 -> slot 8 ; J=0 pairs=0 ; gis 0 (ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+[AB1] no usable leak-source window -> next
+   [!] ABANDON vehicle 63c80a6bdfddb046: no window (never destroyed)
+[AB2] attempt 3/6 (done 0) t=0.3s

@@ -1,0 +1,656 @@
+[*] zf2_nyx: open claim=base ; uid_base=4242 ; conn_limit=220 ; sock_budget=96
+[P0] RECLAIM_COMPLETE -> 0/OK
+[P0] carrier+export+opensess ready in 0.0s (OPEN is still in grace)
+[s00] sid=e5dc0a6b0dbc36500400 pre=64 binds=64/64 primed=42 t=0.0s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> succ slot 27 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 27 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=27 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [vs] slide vote rejected (0 words, best None hits=0 second=0)
+   slide vote: rejected (0 words, best None hits=0 second=0) -> no kernel-text-range word in the blob
+   [w] disarm window (w=2) -> 0/OK
+[s01] sid=e5dc0a6b0dbc36500600 pre=64 binds=64/64 primed=42 t=0.1s
+   [m] mark w=0 -> succ slot 38 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 38 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=38 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [vs] slide vote rejected (0 words, best None hits=0 second=0)
+   slide vote: rejected (0 words, best None hits=0 second=0) -> no kernel-text-range word in the blob
+   [w] disarm window (w=0) -> 0/OK
+[s02] sid=e5dc0a6b0dbc36500800 pre=64 binds=64/64 primed=42 t=0.1s
+   [m] mark w=0 -> succ slot 26 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [vs] slide vote rejected (0 words, best None hits=0 second=0)
+   slide vote: rejected (0 words, best None hits=0 second=0) -> no kernel-text-range word in the blob
+   [w] disarm window (w=0) -> 0/OK
+[s03] sid=e5dc0a6b0dbc36500a00 pre=64 binds=64/64 primed=42 t=0.2s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> succ slot 11 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 11 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=11 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [vs] slide vote rejected (3 words, best 0x23000000 hits=2 second=0)
+   slide vote: rejected (3 words, best 0x23000000 hits=2 second=0) -> too few hits (2 < 10)
+   [w] disarm window (w=1) -> 0/OK
+[s04] sid=e5dc0a6b0dbc36500c00 pre=64 binds=64/64 primed=42 t=0.4s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> succ slot 22 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 22 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=22 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [vs] slide vote rejected (2 words, best 0x23000000 hits=2 second=1)
+   slide vote: rejected (2 words, best 0x23000000 hits=2 second=1) -> too few hits (2 < 10)
+   [w] disarm window (w=1) -> 0/OK
+[s05] sid=e5dc0a6b0dbc36500e00 pre=64 binds=64/64 primed=42 t=0.4s
+   [m] mark w=0 -> succ slot 26 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xb40 ; J=11 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 11, group_infos seen 0, ours 0)
+   [vs] slide vote rejected (0 words, best None hits=0 second=0)
+   slide vote: rejected (0 words, best None hits=0 second=0) -> no kernel-text-range word in the blob
+   [w] disarm window (w=0) -> 0/OK
+[s06] sid=e5dc0a6b0dbc36501000 pre=64 binds=64/64 primed=42 t=0.5s
+   [m] mark w=0 -> succ slot 6 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 6 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=6 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [vs] slide vote rejected (0 words, best None hits=0 second=0)
+   slide vote: rejected (0 words, best None hits=0 second=0) -> no kernel-text-range word in the blob
+   [w] disarm window (w=0) -> 0/OK
+[s07] sid=e5dc0a6b0dbc36501200 pre=64 binds=64/64 primed=42 t=0.5s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> succ slot 8 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 8 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=8 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [vs] slide vote rejected (0 words, best None hits=0 second=0)
+   slide vote: rejected (0 words, best None hits=0 second=0) -> no kernel-text-range word in the blob
+   [w] disarm window (w=4) -> 0/OK
+[s08] sid=e5dc0a6b0dbc36501400 pre=64 binds=64/64 primed=42 t=0.6s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> succ slot 1 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [vs] slide vote rejected (0 words, best None hits=0 second=0)
+   slide vote: rejected (0 words, best None hits=0 second=0) -> no kernel-text-range word in the blob
+   [w] disarm window (w=5) -> 0/OK
+[s09] sid=e5dc0a6b0dbc36501600 pre=64 binds=64/64 primed=42 t=0.7s
+   [m] mark w=0 -> succ slot 24 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 24 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=24 off~0xb40 ; J=11 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 11, group_infos seen 0, ours 0)
+   *** slide vote ACCEPTED [R1]: _text=0xffffffffa4000000 hits=31 second=3 distinct=[('css_release', 24), ('+0x2b49b0', 4), ('+0x1ecb90', 3)] ***
+   [w] disarm window (w=0) -> 0/OK
+[s10] sid=e5dc0a6b0dbc36501800 pre=64 binds=64/64 primed=42 t=0.7s
+   [m] mark w=0 -> succ slot 10 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 10 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=10 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [vs] slide vote rejected (0 words, best None hits=0 second=0)
+   slide vote: rejected (0 words, best None hits=0 second=0) -> no kernel-text-range word in the blob
+   [w] disarm window (w=0) -> 0/OK
+[s11] sid=e5dc0a6b0dbc36501a00 pre=64 binds=64/64 primed=42 t=0.8s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no window: no window met the mark anchor gate in 6 writers
+     [FAIL] slide hunt: single window only             FAIL ; _text=0xffffffffa4000000 (unconfirmed)
+[p00] sid=e5dc0a6b0dbc36504b00 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x82b4 t=1.1s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> succ slot 4 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 4 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=4 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p01] sid=e5dc0a6b0dbc36508200 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xff80 t=1.4s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> succ slot 38 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 38 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=38 off~0x840 ; J=19 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 19, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=2 -> succ slot 27 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 27 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=27 off~0xa80 ; J=13 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 13, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> succ slot 25 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0x960 ; J=16 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 16, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> succ slot 30 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 30 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=30 off~0xa20 ; J=14 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 14, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p02] sid=e5dc0a6b0dbc3650cb00 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x17c4c t=2.3s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> succ slot 2 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 2 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=2 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> succ slot 4 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 4 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=4 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   *** page-hunt window votes for _text=0xffffffffa4000000 [R1] ***
+   no usable window: no window met the mark anchor gate in 6 writers
+[p03] sid=e5dc0a6b0dbc36500801 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x1f918 t=3.6s
+   [m] mark w=0 -> succ slot 31 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 31 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=31 off~0x300 ; J=33 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 33, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> succ slot 9 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0x720 ; J=22 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 22, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=2 -> succ slot 27 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 27 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=27 off~0xba0 ; J=10 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 10, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> succ slot 35 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 35 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=35 off~0xde0 ; J=4 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 4, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> succ slot 30 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 30 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=30 off~0xcc0 ; J=7 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 7, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=5 -> succ slot 32 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 32 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=32 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p04] sid=e5dc0a6b0dbc36505d01 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x275e4 t=4.2s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> succ slot 11 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 11 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=11 off~0xe40 ; J=3 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p05] sid=e5dc0a6b0dbc36509401 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x2f2b0 t=4.5s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p06] sid=e5dc0a6b0dbc3650c501 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x36f7c t=4.9s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> succ slot 10 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 10 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=10 off~0x7e0 ; J=20 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 20, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p07] sid=e5dc0a6b0dbc3650fc01 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x3ec48 t=5.2s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> succ slot 1 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p08] sid=e5dc0a6b0dbc36503302 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x46914 t=5.5s
+   [m] mark w=0 -> succ slot 22 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 22 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=22 off~0x180 ; J=37 ; gis 6 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 37, group_infos seen 6, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> succ slot 1 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 59 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 59, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p09] sid=e5dc0a6b0dbc36507002 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x4e5e0 t=5.9s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> succ slot 3 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 3 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=3 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=2 -> succ slot 1 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=6 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p10] sid=e5dc0a6b0dbc3650ad02 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x562ac t=6.2s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p11] sid=e5dc0a6b0dbc3650de02 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x5df78 t=6.5s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> succ slot 33 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 33 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=33 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p12] sid=e5dc0a6b0dbc36501503 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x65c44 t=6.9s
+   [m] mark w=0 -> succ slot 2 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 2 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=2 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> succ slot 0 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 0 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=0 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=6 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p13] sid=e5dc0a6b0dbc36505203 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x6d910 t=7.2s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> succ slot 9 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0xe40 ; J=3 ; gis 2 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 2, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p14] sid=e5dc0a6b0dbc36508903 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x755dc t=7.5s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p15] sid=e5dc0a6b0dbc3650ba03 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x7d2a8 t=7.8s
+   [m] mark w=0 -> succ slot 6 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 6 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=6 off~0xe40 ; J=3 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> succ slot 1 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p16] sid=e5dc0a6b0dbc3650f703 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x84f74 t=8.1s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> succ slot 27 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 27 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=27 off~0x9c0 ; J=15 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 15, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> succ slot 25 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0xde0 ; J=4 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 4, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p17] sid=e5dc0a6b0dbc36503404 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x8cc40 t=8.4s
+   [m] mark w=0 -> succ slot 4 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 4 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=4 off~0x600 ; J=25 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 25, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> succ slot 7 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xe40 ; J=3 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=2 -> succ slot 16 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 16 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=16 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> succ slot 2 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 2 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=2 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=6 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p18] sid=e5dc0a6b0dbc36507d04 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x9490c t=8.6s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p19] sid=e5dc0a6b0dbc3650ae04 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x9c5d8 t=9.0s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> succ slot 0 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 0 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=0 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p20] sid=e5dc0a6b0dbc3650e504 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xa42a4 t=9.3s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p21] sid=e5dc0a6b0dbc36501605 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xabf70 t=9.6s
+   [m] mark w=0 -> succ slot 2 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 2 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=2 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> succ slot 0 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 0 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=0 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=6 -> succ slot 32 (page off 0xf60, provable)
+   [w] arm w=6 -> armed slot 32 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=32 off~0xcc0 ; J=7 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 7, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p22] sid=e5dc0a6b0dbc36505905 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xb3c3c t=10.0s
+   [m] mark w=0 -> succ slot 23 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 23 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=23 off~0x480 ; J=29 ; gis 18 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 29, group_infos seen 18, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> succ slot 26 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xea0 ; J=2 ; gis 13 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 13, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=2 -> succ slot 14 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 14 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=14 off~0xb40 ; J=11 ; gis 45 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 11, group_infos seen 45, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> succ slot 41 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 41 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=41 off~0xc60 ; J=8 ; gis 31 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 31, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=5 -> succ slot 30 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 30 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=30 off~0xea0 ; J=2 ; gis 40 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 40, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p23] sid=e5dc0a6b0dbc3650a805 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xbb908 t=10.4s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> succ slot 0 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 0 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=0 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p24] sid=e5dc0a6b0dbc3650df05 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xc35d4 t=10.7s
+   [m] mark w=0 -> succ slot 19 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 19 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=19 off~0x900 ; J=17 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 17, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> succ slot 33 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 33 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=33 off~0x9c0 ; J=15 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 15, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> succ slot 11 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 11 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=11 off~0xde0 ; J=4 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 4, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> succ slot 29 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 29 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=29 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p25] sid=e5dc0a6b0dbc36502806 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xcb2a0 t=11.1s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p26] sid=e5dc0a6b0dbc36505906 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xd2f6c t=11.3s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p27] sid=e5dc0a6b0dbc36508a06 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xdac38 t=11.7s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p28] sid=e5dc0a6b0dbc3650bb06 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xe2904 t=12.4s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> succ slot 13 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 13 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=13 off~0xb40 ; J=11 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 11, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p29] sid=e5dc0a6b0dbc3650f206 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xea5d0 t=14.0s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p30] sid=e5dc0a6b0dbc36502307 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xf229c t=14.3s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> succ slot 13 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 13 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=13 off~0xa20 ; J=14 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 14, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=2 -> succ slot 1 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> succ slot 5 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 5 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=5 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> succ slot 3 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 3 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=3 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=6 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p31] sid=e5dc0a6b0dbc36506c07 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xf9f68 t=14.7s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> succ slot 0 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 0 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=0 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p32] sid=e5dc0a6b0dbc3650a307 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x101c34 t=15.1s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p33] sid=e5dc0a6b0dbc3650d407 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x109900 t=15.3s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p34] sid=e5dc0a6b0dbc36500508 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x1115cc t=15.6s
+   [m] mark w=0 -> succ slot 21 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 21 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=21 off~0x2a0 ; J=34 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 34, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> succ slot 27 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 27 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=27 off~0x5a0 ; J=26 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 26, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=2 -> succ slot 22 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 22 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=22 off~0x6c0 ; J=23 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 23, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> succ slot 15 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 15 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=15 off~0xe40 ; J=3 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> succ slot 3 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 3 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=3 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=5 -> succ slot 7 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p35] sid=e5dc0a6b0dbc36505a08 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x119298 t=16.0s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> succ slot 29 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 29 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=29 off~0xd20 ; J=6 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> succ slot 31 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 31 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=31 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=5 -> succ slot 9 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p36] sid=e5dc0a6b0dbc36509d08 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x120f64 t=16.4s
+   [m] mark w=0 -> succ slot 25 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0x8a0 ; J=18 ; gis 35 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 18, group_infos seen 35, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> succ slot 23 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 23 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=23 off~0x900 ; J=17 ; gis 8 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 17, group_infos seen 8, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=2 -> succ slot 30 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 30 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=30 off~0x960 ; J=16 ; gis 38 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 16, group_infos seen 38, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> succ slot 32 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 32 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=32 off~0xa80 ; J=13 ; gis 43 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 13, group_infos seen 43, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> succ slot 10 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 10 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=10 off~0xe40 ; J=3 ; gis 2 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 2, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=5 -> succ slot 34 (page off 0xf60, provable)
+   [w] arm w=5 -> armed slot 34 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=34 off~0xde0 ; J=4 ; gis 56 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 4, group_infos seen 56, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p37] sid=e5dc0a6b0dbc3650f208 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x128c30 t=16.7s
+   [m] mark w=0 -> succ slot 28 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 28 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=28 off~0xea0 ; J=2 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> succ slot 27 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 27 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=27 off~0x9c0 ; J=15 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 15, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> succ slot 25 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0xde0 ; J=4 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 4, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[p38] sid=e5dc0a6b0dbc36503509 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x1308fc t=17.1s
+   [m] mark w=0 -> succ slot 20 (page off 0xf60, provable)
+   [w] arm w=0 -> armed slot 20 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=20 off~0x6c0 ; J=23 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 23, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=1 -> succ slot 13 (page off 0xf60, provable)
+   [w] arm w=1 -> armed slot 13 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=13 off~0xa20 ; J=14 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 14, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=2 -> succ slot 1 (page off 0xf60, provable)
+   [w] arm w=2 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=3 -> succ slot 5 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 5 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=5 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> succ slot 3 (page off 0xf60, provable)
+   [w] arm w=4 -> armed slot 3 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=3 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=6 -> succ slot 34 (page off 0xf60, provable)
+   [w] arm w=6 -> armed slot 34 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=34 off~0xc00 ; J=9 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 9, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   no usable window: no window met the mark anchor gate in 6 writers
+[p39] sid=e5dc0a6b0dbc36508a09 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x1385c8 t=17.4s
+   [m] mark w=0 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=1 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=2 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=3 -> succ slot 9 (page off 0xf60, provable)
+   [w] arm w=3 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0xe40 ; J=3 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 0, ours 0)
+   [zf] 6 conn(s) created+closed: no self-linked chunk in the window
+   [m] mark w=4 -> 0 marked slot(s) [] (foreign successor)
+   [m] mark w=5 -> 0 marked slot(s) [] (foreign successor)
+   no usable window: no window met the mark anchor gate in 6 writers
+[!] 40 victims with no group_info in any window: the page adjacency phase is per-boot -> reset and retry
+     [FAIL] page hunt: usable watched page             FAIL ; no victim gave a triple
+[*] run -> rc=7 ok=False secs=17.45 rpc={'connect': 1999, 'rpc': 109664} gates=0/2

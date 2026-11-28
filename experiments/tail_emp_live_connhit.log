@@ -1,0 +1,90 @@
+# mode=live args=['42', '30', '60'] host=10.0.3.50:2049 datalen=4096
+[live] groom: 64 BIND_CONN_TO_SESSION conns on throwaway session 71160a6bf4c680f2d200000000000000 (64 ok)
+[v00] no 0xF60 slot (pages={'0xffff957447762000': 2, '0xffff957442c75000': 1, '0xffff95745833f000': 2, '0xffff95745c0f5000': 2, '0xffff95745826b000': 1, '0xffff95745c06f000': 1, '0xffff95745c0ec000': 1, '0xffff95745c23f000': 2, '0xffff95745c120000': 2, '0xffff957442a98000': 2, '0xffff95745c2e1000': 3, '0xffff95745c09d000': 2, '0xffff957442c3d000': 1, '0xffff95745c24b000': 3, '0xffff95745c1ca000': 2, '0xffff95745832a000': 3, '0xffff95745c23e000': 2, '0xffff95745c079000': 3, '0xffff957442385000': 3, '0xffff95745c098000': 3, '0xffff95745c19f000': 1})
+[v01] no 0xF60 slot (pages={'0xffff95745c19f000': 3, '0xffff957442c3d000': 1, '0xffff95745c09d000': 1, '0xffff957458366000': 1, '0xffff95745c2e1000': 1, '0xffff95745c0f9000': 1, '0xffff957442385000': 1, '0xffff95745c079000': 1, '0xffff95745832a000': 1, '0xffff957458347000': 1, '0xffff95745c120000': 1, '0xffff95745c098000': 1, '0xffff95745c1ca000': 1, '0xffff95745c27f000': 1, '0xffff95745c23f000': 2, '0xffff95745c24b000': 2, '0xffff957442c75000': 1, '0xffff95745c23e000': 2, '0xffff957442b80000': 4, '0xffff957458325000': 5, '0xffff95745c23c000': 4, '0xffff957458327000': 4, '0xffff95745c0ca000': 2})
+[v02] no 0xF60 slot (pages={'0xffff95745c0ca000': 1, '0xffff957442c75000': 1, '0xffff95745c23e000': 1, '0xffff9574583f6000': 1, '0xffff95745c0f9000': 1, '0xffff95745c09d000': 1, '0xffff957458327000': 1, '0xffff95745c2e1000': 2, '0xffff95745c23c000': 1, '0xffff957442b80000': 2, '0xffff95745c120000': 1, '0xffff95745c098000': 1, '0xffff95745c23f000': 1, '0xffff95745c19f000': 2, '0xffff957442385000': 1, '0xffff95745c079000': 2, '0xffff957458325000': 1, '0xffff95745c0f5000': 1, '0xffff95745833f000': 2, '0xffff957458302000': 1, '0xffff95745c121000': 2, '0xffff957447762000': 2, '0xffff957442a98000': 1, '0xffff95745832a000': 2, '0xffff9574423f2000': 1, '0xffff95745c1ca000': 1, '0xffff957447789000': 2, '0xffff95745c312000': 6})
+[v03] no 0xF60 slot (pages={'0xffff95745c23c000': 1, '0xffff95745c120000': 1, '0xffff957442a98000': 1, '0xffff95745c247000': 1, '0xffff95745c1ca000': 1, '0xffff95745c23f000': 1, '0xffff95745c24b000': 1, '0xffff95745c3f6000': 1, '0xffff95745c3eb000': 5, '0xffff95745c109000': 29})
+[v04] no 0xF60 slot (pages={'0xffff95745c109000': 13, '0xffff95745c23c000': 1, '0xffff95744289b000': 1, '0xffff95745c2e1000': 1, '0xffff95745c23e000': 1, '0xffff957442b80000': 1, '0xffff95745c19f000': 1, '0xffff95745c098000': 1, '0xffff957447789000': 1, '0xffff957442385000': 1, '0xffff95745c079000': 1, '0xffff957458325000': 1, '0xffff95745c0ca000': 1, '0xffff957458327000': 1, '0xffff95745c121000': 1, '0xffff95745c312000': 1, '0xffff957443555000': 14})
+[v05] no 0xF60 slot (pages={'0xffff957443555000': 28, '0xffff95745c0f5000': 1, '0xffff95745833f000': 1, '0xffff95745c121000': 1, '0xffff95745c312000': 1, '0xffff957447762000': 1, '0xffff957442a98000': 1, '0xffff95745c0f9000': 1, '0xffff95745c1ca000': 1, '0xffff95745832a000': 1, '0xffff95745c24b000': 1, '0xffff95745c09d000': 1, '0xffff95745c1cb000': 3})
+[v06] sid=71160a6bf4c680f2d900000000000000 t=27@0xffff95745c1cbf60 w=15 pages={'0xffff95745c1cb000': 39, '0xffff95745c0ca000': 1, '0xffff95745832a000': 1, '0xffff957458347000': 1} ; next page 0xffff95745c1cc000 kind=c conns=0 slot-like=0 own-in-next=[]
+[v06] next page kind=c != a -> skip
+[v07] no 0xF60 slot (pages={'0xffff957443969000': 10, '0xffff95745c23f000': 1, '0xffff957442c75000': 1, '0xffff95745c09d000': 1, '0xffff957458366000': 1, '0xffff95745c2e1000': 1, '0xffff95745c23e000': 1, '0xffff957442b80000': 1, '0xffff957443934000': 1, '0xffff95745c19f000': 1, '0xffff95745c0f9000': 1, '0xffff957442385000': 1, '0xffff95745c079000': 1, '0xffff95745c187000': 3, '0xffff95745c24b000': 17})
+[v08] no 0xF60 slot (pages={'0xffff95745c3c8000': 15, '0xffff95747709e000': 1, '0xffff957458327000': 1, '0xffff95745c23c000': 2, '0xffff95745c2e1000': 1, '0xffff95745c09d000': 1, '0xffff95745832a000': 1, '0xffff95745c0f9000': 2, '0xffff9574583f6000': 1, '0xffff957444a28000': 1, '0xffff95744779c000': 1, '0xffff95745c23e000': 1, '0xffff957442c75000': 1, '0xffff95745c1a5000': 1, '0xffff95745c23f000': 1, '0xffff95745c247000': 1, '0xffff95745c027000': 1, '0xffff95745c121000': 2, '0xffff957458302000': 1, '0xffff95745833f000': 2, '0xffff95745c0ca000': 2, '0xffff957458325000': 2})
+[v09] no 0xF60 slot (pages={'0xffff95745c1ca000': 2, '0xffff95745c0f9000': 1, '0xffff95745c079000': 1, '0xffff9574583f6000': 1, '0xffff957458347000': 1, '0xffff957458327000': 1, '0xffff95745c141000': 1, '0xffff95745c23c000': 1, '0xffff95745c098000': 1, '0xffff957442385000': 1, '0xffff95745c23f000': 1, '0xffff95745833f000': 1, '0xffff95745c06f000': 1, '0xffff95745c0f5000': 1, '0xffff957458302000': 1, '0xffff95745c121000': 1, '0xffff95745c312000': 1, '0xffff95745832a000': 2, '0xffff9574583fb000': 1, '0xffff95745c09d000': 1, '0xffff95745c2e1000': 1, '0xffff957442c3d000': 1, '0xffff95745c23e000': 1, '0xffff95745c19f000': 1, '0xffff95745c1a5000': 2, '0xffff957458325000': 14})
+[v10] sid=71160a6bf4c680f2dd00000000000000 t=22@0xffff957447485f60 w=10 pages={'0xffff957447485000': 23, '0xffff9574583f6000': 1, '0xffff95745832a000': 1, '0xffff95744718c000': 1, '0xffff95745c09d000': 1, '0xffff95745c098000': 1, '0xffff957447789000': 1, '0xffff957442385000': 1, '0xffff95745c079000': 1, '0xffff95745c0ca000': 1, '0xffff957458327000': 1, '0xffff95745c121000': 1, '0xffff95745c23c000': 2, '0xffff95745c312000': 1, '0xffff957442a98000': 1, '0xffff95745c1ca000': 2, '0xffff95745c120000': 1, '0xffff95745c247000': 1} ; next page 0xffff957447486000 kind=s conns=0 slot-like=1 own-in-next=[]
+[v10] next page kind=s != a -> skip
+[v11] no 0xF60 slot (pages={'0xffff957458347000': 1, '0xffff95745c09d000': 1, '0xffff957458366000': 1, '0xffff95745832a000': 1, '0xffff95745c079000': 1, '0xffff95745c0ca000': 1, '0xffff95745c23c000': 1, '0xffff957458327000': 1, '0xffff95745c098000': 1, '0xffff95745c1ca000': 1, '0xffff957442385000': 2, '0xffff95745c0f5000': 1, '0xffff95745c121000': 1, '0xffff95745c0f9000': 2, '0xffff95745c312000': 2, '0xffff95745c23f000': 2, '0xffff957442c75000': 3, '0xffff95745833f000': 2, '0xffff95745c2e1000': 3, '0xffff95745c314000': 1, '0xffff95745c23e000': 4, '0xffff95745c19f000': 3, '0xffff957443934000': 2, '0xffff957447762000': 4})
+[v12] no 0xF60 slot (pages={'0xffff957447762000': 25, '0xffff9574583f6000': 1, '0xffff95745c0f9000': 1, '0xffff957458327000': 1, '0xffff95745c09d000': 1, '0xffff95745c2e1000': 1, '0xffff95745c23c000': 1, '0xffff95745c19f000': 2, '0xffff95745c098000': 1, '0xffff957442385000': 1, '0xffff95745c079000': 2, '0xffff95745833f000': 1, '0xffff95745c0f5000': 1, '0xffff957458302000': 1, '0xffff95745c121000': 1, '0xffff95745c312000': 1})
+[v13] no 0xF60 slot (pages={'0xffff95745c312000': 1, '0xffff95745c09d000': 1, '0xffff95745c098000': 1, '0xffff957442385000': 1, '0xffff95745c19f000': 1, '0xffff957447789000': 1, '0xffff95745c079000': 1, '0xffff95745c0ca000': 1, '0xffff957458327000': 1, '0xffff95745c23c000': 1, '0xffff95745c247000': 1, '0xffff95745833f000': 1, '0xffff95745c2e1000': 2, '0xffff95745c121000': 2, '0xffff95745c23e000': 2, '0xffff957442a98000': 2, '0xffff95745c1ca000': 2, '0xffff95745832a000': 3, '0xffff95745c23f000': 3, '0xffff957443997000': 14})
+[v14] sid=71160a6bf4c680f2e100000000000000 t=14@0xffff95745c066f60 w=2 pages={'0xffff95745c066000': 29, '0xffff95745c1ca000': 1, '0xffff95745c2e1000': 1, '0xffff95745c23e000': 1, '0xffff95745832a000': 1, '0xffff95745c079000': 1, '0xffff95745c0ca000': 1, '0xffff957458327000': 1, '0xffff95745c23c000': 1, '0xffff957458347000': 1, '0xffff95745c098000': 1, '0xffff957442385000': 1, '0xffff95745c23f000': 2} ; next page 0xffff95745c067000 kind=b conns=0 slot-like=0 own-in-next=[]
+[v14] next page kind=b != a -> skip
+[v15] no 0xF60 slot (pages={'0xffff957458c15000': 6, '0xffff95745c1ca000': 1, '0xffff95745c23f000': 1, '0xffff95745c27f000': 1, '0xffff95745c23e000': 1, '0xffff957444a28000': 1, '0xffff95745832a000': 1, '0xffff95745c1c3000': 1, '0xffff95745c2e1000': 1, '0xffff95745c23c000': 2, '0xffff95745c1a4000': 1, '0xffff957442385000': 1, '0xffff95745c079000': 1, '0xffff95745c121000': 2, '0xffff95745c23a000': 1, '0xffff95745c312000': 2, '0xffff95745c2d0000': 18})
+[v16] sid=71160a6bf4c680f2e300000000000000 t=18@0xffff95745c3e6f60 w=6 pages={'0xffff95745c3e6000': 24, '0xffff95745c23c000': 1, '0xffff95745c121000': 2, '0xffff95745c312000': 1, '0xffff95745832a000': 2, '0xffff95745c1ca000': 1, '0xffff95745c23f000': 2, '0xffff95745c2e1000': 2, '0xffff95745c23e000': 2, '0xffff957442385000': 2, '0xffff95747709e000': 1, '0xffff95745c079000': 2} ; next page 0xffff95745c3e7000 kind=s conns=0 slot-like=40 own-in-next=[]
+[v16] next page kind=s != a -> skip
+[v17] no 0xF60 slot (pages={'0xffff95745c3aa000': 1, '0xffff95745832a000': 2, '0xffff95745c23e000': 3, '0xffff957442385000': 3, '0xffff95745c079000': 2, '0xffff95745c121000': 2, '0xffff95745c23c000': 3, '0xffff95745c312000': 3, '0xffff95745c1ca000': 3, '0xffff95745c23f000': 3, '0xffff95745c2e1000': 3, '0xffff957443557000': 14})
+[v18] no 0xF60 slot (pages={'0xffff95745c036000': 28, '0xffff95745c23a000': 1, '0xffff95745c363000': 1, '0xffff95745c314000': 1, '0xffff95745c06f000': 1, '0xffff9574583fb000': 1, '0xffff95745c23f000': 3, '0xffff95745c23e000': 4, '0xffff95745c23c000': 2})
+[v19] no 0xF60 slot (pages={'0xffff95745c24e000': 23, '0xffff957458c10000': 1, '0xffff95745c3fc000': 1, '0xffff95744124a000': 2, '0xffff95745c079000': 3, '0xffff957442385000': 3, '0xffff95745c23f000': 3, '0xffff95745c23e000': 3, '0xffff95745c121000': 3})
+[v20] no 0xF60 slot (pages={'0xffff95745c3de000': 17, '0xffff95744124b000': 1, '0xffff95744124a000': 2, '0xffff95745832a000': 2, '0xffff95745c360000': 2, '0xffff95745c23e000': 2, '0xffff957442385000': 2, '0xffff95745c079000': 2, '0xffff957458c10000': 2, '0xffff95745c121000': 2, '0xffff95745c23c000': 3, '0xffff95745c312000': 2, '0xffff95745c363000': 3})
+[v21] no 0xF60 slot (pages={'0xffff95745838e000': 5, '0xffff95745c3f9000': 2, '0xffff95745c23f000': 1, '0xffff95745c23e000': 1, '0xffff957444a28000': 1, '0xffff95744124a000': 3, '0xffff957458c10000': 2, '0xffff95745832a000': 1, '0xffff95745c363000': 2, '0xffff95745c23c000': 1, '0xffff95745c1a4000': 1, '0xffff95745c360000': 3, '0xffff957442385000': 1, '0xffff95745c3fc000': 2, '0xffff95745c079000': 2, '0xffff957458c08000': 1, '0xffff95745c121000': 2, '0xffff95745c312000': 2, '0xffff95745c10f000': 9})
+[v22] no 0xF60 slot (pages={'0xffff95745c10e000': 33, '0xffff95744124a000': 2, '0xffff95745c363000': 3, '0xffff957458c10000': 4})
+[v23] no 0xF60 slot (pages={'0xffff957441248000': 10, '0xffff957458c10000': 1, '0xffff95745c3fc000': 2, '0xffff95745c3f9000': 1, '0xffff95745c363000': 2, '0xffff95745c360000': 2, '0xffff95744124a000': 2, '0xffff95745c380000': 22})
+[v24] no 0xF60 slot (pages={'0xffff957447775000': 19, '0xffff95745c0ac000': 23})
+[v25] sid=71160a6bf4c680f2ec00000000000000 t=13@0xffff957442c21f60 w=1 pages={'0xffff957442c21000': 19, '0xffff957458c32000': 1, '0xffff95745c208000': 22} ; next page 0xffff957442c22000 kind=s conns=0 slot-like=1 own-in-next=[]
+[v25] next page kind=s != a -> skip
+[v26] sid=71160a6bf4c680f2ed00000000000000 t=41@0xffff95745c1cdf60 w=29 pages={'0xffff9574474be000': 20, '0xffff95745c1cd000': 22} ; next page 0xffff95745c1ce000 kind=s conns=0 slot-like=1 own-in-next=[]
+[v26] next page kind=s != a -> skip
+[v27] no 0xF60 slot (pages={'0xffff957444a7e000': 20, '0xffff95745c3a3000': 22})
+[v28] sid=71160a6bf4c680f2ef00000000000000 t=34@0xffff95745c10af60 w=22 pages={'0xffff957442c32000': 20, '0xffff95745c10a000': 22} ; next page 0xffff95745c10b000 kind=s conns=0 slot-like=4 own-in-next=[]
+[v28] next page kind=s != a -> skip
+[v29] no 0xF60 slot (pages={'0xffff95745c107000': 20, '0xffff95745c19b000': 22})
+[v30] sid=71160a6bf4c680f2f100000000000000 t=38@0xffff95744779ef60 w=26 pages={'0xffff95745c0e3000': 20, '0xffff95744779e000': 22} ; next page 0xffff95744779f000 kind=b conns=0 slot-like=0 own-in-next=[]
+[v30] next page kind=b != a -> skip
+[v31] no 0xF60 slot (pages={'0xffff95745c0d6000': 20, '0xffff95745c07e000': 22})
+[v32] no 0xF60 slot (pages={'0xffff957458379000': 20, '0xffff95745c259000': 22})
+[v33] sid=71160a6bf4c680f2f400000000000000 t=15@0xffff95745c3dff60 w=3 pages={'0xffff95745c3df000': 20, '0xffff95745c00e000': 22} ; next page 0xffff95745c3e0000 kind=s conns=0 slot-like=5 own-in-next=[]
+[v33] next page kind=s != a -> skip
+[v34] no 0xF60 slot (pages={'0xffff957458c63000': 20, '0xffff957458378000': 22})
+[v35] no 0xF60 slot (pages={'0xffff95745c00f000': 20, '0xffff957443902000': 22})
+[v36] sid=71160a6bf4c680f2f700000000000000 t=35@0xffff95745c1fcf60 w=23 pages={'0xffff95745c039000': 20, '0xffff95745c1fc000': 22} ; next page 0xffff95745c1fd000 kind=b conns=0 slot-like=0 own-in-next=[]
+[v36] next page kind=b != a -> skip
+[v37] no 0xF60 slot (pages={'0xffff95745c232000': 20, '0xffff95745c19a000': 22})
+[v38] sid=71160a6bf4c680f2f900000000000000 t=37@0xffff95745c1fdf60 w=25 pages={'0xffff95745c1cc000': 20, '0xffff95745c1fd000': 22} ; next page 0xffff95745c1fe000 kind=s conns=0 slot-like=42 own-in-next=[]
+[v38] next page kind=s != a -> skip
+[v39] sid=71160a6bf4c680f2fa00000000000000 t=36@0xffff95744120ef60 w=24 pages={'0xffff95745c12f000': 20, '0xffff95744120e000': 22} ; next page 0xffff95744120f000 kind=c conns=0 slot-like=0 own-in-next=[]
+[v39] next page kind=c != a -> skip
+[v40] no 0xF60 slot (pages={'0xffff95745c27a000': 20, '0xffff95745c29a000': 22})
+[v41] sid=71160a6bf4c680f2fc00000000000000 t=32@0xffff957458c79f60 w=20 pages={'0xffff95744120f000': 20, '0xffff957458c79000': 22} ; next page 0xffff957458c7a000 kind=s conns=0 slot-like=1 own-in-next=[]
+[v41] next page kind=s != a -> skip
+[v42] no 0xF60 slot (pages={'0xffff95745c200000': 20, '0xffff95745c1bd000': 22})
+[v43] no 0xF60 slot (pages={'0xffff95745c0f0000': 20, '0xffff95745c2e7000': 22})
+[v44] no 0xF60 slot (pages={'0xffff95744284e000': 20, '0xffff957442c31000': 22})
+[v45] sid=71160a6bf4c680f20001000000000000 t=39@0xffff95745c389f60 w=27 pages={'0xffff95745c1bc000': 20, '0xffff95745c389000': 22} ; next page 0xffff95745c38a000 kind=c conns=0 slot-like=0 own-in-next=[]
+[v45] next page kind=c != a -> skip
+[v46] sid=71160a6bf4c680f20101000000000000 t=12@0xffff957458c55f60 w=0 pages={'0xffff957458c55000': 20, '0xffff95745c29c000': 22} ; next page 0xffff957458c56000 kind=b conns=0 slot-like=0 own-in-next=[]
+[v46] next page kind=b != a -> skip
+[v47] no 0xF60 slot (pages={'0xffff957458c56000': 20, '0xffff95745c29d000': 22})
+[v48] no 0xF60 slot (pages={'0xffff95745c12e000': 20, '0xffff957458c34000': 22})
+[v49] no 0xF60 slot (pages={'0xffff957443903000': 20, '0xffff95745c0bc000': 22})
+[v50] sid=71160a6bf4c680f20501000000000000 t=33@0xffff957458c35f60 w=21 pages={'0xffff95745c209000': 20, '0xffff957458c35000': 22} ; next page 0xffff957458c36000 kind=b conns=0 slot-like=0 own-in-next=[]
+[v50] next page kind=b != a -> skip
+[v51] sid=71160a6bf4c680f20601000000000000 t=34@0xffff95745c3d7f60 w=22 pages={'0xffff957458c36000': 20, '0xffff95745c3d7000': 22} ; next page 0xffff95745c3d8000 kind=c conns=0 slot-like=0 own-in-next=[]
+[v51] next page kind=c != a -> skip
+[v52] sid=71160a6bf4c680f20701000000000000 t=18@0xffff95745c38af60 w=6 pages={'0xffff95745c38a000': 20, '0xffff957458c5d000': 22} ; next page 0xffff95745c38b000 kind=a conns=1 slot-like=0 own-in-next=[]
+[v52] arm (a) 0/OK (b) 10067/CONN_NOT_BOUND ; t seqid=0x532700 status=0xfa2a0000 datalen=4096 opcnt=1 flags=0x0e gi=0xfffffe0000000008 uid=0xffffffff ; replay seqid=0x532700 -> 11002/? blob=4096 exact=True
+[v52] blob#1 already exposes 1 nfsd4_conn records in the next page:
+       page+0x00 xp=0xffff957458cc4000 nx=0xffff95745c29fa98 pr=0xffff957458c5e418 cb=0xffffffffc0aeae10 cn_session=0xffff95745c29e800 flags=1
+[v52] BIND_CONN_TO_SESSION x128 (128 bound) -> kmalloc-64 fill -> kcore changed in 0 bytes
+[v52] closed the groom sockets -> freed 64 nfsd4_conn -> kcore changed in 0 bytes
+[v52] next page unchanged by 2 perturbations -> disarm, next victim
+[v53] sid=71160a6bf4c680f20801000000000000 t=17@0xffff95745c3d5f60 w=5 pages={'0xffff95745c3d5000': 19, '0xffff957458c78000': 23} ; next page 0xffff95745c3d6000 kind=c conns=0 slot-like=0 own-in-next=[]
+[v53] next page kind=c != a -> skip
+[v54] sid=71160a6bf4c680f20901000000000000 t=14@0xffff957458c37f60 w=2 pages={'0xffff957458c37000': 19, '0xffff957458c7c000': 23} ; next page 0xffff957458c38000 kind=s conns=0 slot-like=4 own-in-next=[]
+[v54] next page kind=s != a -> skip
+[v55] no 0xF60 slot (pages={'0xffff957458c7e000': 19, '0xffff95745c367000': 1, '0xffff95745c3fc000': 1, '0xffff95744124a000': 1, '0xffff957458c1a000': 1, '0xffff95745c363000': 1, '0xffff95745c360000': 2, '0xffff957458c01000': 1, '0xffff957458c10000': 2, '0xffff95745c3f9000': 2, '0xffff957458cd8000': 11})
+[v56] no 0xF60 slot (pages={'0xffff957458c7f000': 31, '0xffff95745c360000': 2, '0xffff95745c3fc000': 2, '0xffff957458c10000': 3, '0xffff95745c3f9000': 2, '0xffff95745c363000': 2})
+[v57] no 0xF60 slot (pages={'0xffff95745c3d6000': 3, '0xffff957458c10000': 2, '0xffff95745c3fc000': 3, '0xffff95745c3f9000': 3, '0xffff95745c363000': 3, '0xffff95745c360000': 2, '0xffff95744124a000': 3, '0xffff957458cdf000': 23})
+[v58] no 0xF60 slot (pages={'0xffff957458cda000': 19, '0xffff957458c08000': 1, '0xffff957458c10000': 2, '0xffff95745c3f9000': 2, '0xffff95745c3fc000': 2, '0xffff95744124a000': 2, '0xffff95745c363000': 3, '0xffff95745c360000': 3, '0xffff957458cb7000': 8})
+[v59] sid=71160a6bf4c680f20e01000000000000 t=12@0xffff957458c7df60 w=0 pages={'0xffff957458c7d000': 34, '0xffff95745c363000': 4, '0xffff95745c360000': 4} ; next page 0xffff957458c7e000 kind=s conns=0 slot-like=19 own-in-next=[]
+[v59] next page kind=s != a -> skip
+[live] no perturbable victim in 60 sessions (groom=64)
+[54.0s]

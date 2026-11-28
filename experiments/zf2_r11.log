@@ -1,0 +1,748 @@
+[*] zf2_nyx: open claim=base ; uid_base=4242 ; conn_limit=220 ; sock_budget=96
+[P0] RECLAIM_COMPLETE -> 0/OK
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 10013/? (NFS4ERR_GRACE) -> retry in 2s
+[P0] OPEN sanity -> 0/OK (grace over after 90.1s)
+     [PASS] P0 bootstrap (export + OPEN sanity)        ok
+[p00] sid=1ad60a6bd1da5ad33300 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x7aa4 t=90.4s
+   [w] arm w=0 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0x8a0 ; J=18 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 18, group_infos seen 0, ours 0)
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xde0 ; J=4 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 4, group_infos seen 0, ours 0)
+   [w] arm w=3 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xd20 ; J=6 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 0, ours 0)
+   [w] arm w=4 -> armed slot 14 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=14 off~0xcc0 ; J=7 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 7, group_infos seen 0, ours 0)
+   [w] arm w=5 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 first store 10063/SEQ_MISORDERED -> writer unusable
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p01] sid=1ad60a6bd1da5ad36400 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xf770 t=90.6s
+   [w] arm w=0 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=0 (seq 4) -> 0/OK
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p02] sid=1ad60a6bd1da5ad39500 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x1743c t=91.0s
+   [w] arm w=0 -> armed slot 5 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=5 off~0x2a0 ; J=34 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 34, group_infos seen 0, ours 0)
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 -> armed slot 11 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=11 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p03] sid=1ad60a6bd1da5ad3c600 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x1f108 t=91.7s
+   [w] arm w=0 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 22 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=22 off~0xa80 ; J=13 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 13, group_infos seen 0, ours 0)
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 -> armed slot 24 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=24 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 first store 10063/SEQ_MISORDERED -> writer unusable
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p04] sid=1ad60a6bd1da5ad3f700 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x26dd4 t=92.9s
+   [w] arm w=0 -> armed slot 10 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=10 off~0xae0 ; J=12 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 12, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 8 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=8 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 -> armed slot 0 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=0 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p05] sid=1ad60a6bd1da5ad32801 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x2eaa0 t=93.5s
+   [w] arm w=0 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=0 (seq 4) -> 0/OK
+   [w] arm w=1 -> armed slot 21 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=21 off~0x900 ; J=17 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 17, group_infos seen 0, ours 0)
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=5 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xe40 ; J=3 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 0, ours 0)
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 -> armed slot 16 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=16 off~0xd80 ; J=5 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p06] sid=1ad60a6bd1da5ad35901 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x3676c t=93.8s
+   [w] arm w=0 -> armed slot 22 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=22 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 8 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=8 off~0x7e0 ; J=20 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 20, group_infos seen 0, ours 0)
+   [w] arm w=2 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0xba0 ; J=10 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 10, group_infos seen 0, ours 0)
+   [w] arm w=3 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xd80 ; J=5 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 0, ours 0)
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 -> armed slot 10 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=10 off~0xd20 ; J=6 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 0, ours 0)
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 -> armed slot 16 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=16 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p07] sid=1ad60a6bd1da5ad38a01 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x3e438 t=94.1s
+   [w] arm w=0 -> armed slot 34 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=34 off~0xe40 ; J=3 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xba0 ; J=10 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 10, group_infos seen 0, ours 0)
+   [w] arm w=2 -> armed slot 33 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=33 off~0x7e0 ; J=20 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 20, group_infos seen 0, ours 0)
+   [w] arm w=3 -> armed slot 22 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=22 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=4 -> armed slot 6 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=6 off~0xea0 ; J=2 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   [w] arm w=5 -> armed slot 4 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=4 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=6 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p08] sid=1ad60a6bd1da5ad3bb01 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x46104 t=94.4s
+   [w] arm w=0 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0x1e0 ; J=36 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 36, group_infos seen 0, ours 0)
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 -> armed slot 24 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=24 off~0xe40 ; J=3 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 0, ours 0)
+   [w] arm w=5 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xd80 ; J=5 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 0, ours 0)
+   [w] arm w=6 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p09] sid=1ad60a6bd1da5ad3ec01 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x4ddd0 t=94.7s
+   [w] arm w=0 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0x1e0 ; J=36 ; gis 8 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 36, group_infos seen 8, ours 0)
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 -> armed slot 31 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=31 off~0xc00 ; J=9 ; gis 17 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 9, group_infos seen 17, ours 0)
+   [w] arm w=3 -> armed slot 34 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=34 off~0xea0 ; J=2 ; gis 13 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 13, ours 0)
+   [w] arm w=4 -> armed slot 24 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=24 off~0xe40 ; J=3 ; gis 2 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 2, ours 0)
+   [w] arm w=5 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xd80 ; J=5 ; gis 23 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 23, ours 0)
+   [w] arm w=6 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xc60 ; J=8 ; gis 49 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 49, ours 0)
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p10] sid=1ad60a6bd1da5ad31d02 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x55a9c t=95.0s
+   [w] arm w=0 -> armed slot 24 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=24 off~0xde0 ; J=4 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 4, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 5 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=5 off~0x7e0 ; J=20 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 20, group_infos seen 0, ours 0)
+   [w] arm w=2 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xcc0 ; J=7 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 7, group_infos seen 0, ours 0)
+   [w] arm w=3 -> armed slot 10 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=10 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=4 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0xea0 ; J=2 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   [w] arm w=5 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 -> armed slot 27 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=27 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p11] sid=1ad60a6bd1da5ad34e02 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x5d768 t=95.3s
+   [w] arm w=0 -> armed slot 19 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=19 off~0x960 ; J=16 ; gis 38 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 16, group_infos seen 38, ours 0)
+   [w] arm w=1 -> armed slot 3 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=3 off~0xd20 ; J=6 ; gis 51 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 51, ours 0)
+   [w] arm w=2 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 50 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 50, ours 0)
+   [w] arm w=3 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 -> armed slot 4 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=4 off~0xf60 ; J=0 ; gis 4 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 4, ours 0)
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p12] sid=1ad60a6bd1da5ad37f02 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x65434 t=95.6s
+   [w] arm w=0 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xd80 ; J=5 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 29 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=29 off~0x3c0 ; J=31 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 31, group_infos seen 0, ours 0)
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 -> armed slot 4 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=4 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=6 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0x900 ; J=17 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 17, group_infos seen 0, ours 0)
+   [w] arm w=7 -> armed slot 8 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=8 off~0xae0 ; J=12 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 12, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p13] sid=1ad60a6bd1da5ad3b002 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x6d100 t=95.9s
+   [w] arm w=0 -> armed slot 31 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=31 off~0x300 ; J=33 ; gis 13 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 33, group_infos seen 13, ours 0)
+   [w] arm w=1 -> armed slot 21 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=21 off~0xd20 ; J=6 ; gis 2 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 2, ours 0)
+   [w] arm w=2 -> armed slot 23 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=23 off~0x5a0 ; J=26 ; gis 22 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 26, group_infos seen 22, ours 0)
+   [w] arm w=3 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0xc60 ; J=8 ; gis 48 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 48, ours 0)
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 -> armed slot 30 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=30 off~0xd80 ; J=5 ; gis 39 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 39, ours 0)
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xf00 ; J=1 ; gis 37 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 37, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p14] sid=1ad60a6bd1da5ad3e102 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x74dcc t=96.2s
+   [w] arm w=0 -> armed slot 19 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=19 off~0x4e0 ; J=28 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 28, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 2 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=2 off~0x6c0 ; J=23 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 23, group_infos seen 0, ours 0)
+   [w] arm w=2 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=3 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0xea0 ; J=2 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   [w] arm w=4 -> armed slot 13 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=13 off~0x8a0 ; J=18 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 18, group_infos seen 0, ours 0)
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 -> armed slot 11 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=11 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p15] sid=1ad60a6bd1da5ad31203 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x7ca98 t=96.5s
+   [w] arm w=0 -> armed slot 19 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=19 off~0x4e0 ; J=28 ; gis 20 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 28, group_infos seen 20, ours 0)
+   [w] arm w=1 -> armed slot 2 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=2 off~0x6c0 ; J=23 ; gis 28 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 23, group_infos seen 28, ours 0)
+   [w] arm w=2 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=3 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0xea0 ; J=2 ; gis 16 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 16, ours 0)
+   [w] arm w=4 -> armed slot 13 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=13 off~0x8a0 ; J=18 ; gis 34 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 18, group_infos seen 34, ours 0)
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 -> armed slot 11 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=11 off~0xf00 ; J=1 ; gis 25 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 25, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p16] sid=1ad60a6bd1da5ad34303 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x84764 t=96.7s
+   [w] arm w=0 -> armed slot 2 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=2 off~0xd20 ; J=6 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 0 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=0 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=2 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 -> armed slot 3 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=3 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 -> armed slot 6 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=6 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p17] sid=1ad60a6bd1da5ad37403 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x8c430 t=97.0s
+   [w] arm w=0 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 first store 10063/SEQ_MISORDERED -> writer unusable
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p18] sid=1ad60a6bd1da5ad3a503 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x940fc t=97.4s
+   [w] arm w=0 -> armed slot 22 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=22 off~0x3c0 ; J=31 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 31, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 10 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=10 off~0x8a0 ; J=18 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 18, group_infos seen 0, ours 0)
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 -> armed slot 8 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=8 off~0xd20 ; J=6 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 0, ours 0)
+   [w] arm w=5 -> armed slot 15 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=15 off~0xcc0 ; J=7 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 7, group_infos seen 0, ours 0)
+   [w] arm w=6 -> armed slot 13 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=13 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p19] sid=1ad60a6bd1da5ad3d603 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x9bdc8 t=97.7s
+   [w] arm w=0 -> armed slot 4 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=4 off~0x600 ; J=25 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 25, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 11 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=11 off~0xae0 ; J=12 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 12, group_infos seen 0, ours 0)
+   [w] arm w=2 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=3 -> armed slot 24 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=24 off~0xea0 ; J=2 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   [w] arm w=4 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=7 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p20] sid=1ad60a6bd1da5ad30704 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xa3a94 t=98.0s
+   [w] arm w=0 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=0 (seq 4) -> 0/OK
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p21] sid=1ad60a6bd1da5ad33804 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xab760 t=98.4s
+   [w] arm w=0 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=0 (seq 4) -> 0/OK
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p22] sid=1ad60a6bd1da5ad36904 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xb342c t=98.7s
+   [w] arm w=0 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=0 (seq 4) -> 0/OK
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 -> armed slot 2 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=2 off~0xf60 ; J=0 ; gis 31 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 31, ours 0)
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p23] sid=1ad60a6bd1da5ad39a04 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xbb0f8 t=99.1s
+   [w] arm w=0 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=0 (seq 4) -> 0/OK
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 -> armed slot 6 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=6 off~0xea0 ; J=2 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   [w] arm w=5 -> armed slot 4 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=4 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=6 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p24] sid=1ad60a6bd1da5ad3cb04 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xc2dc4 t=99.4s
+   [w] arm w=0 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=0 (seq 4) -> 0/OK
+   [w] arm w=1 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 -> armed slot 8 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=8 off~0xea0 ; J=2 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   [w] arm w=7 first store 10063/SEQ_MISORDERED -> writer unusable
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p25] sid=1ad60a6bd1da5ad3fc04 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xcaa90 t=99.6s
+   [w] arm w=0 -> armed slot 4 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=4 off~0x600 ; J=25 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 25, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 11 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=11 off~0xae0 ; J=12 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 12, group_infos seen 0, ours 0)
+   [w] arm w=2 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=3 -> armed slot 24 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=24 off~0xea0 ; J=2 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   [w] arm w=4 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=7 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p26] sid=1ad60a6bd1da5ad32d05 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xd275c t=99.9s
+   [w] arm w=0 -> armed slot 31 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=31 off~0x300 ; J=33 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 33, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 21 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=21 off~0xd20 ; J=6 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 0, ours 0)
+   [w] arm w=2 -> armed slot 23 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=23 off~0x5a0 ; J=26 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 26, group_infos seen 0, ours 0)
+   [w] arm w=3 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 -> armed slot 30 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=30 off~0xd80 ; J=5 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 0, ours 0)
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 -> armed slot 26 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=26 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p27] sid=1ad60a6bd1da5ad35e05 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xda428 t=100.2s
+   [w] arm w=0 -> armed slot 29 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=29 off~0xea0 ; J=2 ; gis 58 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 58, ours 0)
+   [w] arm w=1 -> armed slot 10 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=10 off~0x300 ; J=33 ; gis 8 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 33, group_infos seen 8, ours 0)
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 -> armed slot 32 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=32 off~0xc00 ; J=9 ; gis 17 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 9, group_infos seen 17, ours 0)
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0xe40 ; J=3 ; gis 2 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 3, group_infos seen 2, ours 0)
+   [w] arm w=6 -> armed slot 27 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=27 off~0xd80 ; J=5 ; gis 22 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 22, ours 0)
+   [w] arm w=7 -> armed slot 13 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=13 off~0xd80 ; J=5 ; gis 49 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 49, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p28] sid=1ad60a6bd1da5ad38f05 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xe20f4 t=100.5s
+   [w] arm w=0 -> armed slot 6 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=6 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xea0 ; J=2 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 0, ours 0)
+   [w] arm w=6 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=7 first store 10063/SEQ_MISORDERED -> writer unusable
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p29] sid=1ad60a6bd1da5ad3c005 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xe9dc0 t=100.7s
+   [w] arm w=0 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xd80 ; J=5 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 5, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 29 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=29 off~0x3c0 ; J=31 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 31, group_infos seen 0, ours 0)
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 -> armed slot 4 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=4 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=6 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0x900 ; J=17 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 17, group_infos seen 0, ours 0)
+   [w] arm w=7 -> armed slot 8 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=8 off~0xae0 ; J=12 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 12, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p30] sid=1ad60a6bd1da5ad3f105 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xf1a8c t=101.1s
+   [w] arm w=0 -> armed slot 28 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=28 off~0x180 ; J=37 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 37, group_infos seen 0, ours 0)
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 -> armed slot 0 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=0 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=3 -> armed slot 34 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=34 off~0xc00 ; J=9 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 9, group_infos seen 0, ours 0)
+   [w] arm w=4 -> armed slot 3 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=3 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=5 -> armed slot 24 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=24 off~0x900 ; J=17 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 17, group_infos seen 0, ours 0)
+   [w] arm w=6 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xae0 ; J=12 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 12, group_infos seen 0, ours 0)
+   [w] arm w=7 first store 10063/SEQ_MISORDERED -> writer unusable
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p31] sid=1ad60a6bd1da5ad32206 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0xf9758 t=101.9s
+   [w] arm w=0 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=0 (seq 4) -> 0/OK
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 -> armed slot 6 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=6 off~0x7e0 ; J=20 ; gis 25 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 20, group_infos seen 25, ours 0)
+   [w] arm w=3 -> armed slot 13 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=13 off~0xcc0 ; J=7 ; gis 44 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 7, group_infos seen 44, ours 0)
+   [w] arm w=4 -> armed slot 11 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=11 off~0xf00 ; J=1 ; gis 60 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 60, ours 0)
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p32] sid=1ad60a6bd1da5ad35306 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x101424 t=103.3s
+   [w] arm w=0 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0x8a0 ; J=18 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 18, group_infos seen 0, ours 0)
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xd20 ; J=6 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 0, ours 0)
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xf00 ; J=1 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 0, ours 0)
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 first store 10063/SEQ_MISORDERED -> writer unusable
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p33] sid=1ad60a6bd1da5ad38406 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x1090f0 t=103.6s
+   [w] arm w=0 -> armed slot 24 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=24 off~0xde0 ; J=4 ; gis 55 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 4, group_infos seen 55, ours 0)
+   [w] arm w=1 -> armed slot 5 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=5 off~0x7e0 ; J=20 ; gis 25 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 20, group_infos seen 25, ours 0)
+   [w] arm w=2 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xcc0 ; J=7 ; gis 44 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 7, group_infos seen 44, ours 0)
+   [w] arm w=3 -> armed slot 10 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=10 off~0xf00 ; J=1 ; gis 59 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 59, ours 0)
+   [w] arm w=4 -> armed slot 25 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=25 off~0xea0 ; J=2 ; gis 40 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 40, ours 0)
+   [w] arm w=5 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 -> armed slot 27 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=27 off~0xf00 ; J=1 ; gis 37 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 37, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p34] sid=1ad60a6bd1da5ad3b506 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x110dbc t=103.9s
+   [w] arm w=0 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=0 (seq 4) -> 0/OK
+   [w] arm w=1 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 first store 10063/SEQ_MISORDERED -> writer unusable
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p35] sid=1ad60a6bd1da5ad3e606 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x118a88 t=104.2s
+   [w] arm w=0 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0x6c0 ; J=23 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 23, group_infos seen 0, ours 0)
+   [w] arm w=1 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p36] sid=1ad60a6bd1da5ad31707 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x120754 t=104.3s
+   [w] arm w=0 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=0 (seq 4) -> 0/OK
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p37] sid=1ad60a6bd1da5ad34807 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x128420 t=104.6s
+   [w] arm w=0 -> armed slot 2 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=2 off~0xd20 ; J=6 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 0, ours 0)
+   [w] arm w=1 -> armed slot 0 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=0 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=2 first store 10063/SEQ_MISORDERED -> writer unusable
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 -> armed slot 3 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=3 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 -> armed slot 6 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=6 off~0xf60 ; J=0 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 0, ours 0)
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p38] sid=1ad60a6bd1da5ad37907 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x1300ec t=105.0s
+   [w] arm w=0 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0x1e0 ; J=36 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 36, group_infos seen 0, ours 0)
+   [w] arm w=1 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=1 (seq 4) -> 0/OK
+   [w] arm w=2 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=2 (seq 4) -> 0/OK
+   [w] arm w=3 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=3 (seq 4) -> 0/OK
+   [w] arm w=4 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=4 (seq 4) -> 0/OK
+   [w] arm w=5 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=5 (seq 4) -> 0/OK
+   [w] arm w=6 -> armed slot 12 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=12 off~0xc60 ; J=8 ; gis 0 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 8, group_infos seen 0, ours 0)
+   [w] arm w=7 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=7 (seq 4) -> 0/OK
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[p39] sid=1ad60a6bd1da5ad3aa07 pre-spray 48 sessions / 2016 group_infos ; victim gid_base=0x137db8 t=105.3s
+   [w] arm w=0 -> armed slot 9 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=9 off~0x540 ; J=27 ; gis 22 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 27, group_infos seen 22, ours 0)
+   [w] arm w=1 -> armed slot 27 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=27 off~0x840 ; J=19 ; gis 32 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 19, group_infos seen 32, ours 0)
+   [w] arm w=2 -> armed slot 7 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=7 off~0xd20 ; J=6 ; gis 11 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 6, group_infos seen 11, ours 0)
+   [w] arm w=3 -> armed slot 32 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=32 off~0xea0 ; J=2 ; gis 57 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 2, group_infos seen 57, ours 0)
+   [w] arm w=4 -> armed slot 13 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=13 off~0xf00 ; J=1 ; gis 8 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 1, group_infos seen 8, ours 0)
+   [w] arm w=5 -> armed slot 1 (st 0/OK/10067/CONN_NOT_BOUND q=0x532700, 4096 bytes)
+   [w] t=1 off~0xf60 ; J=0 ; gis 30 (ours 0) ; 0 votes ; no (slot cr_group_info, group_info offset) vote (visible slots 0, group_infos seen 30, ours 0)
+   [w] arm w=6 q=0x532700 -> no slot of this session answers 11002+4096 (successor is foreign)
+   [v] disarm via w=6 (seq 4) -> 0/OK
+   [w] arm w=7 first store 10063/SEQ_MISORDERED -> writer unusable
+   no usable window: no window met the arm-only anchor gate in 8 writers
+[!] 40 victims with no group_info in any window: the page adjacency phase is per-boot -> reset and retry
+     [FAIL] page hunt: usable watched page             FAIL ; no victim gave a triple
+[*] run -> rc=7 ok=False secs=105.3 rpc={'connect': 1, 'rpc': 93380} gates=1/2

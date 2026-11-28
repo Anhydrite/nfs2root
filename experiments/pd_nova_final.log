@@ -1,0 +1,18 @@
+=== WARM ===
+[P0] up 0s rpc=6 carrier=0de60a6b2e16de82
+[warm] 100 42-slot sessions (4200 slots, 58800 GIs) 0.3s rpc=4300
+[warm] slabinfo {"kmalloc-128": {"active": 1120, "free": 0, "objsize": 128, "pages_per_slab": 1, "per_slab": 32, "slabs": 35, "total": 1120}, "kmalloc-192": {"active": 1596, "free": 0, "objsize": 192, "pages_per_slab": 1, "per_slab": 21, "slabs": 76, "total": 1596}, "kmalloc-64": {"active": 7936, "free": 0, "objsize": 64, "pages_per_slab": 1, "per_slab": 64, "slabs": 124, "total": 7936}, "kmalloc-96": {"active": 5124, "free": 0, "objsize": 96, "pages_per_slab": 1, "per_slab": 42, "slabs": 122, "total": 5124}}
+=== GEOM (phase check) ===
+[geom 00] phase=27+15    gi_conc=27 gi_npage=2 deltas=1,104114     adj_any=True  adj3=True  anchor=True  slabfree=[0xffff9687c1b3f000,0xffff9687db1f0000] gi=0xffff9687db1f1000 kinds={'0xffff9687c1b3f000': ('slot', 0, 0), '0xffff9687db1f0000': ('gi', 27, 4)} {}
+[geom 01] phase=27+15    gi_conc=22 gi_npage=2 deltas=-203,2       adj_any=False adj3=False anchor=True  slabfree=[0xffff9687c1801000,0xffff9687c18ce000] gi=0xffff9687c1803000 kinds={'0xffff9687c1801000': ('other', 0, 0), '0xffff9687c18ce000': ('c64free', 0, 0)} {}
+[geom 02] phase=27+15    gi_conc=25 gi_npage=2 deltas=1,2          adj_any=True  adj3=False anchor=False slabfree=[0xffff9687db258000,0xffff9687db259000] gi=0xffff9687db25a000 kinds={'0xffff9687db258000': ('slot', 0, 0), '0xffff9687db259000': ('gi', 25, 2)} {}
+[geom 03] phase=27+15    gi_conc=30 gi_npage=2 deltas=-2,2         adj_any=True  adj3=False anchor=True  slabfree=[0xffff9687db28f000,0xffff9687db293000] gi=0xffff9687db291000 kinds={'0xffff9687db28f000': ('c64free', 0, 0), '0xffff9687db293000': ('gi', 12, 1)} {}
+[geom 04] phase=27+15    gi_conc=35 gi_npage=2 deltas=1,2          adj_any=True  adj3=True  anchor=False slabfree=[0xffff9687db2e6000,0xffff9687db2e7000] gi=0xffff9687db2e8000 kinds={'0xffff9687db2e6000': ('slot', 0, 0), '0xffff9687db2e7000': ('gi', 35, 6)} {}
+[geom 05] phase=27+15    gi_conc=40 gi_npage=2 deltas=-2,2         adj_any=True  adj3=False anchor=True  slabfree=[0xffff9687db335000,0xffff9687db339000] gi=0xffff9687db337000 kinds={'0xffff9687db335000': ('c64free', 0, 0), '0xffff9687db339000': ('gi', 2, 1)} {}
+[geom 06] phase=27+15    gi_conc=42 gi_npage=1 deltas=1,2          adj_any=True  adj3=True  anchor=True  slabfree=[0xffff9687db396000,0xffff9687db397000] gi=0xffff9687db398000 kinds={'0xffff9687db396000': ('c64free', 0, 0), '0xffff9687db397000': ('gi', 42, 10)} {}
+[geom 07] phase=27+15    gi_conc=42 gi_npage=1 deltas=-2,2         adj_any=False adj3=False anchor=False slabfree=[0xffff9687db3f1000,0xffff9687db3f5000] gi=0xffff9687db3f3000 kinds={'0xffff9687db3f1000': ('conn', 0, 0), '0xffff9687db3f5000': ('zero', 0, 0)} {}
+[geom pre=48 nexh=0 nslots=42] n=8  delta=+1(slot page -> own GI page):  50.0% [21.5, 78.5] ; adj_any  75.0% [40.9, 92.9] ; adj3  37.5% [13.7, 69.4] ; anchor  62.5% [30.6, 86.3] ; gi_conc>=42  25.0% [ 7.1, 59.1]
+=== Q1 n=80 ===
+[q1 pre=48 nexh=0] 75 victims 42.2s rpc=158025 last=0.43s scan=28.0s
+[q1 pre=48 nexh=0] 80 victims 44.6s rpc=168560 last=0.47s scan=29.5s
+[q1 pre=48 nexh=0 nslots=42] n=80 anchors=54( 67.5% [56.6, 76.8]) run3=16( 20.0% [12.7, 30.0]) joint=8( 10.0% [ 5.2, 18.5]) WIDE: run3=43( 53.8% [42.9, 64.3]) vote2=45 joint=36( 45.0% [34.6, 55.9]) rpc=168560 45s

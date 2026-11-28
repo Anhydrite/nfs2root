@@ -1,0 +1,55 @@
+WAIT| server not ready yet: OPEN does not work: 10013
+GT| kmalloc-256: 51 slab pages (span 4096)
+WAIT| uptime=12 OPEN st=10013 (seqid 5)
+WAIT| uptime=17 OPEN st=10013 (seqid 6)
+WAIT| uptime=22 OPEN st=10013 (seqid 7)
+WAIT| uptime=27 OPEN st=10013 (seqid 8)
+WAIT| uptime=32 OPEN st=10013 (seqid 9)
+WAIT| uptime=37 OPEN st=10013 (seqid 10)
+WAIT| uptime=42 OPEN st=10013 (seqid 11)
+WAIT| uptime=47 OPEN st=10013 (seqid 12)
+WAIT| uptime=52 OPEN st=10013 (seqid 13)
+WAIT| uptime=57 OPEN st=10013 (seqid 14)
+WAIT| uptime=62 OPEN st=10013 (seqid 15)
+WAIT| uptime=67 OPEN st=10013 (seqid 16)
+WAIT| uptime=72 OPEN st=10013 (seqid 17)
+WAIT| uptime=77 OPEN st=10013 (seqid 18)
+WAIT| uptime=82 OPEN st=10013 (seqid 19)
+WAIT| uptime=87 OPEN st=10013 (seqid 20)
+WAIT| uptime=92 OPEN st=10013 (seqid 21)
+WAIT| uptime=97 OPEN st=10013 (seqid 22)
+WAIT| uptime=102 OPEN st=0 (seqid 23)
+READY| spray session 27130a6b5323b8840200000000000000 on the pre-warmed spray xprt (4 slots, seqid 1)
+K1| donor session 27130a6b5323b8840300000000000000 slots=84 primed=84 fail=0
+K1| donor session 27130a6b5323b8840400000000000000 slots=84 primed=84 fail=0
+K1| candidate page 0xffff9d0482a30000: 59/64 live 14-gid group_infos
+K1| candidate page 0xffff9d0484117000: 58/64 live 14-gid group_infos
+K1| candidate page 0xffff9d0484ae7000: 17/64 live 14-gid group_infos
+K1| candidate page 0xffff9d04b6a50000: 12/64 live 14-gid group_infos
+K1| candidate page 0xffff9d048349c000: 10/64 live 14-gid group_infos
+K1| [!] best page is NOT full (59/64)
+K1| donor page 0xffff9d0482a30000 target 0xffff9d0482a30c80
+K1F| vehicle 27130a6b5323b8840500000000000000 slots=84 primed=84 (0-gid creds: kmalloc-8 group_info, so no kmalloc-64 noise) fail=0
+GT| kmalloc-1k: 123 slab pages (span 8192)
+K1F| ground truth: session @ 0xffff9d0484130c00, 84 slots in 3 pages, seqids=[1]
+K1F| 62 usable (source -> destination) pairs: source slot + 0x60 is another live slot of the same session
+K1F| forge src slot[49]@0xffff9d0484b09000 (seqid 2) -> dest slot[51]@0xffff9d0484b09060 cr_principal=0xffff9d0482a30c80 st=0 verify=OK
+K1F| safe_check: all 84 slot creds destroy-safe
+GT| kmalloc-1k: 123 slab pages (span 8192)
+K1| vehicle session 0xffff9d0484130c00 ; se_conns.next=0xffff9d0482a30400 -> conn 0xffff9d0482a30400
+K1-pre| cpu: c->slab=0xffff9d0482a30000(0xffffe0bb400a8c00) c->freelist=0xffff9d0482a303c0 tid=0xf69a | page: inuse=64/64 frozen=1 freelist=0 next=0xffff9d0482e53000 | c->partial(2)=0xffff9d0482e53000 0xffff9d04838f0000 pos=None
+K1-pre| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+K1-pre|   0xffff9d0482a30c80: 010000000e000000ca060000cb060000
+K1| DESTROY st=0 target changed bytes [32, 33, 34, 35, 36, 37, 38, 39]
+K1| kmalloc-64 chunks freed by this one DESTROY: 4 -> 0xffff9d0482a303c0 0xffff9d0482a30400 0xffff9d0482a30c80 0xffff9d04b6a50f40
+K1| target in batch: True ; vehicle conn in batch: True
+DER| 0xffff9d0482a30c80 -> 0xffff9d0482a30400 stored=0xb1cba63213daa1a6 => s->random=0xee3898b495e45a59
+K1| target page inuse=64 freelist=0
+K1-postfree| cpu: c->slab=0xffff9d0482a30000(0xffffe0bb400a8c00) c->freelist=0xffff9d0482a30c80 tid=0xf69e | page: inuse=64/64 frozen=1 freelist=0 next=0xffff9d0482e53000 | c->partial(2)=0xffff9d0482e53000 0xffff9d04838f0000 pos=None
+K1-postfree| cache params: size=64 object_size=64 fp_off=32 cpu_partial=30 min_partial=5
+K1-postfree| page freelist chain: 
+K1-postfree| c->freelist: 6 objects
+K1-postfree|   0xffff9d0482a30c80: 010000000e000000ca060000cb060000
+K1| allocation order: [(0, 0, 'target'), (1, 0, 'conn'), (2, 0, '-'), (3, 0, '-'), (4, 0, '-'), (5, 0, '-'), (6, 0, '-'), (7, 0, '-')]
+[*] conn1 done in 91.1s -> /home/lab/nfs2root/experiments/recl_slab-conn1-2.json
+TRIAL_END| conn1

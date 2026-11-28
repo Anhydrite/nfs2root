@@ -1,0 +1,76 @@
+{
+ "mode": "free",
+ "S": "8df8096b35de1aef0400000000000000",
+ "D": "8df8096b35de1aef0500000000000000",
+ "j0": 18,
+ "corrupted": 10,
+ "blob_len": 4096,
+ "targets": [
+  29,
+  30
+ ],
+ "forged": [
+  [
+   "0x1d",
+   "0xffff88c443c62c80"
+  ],
+  [
+   "0x1e",
+   "0xffff88c443c623c0"
+  ]
+ ],
+ "g_first": "0xffff88c443c62c80",
+ "g_last": "0xffff88c443c623c0",
+ "gi_prev": "0xffff88c4447e7f80",
+ "pre": {
+  "0xffff88c443c62c80": "010000000e0000009a1c00009b1c00009c1c00009d1c00009e1c00009f1c0000a01c0000a11c0000a21c0000a31c0000a41c0000a51c0000a61c0000a71c0000",
+  "0xffff88c443c623c0": "010000000e0000002a1c00002b1c00002c1c00002d1c00002e1c00002f1c0000301c0000311c0000321c0000331c0000341c0000351c0000361c0000371c0000"
+ },
+ "post": {
+  "0xffff88c443c62c80": "010000000e0000009a1c00009b1c00009c1c00009d1c00009e1c00009f1c0000ae7438da15d54c7aa21c0000a31c0000a41c0000a51c0000a61c0000a71c0000",
+  "0xffff88c443c623c0": "010000000e0000002a1c00002b1c00002c1c00002d1c00002e1c00002f1c0000ee7338da15d5433a321c0000331c0000341c0000351c0000361c0000371c0000"
+ },
+ "se_ref": 0,
+ "se_flags": 0,
+ "destroy_reply": "(0, [(53, 0, 20), (44, 0, 64)])",
+ "d_freed": true,
+ "random": "0x259f9b925d76a091",
+ "next": [
+  "0xffff88c443c62c80",
+  "0xffff88c443c62bc0"
+ ],
+ "caches": [
+  {
+   "k": 6,
+   "addr": "0xffff88c441042b00",
+   "size": 64,
+   "freelist_off": 1,
+   "name": "!",
+   "name_off": 168,
+   "random_at": [
+    "0xb8"
+   ]
+  },
+  {
+   "k": 20,
+   "addr": "0xffff88c441043200",
+   "size": 64,
+   "freelist_off": 1,
+   "name": "!",
+   "name_off": 168,
+   "random_at": []
+  },
+  {
+   "k": 34,
+   "addr": "0xffff88c44104c100",
+   "size": 64,
+   "freelist_off": 1,
+   "name": "!",
+   "name_off": 168,
+   "random_at": []
+  }
+ ],
+ "g_still_referenced_by": [
+  15
+ ]
+}

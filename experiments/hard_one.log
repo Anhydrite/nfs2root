@@ -1,0 +1,28 @@
+# hard_inst2.py mode=one n=6 2026-11-28 11:06:22
+[P0] physmap segment 0xffff965940100000-0xffff9659fffdd000 (2 GiB), scan default 0x40000000
+[P0] carrier=0eb20a6bed45f868 opensid=0eb20a6bed45f868 export fh=36 bytes
+[one 00] sid=0eb20a6bed45f868 slots=100 primed=100 pages=8 pairs=30
+[one 00] w= 5 t= 4 off=0x0c00 store=0/OK -> status=NO datalen=ok opcnt=ok flags=ok cred=ok | seqid=0x0 status=0xfa400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xfffffe0000000008 flav=0
+      disarm -> seqid=0x0 status=0x00400000 datalen=0 opcnt=0 flags=0x00 uid=0xfffffffe gid=0xfffffffe gi=0x0 flav=6
+[one 01] w= 8 t= 7 off=0x0e40 store=0/OK -> status=NO datalen=ok opcnt=ok flags=ok cred=ok | seqid=0x0 status=0xfa400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xfffffe0000000008 flav=0
+      disarm -> seqid=0x0 status=0x00400000 datalen=0 opcnt=0 flags=0x00 uid=0xfffffffe gid=0xfffffffe gi=0x0 flav=6
+[one 02] w= 9 t= 0 off=0x0900 store=0/OK -> status=NO datalen=ok opcnt=ok flags=ok cred=ok | seqid=0x0 status=0xfa400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xfffffe0000000008 flav=0
+      disarm -> seqid=0x0 status=0x00400000 datalen=0 opcnt=0 flags=0x00 uid=0xfffffffe gid=0xfffffffe gi=0x0 flav=6
+[one 03] w=11 t=38 off=0x0a80 store=0/OK -> status=NO datalen=ok opcnt=ok flags=ok cred=ok | seqid=0x0 status=0xfa400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xfffffe0000000008 flav=0
+      disarm -> seqid=0x0 status=0x00400000 datalen=0 opcnt=0 flags=0x00 uid=0xfffffffe gid=0xfffffffe gi=0x0 flav=6
+[one 04] w=12 t=39 off=0x0120 store=0/OK -> status=NO datalen=ok opcnt=ok flags=ok cred=ok | seqid=0x0 status=0xfa400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xfffffe0000000008 flav=0
+      disarm -> seqid=0x0 status=0x00400000 datalen=0 opcnt=0 flags=0x00 uid=0xfffffffe gid=0xfffffffe gi=0x0 flav=6
+[one 05] w=14 t=29 off=0x0f60 store=0/OK -> status=NO datalen=ok opcnt=ok flags=ok cred=ok | seqid=0x0 status=0xfa400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xfffffe0000000008 flav=0
+      disarm -> seqid=0x0 status=0x00400000 datalen=0 opcnt=0 flags=0x00 uid=0xfffffffe gid=0xfffffffe gi=0x0 flav=6
+[ctrl 0] t_off=0x0ea0 stores=0/OK/10067/CONN_NOT_BOUND -> status=ok datalen=ok opcnt=ok flags=ok cred=ok | replay 11002/REPLAY_CACHE blob=4096 live=True
+[ctrl 1] t_off=0x0720 stores=0/OK/10067/CONN_NOT_BOUND -> status=ok datalen=ok opcnt=ok flags=ok cred=ok | replay 11002/REPLAY_CACHE blob=4096 live=True
+[short 0] one 42-byte tag store: 10067/CONN_NOT_BOUND -> seqid=0x532700 status=0xfa2a0000 datalen=0 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xfffffe0000000008 flav=0 | status_ok=True datalen=0 flags=0x0e
+[short 1] one 42-byte tag store: 10067/CONN_NOT_BOUND -> seqid=0x532700 status=0xfa2a0000 datalen=0 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xfffffe0000000008 flav=0 | status_ok=True datalen=0 flags=0x0e
+
+[one] single-store arms: 0/6 with all four fields + cred
+[one] per-field: {'status': 0, 'datalen': 6, 'opcnt': 6, 'flags': 6, 'cred': 6}
+[one] status values seen: {'0xfa400000': 6}
+[one] control (two stores): 2/2 armed + replayed 4096 live bytes
+[one] variant B (one 42-byte tag): status_ok=2/2 datalen_ok=0/2
+[one] byte map: sl_status(be32@Succ+4) = {taglen_b1,taglen_b2,taglen_b3,tag[0]}; L=64 -> 0x000040FA, L=42 -> 0x00002AFA, L=58 -> 0x00003AFA; sl_datalen@Succ+0x40 needs tag[57] i.e. L>=58
+[done] 2.1s rc=0

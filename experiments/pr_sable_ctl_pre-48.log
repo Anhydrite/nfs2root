@@ -1,0 +1,15 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run run --n 60 --cells pre=48 --json /home/lab/nfs2root/experiments/pr_sable_ctl_pre-48.json
+[P0] up 0s rpc=6 carrier=a5f90a6ba8a77927
+[cell] pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 20 victims 28s rpc=42140
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 40 victims 38s rpc=84280
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 60 victims 48s rpc=126420
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] delta={'-207197': 1, '42': 1, '206946': 1, '-3': 6, '1': 8, '-2': 17, '2': 10, '9': 4, '-7828': 1, '3': 4, '7': 2, '33': 1, '25': 1, '5129': 1, '61': 1, '20': 1} kind_next={'c64free': 18, 'zero': 23, 'gi': 19} next_run3=11 next_live=6.4
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] n=60 anchor=57( 95.0% [86.3, 98.3]) one_page=0 run3=11( 18.3% [10.6, 29.9]) vote2=10( 16.7% [ 9.3, 28.0]) joint=10( 16.7% [ 9.3, 28.0]) adj=18 rpc=126420 48s
+[drive] rc=0

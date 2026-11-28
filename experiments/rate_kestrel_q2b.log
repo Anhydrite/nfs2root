@@ -1,0 +1,39 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q2 --cells all --n 40 --variants 8:4,32:16 --arm 1 --tdcap 1.0 --json /home/lab/nfs2root/experiments/rate_kestrel_q2b.json
+[P0] up 0s rpc=6 carrier=0cc70a6bcb521e95
+[q2/verify] se_conns0=['0xffff8c5083227e40'] new=0xffff8c5083227480
+[q2/verify] t_first_change=0.0
+[q2/verify] t_dead_sig=None
+[q2/verify] dead_sig=False
+[q2/verify] idle_2s_alive=False
+[q2/verify] churn_t_gone=0.007
+[q2/verify] churn_replaced={'mod': False, 'q0': '0xe00000001', 'q8': '0x1ed000001ec', 'nx': '0x1f1000001f0', 'cb': '0x1f5000001f4', 'ng': None, 'gi': True}
+[q2/verify] after: {'addr': '0xffff8c5083227480', 'cb': '0x3000200000001', 'q0': '0x370f8618', 'q8': '0x1000100000010', 'xp': '0x1fb9000', 'nx': '0x2000100001000', 'pr': '0x748708b73a38fbf2', 'ses': '0x0', 'flags': '0x0', 'mod': '0x0', 'self_pers': '0x0', 'self_u': '0x0', 'fp': 'f2fb383ab7088774'}
+[q2/verify] before: {'addr': '0xffff8c5083227480', 'cb': '0xffffffffc0845e10', 'q0': '0xffff8c5083227e40', 'q8': '0xffff8c50b6b47d98', 'xp': '0xffff8c5082f49000', 'nx': '0xffff8c5082f491e0', 'pr': '0xffff8c5082f491e0', 'ses': '0xffff8c50b6b47d00', 'flags': '0x1', 'mod': '0x1', 'self_pers': '0x0', 'self_u': '0x0', 'fp': b'\xe0\x91\xf4\x82P\x8c\xff\xff'}
+[q2/rate 8:4] n=40 anchors=28 conn_any=1(  2.5% [ 0.4, 12.9]) dead_any=0(  0.0% [ 0.0,  8.8]) dead_vis=0(  0.0% [ 0.0,  8.8]) rpc=2099
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1660, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1621, in main
+    return dict(q1=mode_q1, q2=mode_q2, q3=mode_q3)[a.mode](a)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 974, in mode_q2
+    json.dump(out, fh, indent=1)
+  File "/usr/lib/python3.9/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/usr/lib/python3.9/json/encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.9/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.9/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.9/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.9/json/encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "/usr/lib/python3.9/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bytes is not JSON serializable
+[drive] rc=1

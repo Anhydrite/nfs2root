@@ -1,0 +1,246 @@
+[drive] run probe --vslots 42 --json /home/lab/nfs2root/experiments/zg_probe5.json
+[P0] up 0s rpc=6 carrier=7afd0a6bd4583574
+    arm {'st1': 0, 'st2': 10067, 'armed': True, 'status': '0xfa2a0000', 'replayable': True, 'seqid': '0x532700', 'slot': {'i': -1, 'addr': '0xffff9f5dc3bae060', 'off': '0x60', 'seqid': '0x532700', 'st': '0xfa2a0000', 'uid': '0xffffffff', 'gid': '0xffffffff', 'gi': '0xfffffe0000000008', 'flv': 0, 'raw': '0x0', 'prin': '0x0', 'targ': '0x1000000000000', 'gss': '0x53270000350000', 'dl': 4096, 'op': 1, 'fl': '0xe'}}
+{
+ "nslots": 42,
+ "taglen": 64,
+ "bait_tries": [
+  [
+   6,
+   true
+  ]
+ ],
+ "bait": {
+  "ok": true,
+  "run": 6,
+  "page": "0xffff9f5df69d8000",
+  "owners": [
+   14,
+   29,
+   28
+  ]
+ },
+ "vehicle": {
+  "sid": "7afd0a6bd45835741400000000000000",
+  "primed": [
+   42,
+   42
+  ],
+  "mr": 42,
+  "pages": {
+   "18446637823804166144": 16,
+   "18446637823804190720": 2,
+   "18446637823797420032": 24
+  }
+ },
+ "primed_ok": true,
+ "pre_safe": [],
+ "anchors": [
+  {
+   "w": 24,
+   "t": 18,
+   "w_off": "0x0",
+   "t_off": "0x60",
+   "pairs": 11
+  },
+  {
+   "w": 18,
+   "t": 32,
+   "w_off": "0x60",
+   "t_off": "0xc0",
+   "pairs": 11
+  },
+  {
+   "w": 28,
+   "t": 36,
+   "w_off": "0x4e0",
+   "t_off": "0x540",
+   "pairs": 10
+  },
+  {
+   "w": 31,
+   "t": 34,
+   "w_off": "0x780",
+   "t_off": "0x7e0",
+   "pairs": 9
+  },
+  {
+   "w": 23,
+   "t": 25,
+   "w_off": "0x960",
+   "t_off": "0x9c0",
+   "pairs": 8
+  },
+  {
+   "w": 25,
+   "t": 35,
+   "w_off": "0x9c0",
+   "t_off": "0xa20",
+   "pairs": 8
+  },
+  {
+   "w": 35,
+   "t": 30,
+   "w_off": "0xa20",
+   "t_off": "0xa80",
+   "pairs": 7
+  },
+  {
+   "w": 30,
+   "t": 27,
+   "w_off": "0xa80",
+   "t_off": "0xae0",
+   "pairs": 7
+  },
+  {
+   "w": 38,
+   "t": 39,
+   "w_off": "0xc00",
+   "t_off": "0xc60",
+   "pairs": 6
+  },
+  {
+   "w": 39,
+   "t": 21,
+   "w_off": "0xc60",
+   "t_off": "0xcc0",
+   "pairs": 6
+  },
+  {
+   "w": 40,
+   "t": 37,
+   "w_off": "0xde0",
+   "t_off": "0xe40",
+   "pairs": 5
+  },
+  {
+   "w": 11,
+   "t": 7,
+   "w_off": "0x0",
+   "t_off": "0x60",
+   "pairs": 4
+  },
+  {
+   "w": 9,
+   "t": 2,
+   "w_off": "0x3c0",
+   "t_off": "0x420",
+   "pairs": 3
+  }
+ ],
+ "anchor": {
+  "w": 24,
+  "t": 18,
+  "w_addr": "0xffff9f5dc3bae000",
+  "t_addr": "0xffff9f5dc3bae060",
+  "w_off": "0x0",
+  "pairs": [
+   [
+    28,
+    36,
+    "0xffff9f5dc3bae540"
+   ],
+   [
+    31,
+    34,
+    "0xffff9f5dc3bae7e0"
+   ],
+   [
+    23,
+    25,
+    "0xffff9f5dc3bae9c0"
+   ]
+  ]
+ },
+ "plan": [
+  [
+   23,
+   25,
+   "0xffff9f5dc3bae9c0",
+   "T"
+  ],
+  [
+   31,
+   34,
+   "0xffff9f5dc3bae7e0",
+   "S"
+  ],
+  [
+   28,
+   36,
+   "0xffff9f5dc3bae540",
+   "A"
+  ]
+ ],
+ "anchor_rule": true,
+ "arm": {
+  "st1": 0,
+  "st2": 10067,
+  "armed": true,
+  "status": "0xfa2a0000",
+  "replayable": true,
+  "seqid": "0x532700",
+  "slot": {
+   "i": -1,
+   "addr": "0xffff9f5dc3bae060",
+   "off": "0x60",
+   "seqid": "0x532700",
+   "st": "0xfa2a0000",
+   "uid": "0xffffffff",
+   "gid": "0xffffffff",
+   "gi": "0xfffffe0000000008",
+   "flv": 0,
+   "raw": "0x0",
+   "prin": "0x0",
+   "targ": "0x1000000000000",
+   "gss": "0x53270000350000",
+   "dl": 4096,
+   "op": 1,
+   "fl": "0xe"
+  }
+ },
+ "err": "replay: no blob",
+ "disarm": {
+  "st": 0,
+  "succ": {
+   "i": -1,
+   "addr": "0xffff9f5dc3bae060",
+   "off": "0x60",
+   "seqid": "0x0",
+   "st": "0x400000",
+   "uid": "0xfffffffe",
+   "gid": "0xfffffffe",
+   "gi": "0x0",
+   "flv": 6,
+   "raw": "0x0",
+   "prin": "0x0",
+   "targ": "0x0",
+   "gss": "0x0",
+   "dl": 0,
+   "op": 0,
+   "fl": "0x0"
+  },
+  "succ_safe": true,
+  "reprime": 0,
+  "succ2": {
+   "i": -1,
+   "addr": "0xffff9f5dc3bae060",
+   "off": "0x60",
+   "seqid": "0x1",
+   "st": "0x0",
+   "uid": "0xffffffff",
+   "gid": "0xffffffff",
+   "gi": "0xffff9f5dc30103b8",
+   "flv": 0,
+   "raw": "0x0",
+   "prin": "0x0",
+   "targ": "0x0",
+   "gss": "0x0",
+   "dl": 0,
+   "op": 1,
+   "fl": "0xc"
+  },
+  "succ2_safe": true
+ }
+}
+[drive] rc=0

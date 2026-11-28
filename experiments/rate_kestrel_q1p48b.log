@@ -1,0 +1,31 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q1 --cells 48 --n 150 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p48b.json
+[P0] up 0s rpc=6 carrier=8abc0a6b4739e804
+[q1/48] 10 victims 4.8s rpc=21082
+[q1/48] 20 victims 8.1s rpc=42168
+[q1/48] 30 victims 10.2s rpc=63250
+[q1/48] 40 victims 13.7s rpc=84332
+[q1/48] 50 victims 17.2s rpc=105422
+[q1/48] 60 victims 19.9s rpc=126512
+[q1/48] 70 victims 23.0s rpc=147606
+[q1/48] 80 victims 27.0s rpc=168692
+[q1/48] 90 victims 29.6s rpc=189774
+[q1/48] 100 victims 32.3s rpc=210852
+[q1/48] 110 victims 36.6s rpc=231938
+[q1/48] 120 victims 39.6s rpc=253012
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=1)
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=2)
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=3)
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=4)
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=5)
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=6)
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=7)
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=8)
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=9)
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=10)
+[q1/48] ABORT RuntimeError('victim session not in kcore') (fails=11)
+Connection to 127.0.0.1 closed by remote host.
+[drive] rc=255

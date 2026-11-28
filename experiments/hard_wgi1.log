@@ -1,0 +1,11 @@
+# hard_inst2.py mode=wgi1 n=3 2026-11-28 10:58:54
+[P0] physmap segment 0xffff965940100000-0xffff9659fffdd000 (2 GiB), scan default 0x40000000
+[P0] carrier=0eb20a6be945f868 opensid=0eb20a6be945f868 export fh=36 bytes
+[wgi1] B0 gi=0xffff9659447101e0 usage=1 ngroups=0
+[wgi1] one-store arm (0/OK) w=89 t=74 -> seqid=0x0 status=0xfa400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xffff9659447101e0 flav=0
+[wgi1] checks {'status': False, 'datalen': True, 'opcnt': True, 'flags': True, 'cred': False} ; prin=0x0 rawp=0x0 targ=0x0
+[wgi1] replay seqid=0x0 -> 16634/? blob=4096 live=True (0.0s)
+[wgi1] after: slot seqid=0x0 status=0xfa400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xffff965944710c40 flav=0 ; W0+0=4ca48d7cdc59d4d8 ; new gi=0xffff965944710c40 hdr=0100000000000000
+[wgi1] second replay seqid=0x0 -> 16634/? blob=4096 (single-use confirmed if 0)
+[wgi1] UAF: B0 gi=0xffff9659447101e0 (freed=False) ; a store/destroy of session B would put_group_info() a freed 8-byte object
+[done] 0.2s rc=0

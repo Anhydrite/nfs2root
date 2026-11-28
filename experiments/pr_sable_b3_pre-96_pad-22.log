@@ -1,0 +1,19 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run run --n 100 --cells pre=96,pad=22 --json /home/lab/nfs2root/experiments/pr_sable_b3_pre-96_pad-22.json
+[P0] up 0s rpc=6 carrier=daf00a6b5813ee25
+[cell] pre=96,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=22,gs=0
+[pre=96,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=22,gs=0] 20 victims 15s rpc=83880
+[pre=96,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=22,gs=0] 40 victims 28s rpc=167760
+[pre=96,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=22,gs=0] 60 victims 45s rpc=251640
+[pre=96,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=22,gs=0] DRC at 63 victims: DRC('pre-spray granted 41')
+[pre=96,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=22,gs=0] DRC at 63 victims: DRC('pre-spray granted 40')
+[pre=96,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=22,gs=0] DRC at 63 victims: DRC('pre-spray granted 39')
+[pre=96,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=22,gs=0] DRC at 63 victims: DRC('pre-spray granted 38')
+[pre=96,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=22,gs=0] delta={'3': 4, '2': 19, '41': 2, '-3': 3, '-2': 7, '-1': 2, '9': 2, '1': 10, '13': 1, '8': 6, '10': 2, '16': 1, '5': 3, '17': 1} kind_next={'c64free': 28, 'gi': 14, 'conn': 2, 'zero': 16, 'slot': 3} next_run3=12 next_live=6.6
+[pre=96,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=22,gs=0] n=63 anchor=45( 71.4% [59.3, 81.1]) one_page=3 run3=7( 11.1% [ 5.5, 21.2]) vote2=5(  7.9% [ 3.4, 17.3]) joint=5(  7.9% [ 3.4, 17.3]) adj=8 rpc=265215 46s
+[drive] rc=0

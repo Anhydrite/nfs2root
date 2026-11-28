@@ -1,0 +1,33 @@
+# mode=arm args=[] host=10.0.3.50:2049 datalen=4096
+[find] try 0 sid=71160a6b99c680f20100000000000000 primed=42/42 maxreqs=100 pages={'0xffff957444a88000': 40, '0xffff9574423ff000': 1, '0xffff95744289b000': 1} -> t=1 w=25
+[lay] t=1 addr=0xffff957444a88f60 page=0xffff957444a88000 off=0xf60 seqid=0x1 status=0/OK datalen=0 opcnt=1 flags=0x0e uid=0x1389 gid=0x0 gi=0xffff957447191d00 flavor=1
+[lay] w=25 addr=0xffff957444a88f00 page=0xffff957444a88000 off=0xf00 seqid=0x1 status=0/OK datalen=0 opcnt=1 flags=0x0e uid=0x13a1 gi=0xffff957447191d80
+[lay] Succ(w) == t: True ; same page: True ; arm write covers [0xffff957444a88f47,0xffff957444a88fab) inside page 0xffff957444a88000: True
+[arm] sessionid=71160a6b99c680f20100000000000000 sess=0xffff957443d27200 ; window=[0xffff957444a88fa7,0xffff957444a89fa7) ; next page 0xffff957444a89000 starts at blob offset 89 (0x59) ; next page now: other
+[arm] each store copies 32+taglen bytes from w+0x47 = 0xffff957444a88f47 ; the 64-byte tag therefore writes t+0x00..t+0x46 (0xffff957444a88f60..0xffff957444a88fa6), all inside page 0xffff957444a88000: True
+[arm] (a) SEQ(w=25, seqid=2 == w.sl_seqid+1, cachethis=1, tag=64 corrupt_tag(4096), AUTH_NULL)
+[arm] (a) status=0/OK ; t: seqid=0x0 status=0x00400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xfffffe0000000008 flavor=0 t[0:8]=0000000000004000
+[arm] (b) SEQ(w=25, seqid=3 == w.sl_seqid+1, cachethis=1, tag=42 short_tag(GROUP_INFO) tag[0]=0xFA, AUTH_NULL)
+[arm] (b) status=10067/CONN_NOT_BOUND
+[arm] kcore t after arm: seqid=0x532700 status=0xfa2a0000 (nfserr_replay_cache? True) datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xfffffe0000000008 flavor=0 rawp=0x0 prin=0x0 targ=0x1000000000000 t[0:8]=0027530000002afa
+[arm] kcore w after arm: uid=0xffffffff gid=0xffffffff flavor=0 gi=0xffff957442eb4f90 (GROUP_INFO? False, ngroups=0) seqid=0x3 datalen=88
+[arm] arming took 0.001s
+[rep] SEQ(t=1, seqid=0x532700 == kcore t.sl_seqid, cachethis=1, AUTH_NULL) -> compound status=11002/? len(full)=4176 blob=4096
+[rep] blob == kcore.read(t+0x47,4096): True (first mismatch None) ; kcore stable across the comparison: True
+[rep] blob[0:89] (t.sl_data + slot-page slack) = 0000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+[rep] next page 0xffff957444a89000 first 0x40 = a4810000f043000043b4096b44b4096b0ed3c16000000000000001002800000000000800010000000af3010004000000000000000000000005000000e6a20800
+[rep] kcore next page 0x40        = a4810000f043000043b4096b44b4096b0ed3c16000000000000001002800000000000800010000000af3010004000000000000000000000005000000e6a20800
+[rep] blob[nxt:] == kcore.read(next page, 4007): True
+[rep] search: first occurrence of the next page's first 16 bytes in the blob = offset 89 (expected 89)
+[rep] next page kind (kcore)=other ; conn-shaped records in the leaked slice=0 ; in kcore page=0
+[live] churn: 32 conns + 64 conn alloc/free + 4 extra 42-slot sessions; 0 of their slots landed in the next page 0xffff957444a89000
+[live] replay #2 seqid=0x532700 status=11002/? blob=4096 changed=0 (of which in the next page: 0) ; blob1 == kcore after churn: True
+[live] changed bytes (blob) = []
+[live] changed bytes (kcore) = []
+[live] same index set: True ; same values: True
+[live] blob1[0x59:0x89] = a4810000f043000043b4096b44b4096b0ed3c16000000000000001002800000000000800010000000af3010004000000
+[drc] 30 consecutive replays of the same armed slot: 30 byte-identical to a quiescent kcore read, 0 failures []
+[dis] disarm SEQ(w=25, seqid=4) -> 0/OK ; t now uid=0xfffffffe gi=0x0 datalen=0 (gi==0 => put_group_info skipped if the lease reaper frees the slot)
+
+[time] arm -> last replay = 0.56s ; arm -> end = 0.56s (client lease 90s)
+[1.0s]

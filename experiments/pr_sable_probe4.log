@@ -1,0 +1,87 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run probe --cells pre=1 --json /home/lab/nfs2root/experiments/pr_sable_probe4.json
+[P0] up 0s rpc=6 carrier=25e10a6bdf8ea2e1
+{
+ "create_unprimed_42slots": {},
+ "prime_1_slot_14gids": {},
+ "prime_41_more": {},
+ "prespray_1_x42": {},
+ "_counters_create": {
+  "c64": {
+   "objects": "832 N0=832",
+   "slabs": "13 N0=13",
+   "cpu_slabs": "8 N0=8",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "7(7) C0=7(7)",
+   "objects_partial": "0"
+  },
+  "c96": {
+   "objects": "1722 N0=1722",
+   "slabs": "41 N0=41",
+   "cpu_slabs": "1 N0=1",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "0(0)",
+   "objects_partial": "0"
+  }
+ },
+ "victim_create": {},
+ "victim_prime": {},
+ "_counters_end": {
+  "c64": {
+   "objects": "832 N0=832",
+   "slabs": "13 N0=13",
+   "cpu_slabs": "8 N0=8",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "7(7) C0=7(7)",
+   "objects_partial": "0"
+  },
+  "c96": {
+   "objects": "1722 N0=1722",
+   "slabs": "41 N0=41",
+   "cpu_slabs": "1 N0=1",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "0(0)",
+   "objects_partial": "0"
+  }
+ },
+ "victim": {
+  "sid": "25e10a6bdf8ea2e10500000000000000",
+  "gid0": 858,
+  "anchors": 0,
+  "slots_per_page": {
+   "18446630064041172992": 3,
+   "18446630063847419904": 39
+  },
+  "one_page": false,
+  "n_gi_pages": 4,
+  "own_hi": [],
+  "gi_page_hist": {
+   "3002": 6,
+   "-177": 31,
+   "2611": 1,
+   "47511": 4
+  },
+  "pages": [],
+  "run3": false,
+  "run3_all": false,
+  "vote2": false,
+  "joint": false,
+  "joint_leak": false,
+  "best_n_live": 0,
+  "best_run_live": 0,
+  "gi_adjacent": false,
+  "gi_instances": 0,
+  "diag": []
+ }
+}
+cost {'rpc': 135, 'secs': 2.58}
+[drive] rc=0

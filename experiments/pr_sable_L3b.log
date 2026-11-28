@@ -1,0 +1,21 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run run --n 60 --cells pre=48,ord=d+pre=48 --json /home/lab/nfs2root/experiments/pr_sable_L3b.json
+[P0] up 0s rpc=6 carrier=50f50a6b124e8983
+[cell] pre=48,j=42,ord=d,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0
+[pre=48,j=42,ord=d,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 20 victims 10s rpc=43820
+[pre=48,j=42,ord=d,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 40 victims 19s rpc=87640
+[pre=48,j=42,ord=d,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 60 victims 29s rpc=131460
+[pre=48,j=42,ord=d,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] delta={'6363': 1, '-37444': 1, '83': 1, '31': 2, '34': 1, '-187': 1, '11': 3, '-97': 1, '39': 1, '2': 1, '40': 2, '3': 3, '-83': 1, '25': 3, '-85': 1, '27': 1, '37': 2, '-93': 1, '-95': 1, '14': 1, '28': 3, '12': 1, '26': 1, '188': 1, '-11359': 1, '10': 1, '33': 2, '-91': 1, '6': 3, '-7': 1, '29': 2, '-87': 1, '30': 4, '21': 1, '35': 1, '-88': 1, '-84': 1, '-1': 1, '17': 1, '7': 1, '36': 1, '8': 1} kind_next={'other': 1, 'gi': 9, 'c64free': 15, 'slot': 23, 'zero': 12} next_run3=1 next_live=1.8
+[pre=48,j=42,ord=d,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] n=60 anchor=45( 75.0% [62.8, 84.2]) one_page=0 run3=1(  1.7% [ 0.3,  8.9]) vote2=1(  1.7% [ 0.3,  8.9]) joint=0(  0.0% [ 0.0,  6.0]) adj=8 rpc=131460 29s
+[cell] pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 20 victims 9s rpc=42140
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 40 victims 19s rpc=84280
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 60 victims 31s rpc=126420
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] delta={'11': 2, '39': 2, '5': 2, '1': 9, '-6': 2, '17': 1, '-2': 10, '2': 10, '7': 3, '6': 2, '8': 3, '3': 1, '38': 2, '9': 3, '-3': 3, '-5': 1, '-87': 1, '-8': 1, '36': 1, '14': 1} kind_next={'c64free': 19, 'zero': 16, 'gi': 13, 'slot': 12} next_run3=10 next_live=5.1
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] n=60 anchor=55( 91.7% [81.9, 96.4]) one_page=0 run3=9( 15.0% [ 8.1, 26.1]) vote2=7( 11.7% [ 5.8, 22.2]) joint=7( 11.7% [ 5.8, 22.2]) adj=11 rpc=126420 31s
+[drive] rc=0

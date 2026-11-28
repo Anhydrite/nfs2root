@@ -1,0 +1,18 @@
+[P0] _text=0xffffffff86400000 (the only oracle value) -> call_usermodehelper_exec_work=0xffffffff8649cdc0  /bin/sh=0xffffffff874753d1
+[P0] cross-check: kallsyms says 0xffffffff8649cdc0 (MATCH)
+[P0] cross-check: rodata at /bin/sh offset = b'/bin/sh\x00p'
+[P0] RECLAIM_COMPLETE -> 0/OK
+[P0] OPEN sanity -> 0/OK
+[v00] sid=72a20a6b3b1d11713300 t=0.4s
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 1668, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 1302, in main
+    return mode_run(a)
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 1138, in mode_run
+    w = open_window(a, ch, s, L)
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 868, in open_window
+    mst = ch.store(s, w, Ch.clean_tag())
+  File "/home/lab/nfs2root/experiments/watch_agent.py", line 441, in clean_tag
+    struct.pack_into("<Q", t, 0x19, 0)           # cr_raw_principal -> +0x20
+struct.error: pack_into requires a buffer of at least 33 bytes for packing 8 bytes at offset 25 (actual buffer size is 32)

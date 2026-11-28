@@ -1,0 +1,67 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (90s)
+[guest] nfsd grace period ended
+[drive] run q1 --cells 48 --n 60 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p48c.json
+[P0] up 0s rpc=6 carrier=81bd0a6bb5ed0e35
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1645, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1606, in main
+    return dict(q1=mode_q1, q2=mode_q2, q3=mode_q3)[a.mode](a)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 522, in mode_q1
+    row = q1_victim(lab, pre, arm=a.arm)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 394, in q1_victim
+    _pre=pre if getattr(a, "recycle", 0) else [])
+NameError: name 'a' is not defined
+[drive] rc=1
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (90s)
+[guest] nfsd grace period ended
+[drive] run q1 --cells 48 --n 60 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p48c.json
+[P0] up 0s rpc=6 carrier=5dbe0a6bc577c892
+[q1/48] 10 victims 2.8s rpc=21102
+[q1/48] 20 victims 6.8s rpc=42200
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q1 --cells 48 --n 60 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p48c.json
+[P0] up 0s rpc=6 carrier=52bf0a6b4bf18c79
+[q1/48] 10 victims 3.9s rpc=21098
+[q1/48] 20 victims 7.1s rpc=42196
+[q1/48] 30 victims 9.7s rpc=63298
+[q1/48] 40 victims 13.4s rpc=84392
+[q1/48] 50 victims 16.5s rpc=105494
+[q1/48] 60 victims 18.7s rpc=126592
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1646, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1607, in main
+    return dict(q1=mode_q1, q2=mode_q2, q3=mode_q3)[a.mode](a)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 548, in mode_q1
+    _pre=pre if recycle else [])
+NameError: name 'recycle' is not defined
+[drive] rc=1
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (15s)
+Connection to 127.0.0.1 closed by remote host.
+[drive] run q1 --cells 48 --n 60 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p48c.json
+[multi][!] inst-2: not running; ./lab/multi.sh up 2
+[drive] rc=1
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q1 --cells 48 --n 60 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p48c.json
+[P0] up 0s rpc=6 carrier=ebc00a6b27e1adc1
+[q1/48] 10 victims 2.7s rpc=21090
+[q1/48] 20 victims 5.8s rpc=42184
+[q1/48] 30 victims 7.8s rpc=63274
+[q1/48] 40 victims 10.1s rpc=84372
+[q1/48] 50 victims 12.4s rpc=105462
+[q1/48] 60 victims 16.4s rpc=126552
+[q1/48] n=60 anchors=33 run3=17( 28.3% [18.5, 40.8]) vote2=10( 16.7% [ 9.3, 28.0]) joint=10( 16.7% [ 9.3, 28.0]) arm: run3=17/33 joint=10 costs rpc=126552 16s
+[drive] rc=0

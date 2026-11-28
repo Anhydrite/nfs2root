@@ -1,0 +1,12 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q2 --cells probe,rate --n 40 --variants 8:4,32:16 --tdcap 1.0 --json /home/lab/nfs2root/experiments/rate_kestrel_q2c.json
+[P0] up 0s rpc=6 carrier=e3c70a6b62827a99
+[q2/probe] before={'q0': '0xffff96b042160f00', 'q8': '0xffff96b043e57498', 'nx': '0xffff96b042fbe1e0', 'pr': '0xffff96b042fbe1e0', 'cb': '0xffffffffc0999e10', 'ses': '0xffff96b043e57400'}
+[q2/probe] first_self=0.0000 nsamples=1
+    {'t': '0.0000', 'q0': '0xdead000000000100', 'q8': '0xdead000000000122', 'nx': '0xffff96b0421606d8', 'pr': '0xb65b795b357578a6', 'cb': '0xffffffffc0999e10', 'ses': '0xffff96b043e57400', 'self_any': True, 'mod': True}
+[q2/rate 8:4] n=40 anchors=2 conn_any=0(  0.0% [ 0.0,  8.8]) dead_any=0(  0.0% [ 0.0,  8.8]) dead_vis=0(  0.0% [ 0.0,  8.8]) rpc=2048
+[q2/rate 32:16] n=40 anchors=2 conn_any=0(  0.0% [ 0.0,  8.8]) dead_any=0(  0.0% [ 0.0,  8.8]) dead_vis=0(  0.0% [ 0.0,  8.8]) rpc=5048
+[drive] rc=0

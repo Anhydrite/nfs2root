@@ -1,0 +1,9 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q3 --n 1 --broken 1 --json /home/lab/nfs2root/experiments/rate_kestrel_q3br.json
+[P0] up 0s rpc=6 carrier=e3cd0a6b2e1f1208
+[q3] cumh=0xffffffff8da9cdc0 sh=0xffffffff8ea753d1
+Connection to 127.0.0.1 closed by remote host.
+[drive] rc=255

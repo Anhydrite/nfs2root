@@ -1,0 +1,24 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q3 --n 2 --json /home/lab/nfs2root/experiments/rate_kestrel_q3t1.json
+[P0] up 0s rpc=6 carrier=abc90a6b0bf9a3e0
+[q3] cumh=0xffffffffb3e9cdc0 sh=0xffffffffb4e753d1
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1760, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1721, in main
+    return dict(q1=mode_q1, q2=mode_q2, q3=mode_q3)[a.mode](a)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1685, in mode_q3
+    r = q3_trial(q3, leakverify=bool(a.leakverify),
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1460, in q3_trial
+    f1 = q3.one_free(A, "P2F")
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1429, in one_free
+    bad = veh_safe(lab, v, plan)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1219, in veh_safe
+    if not cred_safe(lab, x):
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1132, in cred_safe
+    usage, ng = struct.unpack("<iI", raw, 0)
+TypeError: unpack expected 2 arguments, got 3
+[drive] rc=1

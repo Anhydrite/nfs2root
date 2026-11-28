@@ -1,0 +1,21 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run run --n 60 --cells pre=48,fill=8+pre=48,fill=24 --json /home/lab/nfs2root/experiments/pr_sable_L2a.json
+[P0] up 0s rpc=6 carrier=3ef30a6bb2ea1f12
+[cell] pre=48,j=42,ord=b,fill=8,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0
+[pre=48,j=42,ord=b,fill=8,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0] 20 victims 10s rpc=42300
+[pre=48,j=42,ord=b,fill=8,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0] 40 victims 20s rpc=84600
+[pre=48,j=42,ord=b,fill=8,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0] 60 victims 29s rpc=126900
+[pre=48,j=42,ord=b,fill=8,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0] delta={'-38786': 1, '-205423': 1, '2': 8, '-141': 1, '-2': 18, '1': 6, '-5': 1, '4': 1, '11': 2, '3': 3, '27': 1, '-3': 4, '-1': 1, '7': 3, '90': 1, '5': 3, '-87': 1, '12': 1, '-90': 1, '-6': 1, '8': 1} kind_next={'zero': 23, 'c64free': 17, 'slot': 7, 'gi': 12, 'conn': 1} next_run3=8 next_live=4.2
+[pre=48,j=42,ord=b,fill=8,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0] n=60 anchor=52( 86.7% [75.8, 93.1]) one_page=0 run3=7( 11.7% [ 5.8, 22.2]) vote2=3(  5.0% [ 1.7, 13.7]) joint=3(  5.0% [ 1.7, 13.7]) adj=10 rpc=126900 29s
+[cell] pre=48,j=42,ord=b,fill=24,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0
+[pre=48,j=42,ord=b,fill=24,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0] 20 victims 9s rpc=42620
+[pre=48,j=42,ord=b,fill=24,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0] 40 victims 19s rpc=85240
+[pre=48,j=42,ord=b,fill=24,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0] 60 victims 28s rpc=127860
+[pre=48,j=42,ord=b,fill=24,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0] delta={'-6': 1, '-10238': 1, '-2': 16, '1': 6, '-3': 3, '2': 11, '91': 1, '3': 2, '6': 2, '7': 2, '-9398': 1, '24': 1, '-4': 2, '9': 2, '14153': 1, '4': 1, '10': 3, '5': 1, '41': 1, '-5': 2} kind_next={'gi': 10, 'c64free': 19, 'slot': 14, 'zero': 17} next_run3=7 next_live=4.1
+[pre=48,j=42,ord=b,fill=24,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0] n=60 anchor=54( 90.0% [79.9, 95.3]) one_page=0 run3=7( 11.7% [ 5.8, 22.2]) vote2=6( 10.0% [ 4.7, 20.1]) joint=5(  8.3% [ 3.6, 18.1]) adj=10 rpc=127860 28s
+[drive] rc=0

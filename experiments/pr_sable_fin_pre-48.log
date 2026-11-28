@@ -1,0 +1,19 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run run --n 120 --cells pre=48 --json /home/lab/nfs2root/experiments/pr_sable_fin_pre-48.json
+[P0] up 0s rpc=6 carrier=47f80a6b4faf30f1
+[cell] pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 20 victims 28s rpc=42140
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 40 victims 54s rpc=84280
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] 60 victims 75s rpc=126420
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] DRC at 65 victims: DRC('pre-spray granted 36')
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] DRC at 65 victims: DRC('pre-spray granted 35')
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] DRC at 65 victims: DRC('pre-spray granted 34')
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] DRC at 65 victims: DRC('pre-spray granted 33')
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] delta={'-75': 1, '6': 2, '-161114': 1, '-32': 1, '2': 3, '22': 3, '5': 1, '133': 1, '137': 1, '-62': 1, '-63': 1, '-52': 1, '16': 2, '118': 1, '-72': 1, '13': 2, '4': 1, '-23': 1, '42': 1, '7': 5, '29': 1, '187': 1, '-4': 2, '51': 2, '9': 1, '27689': 1, '8': 1, '176': 1, '86': 1, '58': 1, '18': 2, '41': 1, '35': 1, '62': 1, '20': 1, '38': 2, '44': 1, '37': 1, '1': 1, '40': 1, '33': 2, '17': 1, '52': 1, '39': 1, '59': 1, '-1963': 1, '79': 1, '115': 1, '64': 1} kind_next={'c64free': 24, 'zero': 7, 'gi': 4, 'conn': 21, 'slot': 8, 'other': 1} next_run3=2 next_live=1.2
+[pre=48,j=42,ord=b,fill=0,gap=0,align=0,post=0,recycle=0,drc=0,free=0,ct=1,pct=1,pad=0,gs=0,pool=0] n=65 anchor=49( 75.4% [63.7, 84.2]) one_page=0 run3=1(  1.5% [ 0.3,  8.2]) vote2=0(  0.0% [ 0.0,  5.6]) joint=0(  0.0% [ 0.0,  5.6]) adj=3 rpc=136959 78s
+[drive] rc=0

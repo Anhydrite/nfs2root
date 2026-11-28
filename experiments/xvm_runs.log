@@ -1,0 +1,24 @@
+# xvm_rate.py -- cross-VM (client in a different kernel) page-hunt runs
+# host: lab/vm/inst-3 = CLIENT (1 vCPU, own kernel)   inst-4 = SERVER (4 vCPU, own kernel)
+# path: inst-3 10.0.2.2:12059 -> qemu hostfwd -> inst-4 guest :2049 -> socat -> 10.0.3.50:2049
+# kcore: inst-4 guest 0.0.0.0:19999 -> hostfwd 19089 -> inst-3 10.0.2.2:19089
+# recipe: warm 100 x 42-slot sessions, pre-spray 48, victim 42 slots uid 4242+i,
+#         14 gids/slot, unique gid_base, arm every proven adjacent pair, replay.
+# ---------------------------------------------------------------------------
+XVM unpinned                        n=40 anchors=22 run3=0 joint=0 wide_run3=0 wide_joint=0 CI[0.0,8.8] arm 0/25 delta med=-69795 gi_fullpage 40/40 rx 95003/95003 cpu2 157s
+XVM + nfsd -> RX cpu2                n=40 anchors=22 run3=0 joint=0 wide_run3=0 wide_joint=0 CI[0.0,8.8] arm 0/23 delta med=-51492 gi_fullpage  0/40 rx 95701/95701 cpu2 138s
+XVM + everything -> cpu0            n=40 anchors=27 run3=0 joint=0 wide_run3=0 wide_joint=0 CI[0.0,8.8] arm 0/27 delta med=-54715 gi_fullpage 40/40 rx 93725/93725 cpu0 132s
+XVM (server = inst-1, pre-patch)    n=40 anchors=29 run3=0 joint=0 wide_run3=0 wide_joint=0 CI[0.0,8.8] arm 0/32 (no gi diagnostics)          138s
+-- same-guest controls, same harness, same host, same day --
+same-guest, nfsd pinned only        n=40 anchors=38 run3=0 joint=0 wide_joint=0 CI[0.0,8.8] arm 0/38 delta med=-57697  55s
+same-guest, all->cpu0 dirty heap    n=40 anchors=21 run3=0 joint=0 wide_joint=0 CI[0.0,8.8] arm 0/22 delta med=-58569  41s
+same-guest, all->cpu0 fresh heap    n=40 anchors=25 run3=0 joint=0 wide_joint=0 CI[0.0,8.8] arm 0/34 delta med=-59760  38s
+same-guest, all->cpu0 256 threads   n=20 anchors=15 run3=0 joint=0 wide_joint=0 CI[0.0,16.1] arm 0/19 delta med=-109959 19s
+-- the exact historical instrument, fresh reset of the inst-4 clone --
+fin_quill.py rate --cfg c (warm 100) n=40 anchors=18 run3=0 joint=0 wide_run3=0 wide_joint=0 CI[0.0,8.8]  38s
+# ---------------------------------------------------------------------------
+# leak integrity: 75/75 armed replays returned 4096 B, status 11002, and the blob
+#   differed from /proc/kcore by exactly 1 byte (the arm tag) -> the cross-VM
+#   measurement path is byte-exact.
+# structural: 1 svc_pool (not 4); nfsd kthreads Cpus_allowed_list=0-3 (not pinned);
+#   census over 420 s: cpu0 14617 / cpu1 15512 / cpu2 13284 / cpu3 5507 samples.

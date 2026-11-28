@@ -1,0 +1,4162 @@
+{
+ "trials": [
+  {
+   "i": 0,
+   "taglen": 64,
+   "bait": {
+    "page": "0xffff947ac55f3000",
+    "run": 10,
+    "A": "0xffff947ac55f3680",
+    "S": "0xffff947ac55f36c0",
+    "T": "0xffff947ac55f3700",
+    "owners": [
+     9,
+     4,
+     0
+    ]
+   },
+   "vehicle_attempts": 1,
+   "gi_census_after_prime": {
+    "counts": {
+     "live": 42
+    },
+    "bad": []
+   },
+   "anchor": {
+    "d": 18,
+    "d_off": "0x0",
+    "t": 32,
+    "t_off": "0x60",
+    "t_addr": "0xffff947ace888060",
+    "pairs": [
+     [
+      4,
+      12,
+      "0x180"
+     ],
+     [
+      11,
+      16,
+      "0x300"
+     ],
+     [
+      24,
+      0,
+      "0x3c0"
+     ]
+    ],
+    "n_avail": 14
+   },
+   "arm": {
+    "st1": 0,
+    "st2": 10067,
+    "armed": true,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ace888060",
+     "off": "0x60",
+     "seqid": "0x532700",
+     "status": "0xfa2a0000",
+     "uid": "0xffffffff",
+     "gid": "0xffffffff",
+     "gi": "0xfffffe0000000008",
+     "flavor": 0,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x1000000000000",
+     "gss": "0x53270000350000",
+     "datalen": 4096,
+     "opcnt": 1,
+     "flags": "0xe"
+    }
+   },
+   "window": {
+    "status": 11002,
+    "len": 4176,
+    "blob": true
+   },
+   "gi_steps": [
+    [
+     "arm",
+     {
+      "counts": {
+       "live": 42
+      },
+      "bad": []
+     }
+    ],
+    [
+     "forge_T",
+     {
+      "counts": {
+       "live": 41,
+       "dangling": 1
+      },
+      "bad": [
+       [
+        24,
+        "0xffff947ac1ec0100",
+        "usage=1975689646 ngroups=4095421824"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_S",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        4,
+        "0xffff947ac1ec0568",
+        "usage=1975691646 ngroups=2619288960"
+       ],
+       [
+        24,
+        "0xffff947ac1ec0100",
+        "usage=1975689646 ngroups=4095421824"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_A",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        4,
+        "0xffff947ac1ec0568",
+        "usage=1975691646 ngroups=2619288960"
+       ],
+       [
+        11,
+        "0xffff947ac1ec04b0",
+        "usage=1975692566 ngroups=1142828416"
+       ],
+       [
+        24,
+        "0xffff947ac1ec0100",
+        "usage=1975689646 ngroups=4095421824"
+       ]
+      ]
+     }
+    ],
+    [
+     "disarm",
+     {
+      "counts": {
+       "live": 38,
+       "dangling": 4
+      },
+      "bad": [
+       [
+        4,
+        "0xffff947ac1ec0568",
+        "usage=1975691646 ngroups=2619288960"
+       ],
+       [
+        11,
+        "0xffff947ac1ec04b0",
+        "usage=1975692566 ngroups=1142828416"
+       ],
+       [
+        18,
+        "0xffff947ac1ec0ef8",
+        "usage=1975689854 ngroups=202648960"
+       ],
+       [
+        24,
+        "0xffff947ac1ec0100",
+        "usage=1975689646 ngroups=4095421824"
+       ]
+      ]
+     }
+    ]
+   ],
+   "forges": [
+    {
+     "kind": "T",
+     "src": 24,
+     "dst": 0,
+     "addr": "0xffff947ace8883c0",
+     "target": "0xffff947ac55f3700",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 4,
+     "dst": 12,
+     "addr": "0xffff947ace888180",
+     "target": "0xffff947ac55f36c0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 11,
+     "dst": 16,
+     "addr": "0xffff947ace888300",
+     "target": "0xffff947ac55f3680",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "kind": "T",
+     "off": "0x319",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac55f3700",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac55f3700",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "S",
+     "off": "0xd9",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac55f36c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac55f36c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "A",
+     "off": "0x259",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac55f3680",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac55f3680",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    }
+   ],
+   "disarm": {
+    "st": 0,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ace888060",
+     "off": "0x60",
+     "seqid": "0x0",
+     "status": "0x400000",
+     "uid": "0xfffffffe",
+     "gid": "0xfffffffe",
+     "gi": "0x0",
+     "flavor": 6,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x0",
+     "gss": "0x0",
+     "datalen": 0,
+     "opcnt": 0,
+     "flags": "0x0"
+    },
+    "clean": true
+   },
+   "safe_bad": [],
+   "gi_census_after_forge": {
+    "counts": {
+     "live": 35,
+     "dangling": 4
+    },
+    "bad": [
+     [
+      4,
+      "0xffff947ac1ec0568",
+      "usage=1975691646 ngroups=2619288960"
+     ],
+     [
+      11,
+      "0xffff947ac1ec04b0",
+      "usage=1975692566 ngroups=1142828416"
+     ],
+     [
+      18,
+      "0xffff947ac1ec0ef8",
+      "usage=1975689854 ngroups=202648960"
+     ],
+     [
+      24,
+      "0xffff947ac1ec0100",
+      "usage=1975689646 ngroups=4095421824"
+     ]
+    ]
+   },
+   "gi_unverifiable": [],
+   "gi_census_after_disarm": {
+    "counts": {
+     "live": 35,
+     "dangling": 4
+    },
+    "bad": [
+     [
+      4,
+      "0xffff947ac1ec0568",
+      "usage=1975691646 ngroups=2619288960"
+     ],
+     [
+      11,
+      "0xffff947ac1ec04b0",
+      "usage=1975692566 ngroups=1142828416"
+     ],
+     [
+      18,
+      "0xffff947ac1ec0ef8",
+      "usage=1975689854 ngroups=202648960"
+     ],
+     [
+      24,
+      "0xffff947ac1ec0100",
+      "usage=1975689646 ngroups=4095421824"
+     ]
+    ]
+   },
+   "vconn": [
+    "0xffff947ac55f3540"
+   ],
+   "destroy": {
+    "st": 0,
+    "secs": 0.0
+   },
+   "changed_kinds": {
+    "15": "conn",
+    "21": "conn",
+    "26": "victim",
+    "27": "victim",
+    "28": "victim"
+   },
+   "victims_are_bait_gis": [
+    true,
+    true,
+    true
+   ],
+   "freed": {
+    "changed_chunks": [
+     15,
+     21,
+     26,
+     27,
+     28
+    ],
+    "victim_chunks": [
+     26,
+     27,
+     28
+    ],
+    "vconn_chunks": [
+     21
+    ],
+    "extra": [
+     15
+    ],
+    "exact": true,
+    "fp_after": {
+     "0xffff947ac55f3680": "cfbf0a600d44c831",
+     "0xffff947ac55f36c0": "0fbe0a600d44c871",
+     "0xffff947ac55f3700": "4fbc0a600d44c9b1"
+    }
+   },
+   "health": {
+    "ok": true,
+    "st": 0,
+    "why": "m2"
+   },
+   "oops": [],
+   "secs": 0.3,
+   "ok": true
+  },
+  {
+   "i": 1,
+   "taglen": 64,
+   "bait": {
+    "page": "0xffff947ac2bd2000",
+    "run": 4,
+    "A": "0xffff947ac2bd2140",
+    "S": "0xffff947ac2bd2180",
+    "T": "0xffff947ac2bd21c0",
+    "owners": [
+     24,
+     10,
+     19
+    ]
+   },
+   "vehicle_attempts": 1,
+   "gi_census_after_prime": {
+    "counts": {
+     "live": 42
+    },
+    "bad": []
+   },
+   "anchor": {
+    "d": 17,
+    "d_off": "0x0",
+    "t": 3,
+    "t_off": "0x60",
+    "t_addr": "0xffff947ace888060",
+    "pairs": [
+     [
+      31,
+      23,
+      "0x180"
+     ],
+     [
+      24,
+      19,
+      "0x300"
+     ],
+     [
+      11,
+      35,
+      "0x3c0"
+     ]
+    ],
+    "n_avail": 14
+   },
+   "arm": {
+    "st1": 0,
+    "st2": 10067,
+    "armed": true,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ace888060",
+     "off": "0x60",
+     "seqid": "0x532700",
+     "status": "0xfa2a0000",
+     "uid": "0xffffffff",
+     "gid": "0xffffffff",
+     "gi": "0xfffffe0000000008",
+     "flavor": 0,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x1000000000000",
+     "gss": "0x53270000350000",
+     "datalen": 4096,
+     "opcnt": 1,
+     "flags": "0xe"
+    }
+   },
+   "window": {
+    "status": 11002,
+    "len": 4176,
+    "blob": true
+   },
+   "gi_steps": [
+    [
+     "arm",
+     {
+      "counts": {
+       "live": 42
+      },
+      "bad": []
+     }
+    ],
+    [
+     "forge_T",
+     {
+      "counts": {
+       "live": 41,
+       "dangling": 1
+      },
+      "bad": [
+       [
+        24,
+        "0xffff947ac1ec0da0",
+        "usage=1975689630 ngroups=1410805120"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_S",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        24,
+        "0xffff947ac1ec0da0",
+        "usage=1975689630 ngroups=1410805120"
+       ],
+       [
+        31,
+        "0xffff947ac1ec0290",
+        "usage=1975692494 ngroups=1679306112"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_A",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        11,
+        "0xffff947ac1ec0988",
+        "usage=1975689630 ngroups=2081631616"
+       ],
+       [
+        31,
+        "0xffff947ac1ec0290",
+        "usage=1975692494 ngroups=1679306112"
+       ]
+      ]
+     }
+    ],
+    [
+     "disarm",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        17,
+        "0xffff947ac1ec0508",
+        "usage=1975689630 ngroups=4229901696"
+       ],
+       [
+        31,
+        "0xffff947ac1ec0290",
+        "usage=1975692494 ngroups=1679306112"
+       ]
+      ]
+     }
+    ]
+   ],
+   "forges": [
+    {
+     "kind": "T",
+     "src": 24,
+     "dst": 19,
+     "addr": "0xffff947ace888300",
+     "target": "0xffff947ac2bd21c0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 31,
+     "dst": 23,
+     "addr": "0xffff947ace888180",
+     "target": "0xffff947ac2bd2180",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 11,
+     "dst": 35,
+     "addr": "0xffff947ace8883c0",
+     "target": "0xffff947ac2bd2140",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "kind": "T",
+     "off": "0x259",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd21c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd21c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "S",
+     "off": "0xd9",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd2180",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd2180",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "A",
+     "off": "0x319",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd2140",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd2140",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    }
+   ],
+   "disarm": {
+    "st": 0,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ace888060",
+     "off": "0x60",
+     "seqid": "0x0",
+     "status": "0x400000",
+     "uid": "0xfffffffe",
+     "gid": "0xfffffffe",
+     "gi": "0x0",
+     "flavor": 6,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x0",
+     "gss": "0x0",
+     "datalen": 0,
+     "opcnt": 0,
+     "flags": "0x0"
+    },
+    "clean": true
+   },
+   "safe_bad": [],
+   "gi_census_after_forge": {
+    "counts": {
+     "live": 37,
+     "dangling": 2
+    },
+    "bad": [
+     [
+      17,
+      "0xffff947ac1ec0508",
+      "usage=1975689630 ngroups=4229901696"
+     ],
+     [
+      31,
+      "0xffff947ac1ec0290",
+      "usage=1975692494 ngroups=1679306112"
+     ]
+    ]
+   },
+   "gi_unverifiable": [],
+   "gi_census_after_disarm": {
+    "counts": {
+     "live": 37,
+     "dangling": 2
+    },
+    "bad": [
+     [
+      17,
+      "0xffff947ac1ec0508",
+      "usage=1975689630 ngroups=4229901696"
+     ],
+     [
+      31,
+      "0xffff947ac1ec0290",
+      "usage=1975692494 ngroups=1679306112"
+     ]
+    ]
+   },
+   "vconn": [
+    "0xffff947ac2bd2080"
+   ],
+   "destroy": {
+    "st": 0,
+    "secs": 0.0
+   },
+   "changed_kinds": {
+    "2": "conn",
+    "5": "victim",
+    "6": "victim",
+    "7": "victim"
+   },
+   "victims_are_bait_gis": [
+    true,
+    true,
+    true
+   ],
+   "freed": {
+    "changed_chunks": [
+     2,
+     5,
+     6,
+     7
+    ],
+    "victim_chunks": [
+     5,
+     6,
+     7
+    ],
+    "vconn_chunks": [
+     2
+    ],
+    "extra": [],
+    "exact": true,
+    "fp_after": {
+     "0xffff947ac2bd2140": "8fa8e8670aa6dff1",
+     "0xffff947ac2bd2180": "cfa8e8670aa6df31",
+     "0xffff947ac2bd21c0": "8fa9e8670aa6df71"
+    }
+   },
+   "health": {
+    "ok": true,
+    "st": 0,
+    "why": "m2"
+   },
+   "oops": [],
+   "secs": 0.29,
+   "ok": true
+  },
+  {
+   "i": 2,
+   "taglen": 64,
+   "bait": {
+    "page": "0xffff947ac2bd2000",
+    "run": 7,
+    "A": "0xffff947ac2bd2440",
+    "S": "0xffff947ac2bd2480",
+    "T": "0xffff947ac2bd24c0",
+    "owners": [
+     37,
+     33,
+     29
+    ]
+   },
+   "vehicle_attempts": 1,
+   "gi_census_after_prime": {
+    "counts": {
+     "live": 42
+    },
+    "bad": []
+   },
+   "anchor": {
+    "d": 18,
+    "d_off": "0x0",
+    "t": 32,
+    "t_off": "0x60",
+    "t_addr": "0xffff947ace888060",
+    "pairs": [
+     [
+      4,
+      12,
+      "0x180"
+     ],
+     [
+      11,
+      16,
+      "0x300"
+     ],
+     [
+      24,
+      0,
+      "0x3c0"
+     ]
+    ],
+    "n_avail": 14
+   },
+   "arm": {
+    "st1": 0,
+    "st2": 10067,
+    "armed": true,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ace888060",
+     "off": "0x60",
+     "seqid": "0x532700",
+     "status": "0xfa2a0000",
+     "uid": "0xffffffff",
+     "gid": "0xffffffff",
+     "gi": "0xfffffe0000000008",
+     "flavor": 0,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x1000000000000",
+     "gss": "0x53270000350000",
+     "datalen": 4096,
+     "opcnt": 1,
+     "flags": "0xe"
+    }
+   },
+   "window": {
+    "status": 11002,
+    "len": 4176,
+    "blob": true
+   },
+   "gi_steps": [
+    [
+     "arm",
+     {
+      "counts": {
+       "live": 42
+      },
+      "bad": []
+     }
+    ],
+    [
+     "forge_T",
+     {
+      "counts": {
+       "live": 41,
+       "dangling": 1
+      },
+      "bad": [
+       [
+        24,
+        "0xffff947ac1ec0188",
+        "usage=1975692014 ngroups=2082155904"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_S",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        4,
+        "0xffff947ac1ec0ce0",
+        "usage=1975690870 ngroups=336997760"
+       ],
+       [
+        24,
+        "0xffff947ac1ec0188",
+        "usage=1975692014 ngroups=2082155904"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_A",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        4,
+        "0xffff947ac1ec0ce0",
+        "usage=1975690870 ngroups=336997760"
+       ],
+       [
+        11,
+        "0xffff947ac1ec0728",
+        "usage=1975691766 ngroups=3692899712"
+       ],
+       [
+        24,
+        "0xffff947ac1ec0188",
+        "usage=1975692014 ngroups=2082155904"
+       ]
+      ]
+     }
+    ],
+    [
+     "disarm",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        11,
+        "0xffff947ac1ec0728",
+        "usage=1975691766 ngroups=3692899712"
+       ],
+       [
+        18,
+        "0xffff947ac1ec0c48",
+        "usage=1975690870 ngroups=3155570048"
+       ],
+       [
+        24,
+        "0xffff947ac1ec0188",
+        "usage=1975692014 ngroups=2082155904"
+       ]
+      ]
+     }
+    ]
+   ],
+   "forges": [
+    {
+     "kind": "T",
+     "src": 24,
+     "dst": 0,
+     "addr": "0xffff947ace8883c0",
+     "target": "0xffff947ac2bd24c0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 4,
+     "dst": 12,
+     "addr": "0xffff947ace888180",
+     "target": "0xffff947ac2bd2480",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 11,
+     "dst": 16,
+     "addr": "0xffff947ace888300",
+     "target": "0xffff947ac2bd2440",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "kind": "T",
+     "off": "0x319",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd24c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd24c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "S",
+     "off": "0xd9",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd2480",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd2480",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "A",
+     "off": "0x259",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd2440",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac2bd2440",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    }
+   ],
+   "disarm": {
+    "st": 0,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ace888060",
+     "off": "0x60",
+     "seqid": "0x0",
+     "status": "0x400000",
+     "uid": "0xfffffffe",
+     "gid": "0xfffffffe",
+     "gi": "0x0",
+     "flavor": 6,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x0",
+     "gss": "0x0",
+     "datalen": 0,
+     "opcnt": 0,
+     "flags": "0x0"
+    },
+    "clean": true
+   },
+   "safe_bad": [],
+   "gi_census_after_forge": {
+    "counts": {
+     "live": 36,
+     "dangling": 3
+    },
+    "bad": [
+     [
+      11,
+      "0xffff947ac1ec0728",
+      "usage=1975691766 ngroups=3692899712"
+     ],
+     [
+      18,
+      "0xffff947ac1ec0c48",
+      "usage=1975690870 ngroups=3155570048"
+     ],
+     [
+      24,
+      "0xffff947ac1ec0188",
+      "usage=1975692014 ngroups=2082155904"
+     ]
+    ]
+   },
+   "gi_unverifiable": [],
+   "gi_census_after_disarm": {
+    "counts": {
+     "live": 36,
+     "dangling": 3
+    },
+    "bad": [
+     [
+      11,
+      "0xffff947ac1ec0728",
+      "usage=1975691766 ngroups=3692899712"
+     ],
+     [
+      18,
+      "0xffff947ac1ec0c48",
+      "usage=1975690870 ngroups=3155570048"
+     ],
+     [
+      24,
+      "0xffff947ac1ec0188",
+      "usage=1975692014 ngroups=2082155904"
+     ]
+    ]
+   },
+   "vconn": [
+    "0xffff947ace851140"
+   ],
+   "destroy": {
+    "st": 0,
+    "secs": 0.004
+   },
+   "changed_kinds": {
+    "5": "conn",
+    "17": "victim",
+    "18": "victim",
+    "19": "victim"
+   },
+   "victims_are_bait_gis": [
+    true,
+    true,
+    true
+   ],
+   "freed": {
+    "changed_chunks": [
+     5,
+     17,
+     18,
+     19
+    ],
+    "victim_chunks": [
+     17,
+     18,
+     19
+    ],
+    "vconn_chunks": [],
+    "extra": [
+     5
+    ],
+    "exact": true,
+    "fp_after": {
+     "0xffff947ac2bd2440": "8fade8670aa6daf1",
+     "0xffff947ac2bd2480": "cfade8670aa6da31",
+     "0xffff947ac2bd24c0": "0f8955a57032258e"
+    }
+   },
+   "health": {
+    "ok": true,
+    "st": 0,
+    "why": "m2"
+   },
+   "oops": [],
+   "secs": 0.27,
+   "ok": true
+  },
+  {
+   "i": 3,
+   "taglen": 64,
+   "bait": {
+    "page": "0xffff947ace851000",
+    "run": 7,
+    "A": "0xffff947ace851740",
+    "S": "0xffff947ace851780",
+    "T": "0xffff947ace8517c0",
+    "owners": [
+     4,
+     12,
+     3
+    ]
+   },
+   "vehicle_attempts": 1,
+   "gi_census_after_prime": {
+    "counts": {
+     "live": 42
+    },
+    "bad": []
+   },
+   "anchor": {
+    "d": 17,
+    "d_off": "0x0",
+    "t": 3,
+    "t_off": "0x60",
+    "t_addr": "0xffff947ace888060",
+    "pairs": [
+     [
+      31,
+      23,
+      "0x180"
+     ],
+     [
+      24,
+      19,
+      "0x300"
+     ],
+     [
+      11,
+      35,
+      "0x3c0"
+     ]
+    ],
+    "n_avail": 14
+   },
+   "arm": {
+    "st1": 0,
+    "st2": 10067,
+    "armed": true,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ace888060",
+     "off": "0x60",
+     "seqid": "0x532700",
+     "status": "0xfa2a0000",
+     "uid": "0xffffffff",
+     "gid": "0xffffffff",
+     "gi": "0xfffffe0000000008",
+     "flavor": 0,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x1000000000000",
+     "gss": "0x53270000350000",
+     "datalen": 4096,
+     "opcnt": 1,
+     "flags": "0xe"
+    }
+   },
+   "window": {
+    "status": 11002,
+    "len": 4176,
+    "blob": true
+   },
+   "gi_steps": [
+    [
+     "arm",
+     {
+      "counts": {
+       "live": 41,
+       "dangling": 1
+      },
+      "bad": [
+       [
+        17,
+        "0xffff947ac1ec0098",
+        "usage=1975693142 ngroups=1813654912"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_T",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        17,
+        "0xffff947ac1ec0098",
+        "usage=1975693142 ngroups=1813654912"
+       ],
+       [
+        24,
+        "0xffff947ac1fdf090",
+        "usage=1976785126 ngroups=1693072512"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_S",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        17,
+        "0xffff947ac1ec0098",
+        "usage=1975693142 ngroups=1813654912"
+       ],
+       [
+        24,
+        "0xffff947ac1fdf090",
+        "usage=1976785126 ngroups=1693072512"
+       ],
+       [
+        31,
+        "0xffff947ac1ec06b8",
+        "usage=1975691494 ngroups=1276915072"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_A",
+     {
+      "counts": {
+       "live": 38,
+       "dangling": 4
+      },
+      "bad": [
+       [
+        11,
+        "0xffff947ac1ec0538",
+        "usage=1975692998 ngroups=3424595328"
+       ],
+       [
+        17,
+        "0xffff947ac1ec0098",
+        "usage=1975693142 ngroups=1813654912"
+       ],
+       [
+        24,
+        "0xffff947ac1fdf090",
+        "usage=1976785126 ngroups=1693072512"
+       ],
+       [
+        31,
+        "0xffff947ac1ec06b8",
+        "usage=1975691494 ngroups=1276915072"
+       ]
+      ]
+     }
+    ],
+    [
+     "disarm",
+     {
+      "counts": {
+       "live": 38,
+       "dangling": 4
+      },
+      "bad": [
+       [
+        11,
+        "0xffff947ac1ec0538",
+        "usage=1975692998 ngroups=3424595328"
+       ],
+       [
+        17,
+        "0xffff947ac1ec0098",
+        "usage=1975693142 ngroups=1813654912"
+       ],
+       [
+        24,
+        "0xffff947ac1fdf090",
+        "usage=1976785126 ngroups=1693072512"
+       ],
+       [
+        31,
+        "0xffff947ac1ec06b8",
+        "usage=1975691494 ngroups=1276915072"
+       ]
+      ]
+     }
+    ]
+   ],
+   "forges": [
+    {
+     "kind": "T",
+     "src": 24,
+     "dst": 19,
+     "addr": "0xffff947ace888300",
+     "target": "0xffff947ace8517c0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 31,
+     "dst": 23,
+     "addr": "0xffff947ace888180",
+     "target": "0xffff947ace851780",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 11,
+     "dst": 35,
+     "addr": "0xffff947ace8883c0",
+     "target": "0xffff947ace851740",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "kind": "T",
+     "off": "0x259",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace8517c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace8517c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "S",
+     "off": "0xd9",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace851780",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace851780",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "A",
+     "off": "0x319",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace851740",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace851740",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    }
+   ],
+   "disarm": {
+    "st": 0,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ace888060",
+     "off": "0x60",
+     "seqid": "0x0",
+     "status": "0x400000",
+     "uid": "0xfffffffe",
+     "gid": "0xfffffffe",
+     "gi": "0x0",
+     "flavor": 6,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x0",
+     "gss": "0x0",
+     "datalen": 0,
+     "opcnt": 0,
+     "flags": "0x0"
+    },
+    "clean": true
+   },
+   "safe_bad": [],
+   "gi_census_after_forge": {
+    "counts": {
+     "live": 35,
+     "dangling": 4
+    },
+    "bad": [
+     [
+      11,
+      "0xffff947ac1ec0538",
+      "usage=1975692998 ngroups=3424595328"
+     ],
+     [
+      17,
+      "0xffff947ac1ec0098",
+      "usage=1975693142 ngroups=1813654912"
+     ],
+     [
+      24,
+      "0xffff947ac1fdf090",
+      "usage=1976785126 ngroups=1693072512"
+     ],
+     [
+      31,
+      "0xffff947ac1ec06b8",
+      "usage=1975691494 ngroups=1276915072"
+     ]
+    ]
+   },
+   "gi_unverifiable": [],
+   "gi_census_after_disarm": {
+    "counts": {
+     "live": 35,
+     "dangling": 4
+    },
+    "bad": [
+     [
+      11,
+      "0xffff947ac1ec0538",
+      "usage=1975692998 ngroups=3424595328"
+     ],
+     [
+      17,
+      "0xffff947ac1ec0098",
+      "usage=1975693142 ngroups=1813654912"
+     ],
+     [
+      24,
+      "0xffff947ac1fdf090",
+      "usage=1976785126 ngroups=1693072512"
+     ],
+     [
+      31,
+      "0xffff947ac1ec06b8",
+      "usage=1975691494 ngroups=1276915072"
+     ]
+    ]
+   },
+   "vconn": [
+    "0xffff947ace8518c0"
+   ],
+   "destroy": {
+    "st": 0,
+    "secs": 0.001
+   },
+   "changed_kinds": {
+    "5": "conn",
+    "29": "victim",
+    "30": "victim",
+    "31": "victim",
+    "35": "conn"
+   },
+   "victims_are_bait_gis": [
+    true,
+    true,
+    true
+   ],
+   "freed": {
+    "changed_chunks": [
+     5,
+     29,
+     30,
+     31,
+     35
+    ],
+    "victim_chunks": [
+     29,
+     30,
+     31
+    ],
+    "vconn_chunks": [
+     35
+    ],
+    "extra": [
+     5
+    ],
+    "exact": true,
+    "fp_after": {
+     "0xffff947ace851740": "8f9ed06b069ee9f1",
+     "0xffff947ace851780": "cf9ed06b069ee931",
+     "0xffff947ace8517c0": "cf91d06b069ee971"
+    }
+   },
+   "health": {
+    "ok": true,
+    "st": 0,
+    "why": "m2"
+   },
+   "oops": [],
+   "secs": 0.3,
+   "ok": true
+  },
+  {
+   "i": 4,
+   "taglen": 64,
+   "bait": {
+    "page": "0xffff947ac1698000",
+    "run": 4,
+    "A": "0xffff947ac1698240",
+    "S": "0xffff947ac1698280",
+    "T": "0xffff947ac16982c0",
+    "owners": [
+     16,
+     18,
+     25
+    ]
+   },
+   "vehicle_attempts": 1,
+   "gi_census_after_prime": {
+    "counts": {
+     "live": 42
+    },
+    "bad": []
+   },
+   "anchor": {
+    "d": 21,
+    "d_off": "0x0",
+    "t": 40,
+    "t_off": "0x60",
+    "t_addr": "0xffff947ac3afa060",
+    "pairs": [
+     [
+      35,
+      7,
+      "0x120"
+     ],
+     [
+      15,
+      9,
+      "0x1e0"
+     ],
+     [
+      1,
+      14,
+      "0x2a0"
+     ]
+    ],
+    "n_avail": 19
+   },
+   "arm": {
+    "st1": 0,
+    "st2": 10067,
+    "armed": true,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac3afa060",
+     "off": "0x60",
+     "seqid": "0x532700",
+     "status": "0xfa2a0000",
+     "uid": "0xffffffff",
+     "gid": "0xffffffff",
+     "gi": "0xfffffe0000000008",
+     "flavor": 0,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x1000000000000",
+     "gss": "0x53270000350000",
+     "datalen": 4096,
+     "opcnt": 1,
+     "flags": "0xe"
+    }
+   },
+   "window": {
+    "status": 11002,
+    "len": 4176,
+    "blob": true
+   },
+   "gi_steps": [
+    [
+     "arm",
+     {
+      "counts": {
+       "live": 42
+      },
+      "bad": []
+     }
+    ],
+    [
+     "forge_T",
+     {
+      "counts": {
+       "live": 41,
+       "dangling": 1
+      },
+      "bad": [
+       [
+        35,
+        "0xffff947ac1ec0de0",
+        "usage=1975691022 ngroups=337063296"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_S",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        15,
+        "0xffff947ac1ec05c0",
+        "usage=1975692830 ngroups=874458496"
+       ],
+       [
+        35,
+        "0xffff947ac1ec0de0",
+        "usage=1975691022 ngroups=337063296"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_A",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        1,
+        "0xffff947ac1ec04f8",
+        "usage=1975690654 ngroups=203304320"
+       ],
+       [
+        15,
+        "0xffff947ac1ec05c0",
+        "usage=1975692830 ngroups=874458496"
+       ],
+       [
+        35,
+        "0xffff947ac1ec0de0",
+        "usage=1975691022 ngroups=337063296"
+       ]
+      ]
+     }
+    ],
+    [
+     "disarm",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        1,
+        "0xffff947ac1ec04f8",
+        "usage=1975690654 ngroups=203304320"
+       ],
+       [
+        21,
+        "0xffff947ac1ec0190",
+        "usage=1975692830 ngroups=1679502720"
+       ],
+       [
+        35,
+        "0xffff947ac1ec0de0",
+        "usage=1975691022 ngroups=337063296"
+       ]
+      ]
+     }
+    ]
+   ],
+   "forges": [
+    {
+     "kind": "T",
+     "src": 35,
+     "dst": 7,
+     "addr": "0xffff947ac3afa120",
+     "target": "0xffff947ac16982c0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 15,
+     "dst": 9,
+     "addr": "0xffff947ac3afa1e0",
+     "target": "0xffff947ac1698280",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 1,
+     "dst": 14,
+     "addr": "0xffff947ac3afa2a0",
+     "target": "0xffff947ac1698240",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "kind": "T",
+     "off": "0x79",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac16982c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac16982c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "S",
+     "off": "0x139",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1698280",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1698280",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "A",
+     "off": "0x1f9",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1698240",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1698240",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    }
+   ],
+   "disarm": {
+    "st": 0,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac3afa060",
+     "off": "0x60",
+     "seqid": "0x0",
+     "status": "0x400000",
+     "uid": "0xfffffffe",
+     "gid": "0xfffffffe",
+     "gi": "0x0",
+     "flavor": 6,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x0",
+     "gss": "0x0",
+     "datalen": 0,
+     "opcnt": 0,
+     "flags": "0x0"
+    },
+    "clean": true
+   },
+   "safe_bad": [],
+   "gi_census_after_forge": {
+    "counts": {
+     "live": 36,
+     "dangling": 3
+    },
+    "bad": [
+     [
+      1,
+      "0xffff947ac1ec04f8",
+      "usage=1975690654 ngroups=203304320"
+     ],
+     [
+      21,
+      "0xffff947ac1ec0190",
+      "usage=1975692830 ngroups=1679502720"
+     ],
+     [
+      35,
+      "0xffff947ac1ec0de0",
+      "usage=1975691022 ngroups=337063296"
+     ]
+    ]
+   },
+   "gi_unverifiable": [],
+   "gi_census_after_disarm": {
+    "counts": {
+     "live": 36,
+     "dangling": 3
+    },
+    "bad": [
+     [
+      1,
+      "0xffff947ac1ec04f8",
+      "usage=1975690654 ngroups=203304320"
+     ],
+     [
+      21,
+      "0xffff947ac1ec0190",
+      "usage=1975692830 ngroups=1679502720"
+     ],
+     [
+      35,
+      "0xffff947ac1ec0de0",
+      "usage=1975691022 ngroups=337063296"
+     ]
+    ]
+   },
+   "vconn": [
+    "0xffff947ace851380"
+   ],
+   "destroy": {
+    "st": 0,
+    "secs": 0.0
+   },
+   "changed_kinds": {
+    "9": "victim",
+    "10": "victim",
+    "11": "victim"
+   },
+   "victims_are_bait_gis": [
+    true,
+    true,
+    true
+   ],
+   "freed": {
+    "changed_chunks": [
+     9,
+     10,
+     11
+    ],
+    "victim_chunks": [
+     9,
+     10,
+     11
+    ],
+    "vconn_chunks": [],
+    "extra": [],
+    "exact": true,
+    "fp_after": {
+     "0xffff947ac1698240": "8f0b3c6409727cf1",
+     "0xffff947ac1698280": "cf0b3c6409727c31",
+     "0xffff947ac16982c0": "0f8955a573e6838e"
+    }
+   },
+   "health": {
+    "ok": true,
+    "st": 0,
+    "why": "m2"
+   },
+   "oops": [],
+   "secs": 1.67,
+   "ok": true
+  },
+  {
+   "i": 5,
+   "taglen": 64,
+   "bait": {
+    "page": "0xffff947ace851000",
+    "run": 3,
+    "A": "0xffff947ace851740",
+    "S": "0xffff947ace851780",
+    "T": "0xffff947ace8517c0",
+    "owners": [
+     0,
+     1,
+     2
+    ]
+   },
+   "vehicle_attempts": 1,
+   "gi_census_after_prime": {
+    "counts": {
+     "live": 42
+    },
+    "bad": []
+   },
+   "anchor": {
+    "d": 19,
+    "d_off": "0x0",
+    "t": 0,
+    "t_off": "0x60",
+    "t_addr": "0xffff947ac3afa060",
+    "pairs": [
+     [
+      5,
+      33,
+      "0x120"
+     ],
+     [
+      25,
+      31,
+      "0x1e0"
+     ],
+     [
+      39,
+      26,
+      "0x2a0"
+     ]
+    ],
+    "n_avail": 19
+   },
+   "arm": {
+    "st1": 0,
+    "st2": 10067,
+    "armed": true,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac3afa060",
+     "off": "0x60",
+     "seqid": "0x532700",
+     "status": "0xfa2a0000",
+     "uid": "0xffffffff",
+     "gid": "0xffffffff",
+     "gi": "0xfffffe0000000008",
+     "flavor": 0,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x1000000000000",
+     "gss": "0x53270000350000",
+     "datalen": 4096,
+     "opcnt": 1,
+     "flags": "0xe"
+    }
+   },
+   "window": {
+    "status": 11002,
+    "len": 4176,
+    "blob": true
+   },
+   "gi_steps": [
+    [
+     "arm",
+     {
+      "counts": {
+       "live": 42
+      },
+      "bad": []
+     }
+    ],
+    [
+     "forge_T",
+     {
+      "counts": {
+       "live": 41,
+       "dangling": 1
+      },
+      "bad": [
+       [
+        39,
+        "0xffff947ac1ec0c80",
+        "usage=1975692422 ngroups=1947610496"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_S",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        25,
+        "0xffff947ac1ec06d0",
+        "usage=1975690494 ngroups=605826432"
+       ],
+       [
+        39,
+        "0xffff947ac1ec0c80",
+        "usage=1975692422 ngroups=1947610496"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_A",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        5,
+        "0xffff947ac1ec0840",
+        "usage=1975692974 ngroups=3021090176"
+       ],
+       [
+        25,
+        "0xffff947ac1ec06d0",
+        "usage=1975690494 ngroups=605826432"
+       ],
+       [
+        39,
+        "0xffff947ac1ec0c80",
+        "usage=1975692422 ngroups=1947610496"
+       ]
+      ]
+     }
+    ],
+    [
+     "disarm",
+     {
+      "counts": {
+       "live": 38,
+       "dangling": 4
+      },
+      "bad": [
+       [
+        5,
+        "0xffff947ac1ec0840",
+        "usage=1975692974 ngroups=3021090176"
+       ],
+       [
+        19,
+        "0xffff947ac1ec0208",
+        "usage=1975690590 ngroups=4229442944"
+       ],
+       [
+        25,
+        "0xffff947ac1ec06d0",
+        "usage=1975690494 ngroups=605826432"
+       ],
+       [
+        39,
+        "0xffff947ac1ec0c80",
+        "usage=1975692422 ngroups=1947610496"
+       ]
+      ]
+     }
+    ]
+   ],
+   "forges": [
+    {
+     "kind": "T",
+     "src": 39,
+     "dst": 26,
+     "addr": "0xffff947ac3afa2a0",
+     "target": "0xffff947ace8517c0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 25,
+     "dst": 31,
+     "addr": "0xffff947ac3afa1e0",
+     "target": "0xffff947ace851780",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 5,
+     "dst": 33,
+     "addr": "0xffff947ac3afa120",
+     "target": "0xffff947ace851740",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "kind": "T",
+     "off": "0x1f9",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace8517c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace8517c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "S",
+     "off": "0x139",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace851780",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace851780",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "A",
+     "off": "0x79",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace851740",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ace851740",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    }
+   ],
+   "disarm": {
+    "st": 0,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac3afa060",
+     "off": "0x60",
+     "seqid": "0x0",
+     "status": "0x400000",
+     "uid": "0xfffffffe",
+     "gid": "0xfffffffe",
+     "gi": "0x0",
+     "flavor": 6,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x0",
+     "gss": "0x0",
+     "datalen": 0,
+     "opcnt": 0,
+     "flags": "0x0"
+    },
+    "clean": true
+   },
+   "safe_bad": [],
+   "gi_census_after_forge": {
+    "counts": {
+     "live": 35,
+     "dangling": 4
+    },
+    "bad": [
+     [
+      5,
+      "0xffff947ac1ec0840",
+      "usage=1975692974 ngroups=3021090176"
+     ],
+     [
+      19,
+      "0xffff947ac1ec0208",
+      "usage=1975690590 ngroups=4229442944"
+     ],
+     [
+      25,
+      "0xffff947ac1ec06d0",
+      "usage=1975690494 ngroups=605826432"
+     ],
+     [
+      39,
+      "0xffff947ac1ec0c80",
+      "usage=1975692422 ngroups=1947610496"
+     ]
+    ]
+   },
+   "gi_unverifiable": [],
+   "gi_census_after_disarm": {
+    "counts": {
+     "live": 35,
+     "dangling": 4
+    },
+    "bad": [
+     [
+      5,
+      "0xffff947ac1ec0840",
+      "usage=1975692974 ngroups=3021090176"
+     ],
+     [
+      19,
+      "0xffff947ac1ec0208",
+      "usage=1975690590 ngroups=4229442944"
+     ],
+     [
+      25,
+      "0xffff947ac1ec06d0",
+      "usage=1975690494 ngroups=605826432"
+     ],
+     [
+      39,
+      "0xffff947ac1ec0c80",
+      "usage=1975692422 ngroups=1947610496"
+     ]
+    ]
+   },
+   "vconn": [
+    "0xffff947ac57fb900"
+   ],
+   "destroy": {
+    "st": 0,
+    "secs": 0.0
+   },
+   "changed_kinds": {
+    "14": "conn",
+    "29": "victim",
+    "30": "victim",
+    "31": "victim"
+   },
+   "victims_are_bait_gis": [
+    true,
+    true,
+    true
+   ],
+   "freed": {
+    "changed_chunks": [
+     14,
+     29,
+     30,
+     31
+    ],
+    "victim_chunks": [
+     29,
+     30,
+     31
+    ],
+    "vconn_chunks": [],
+    "extra": [
+     14
+    ],
+    "exact": true,
+    "fp_after": {
+     "0xffff947ace851740": "8f9ed06b069ee9f1",
+     "0xffff947ace851780": "cf9ed06b069ee931",
+     "0xffff947ace8517c0": "0f8955a57c0a168e"
+    }
+   },
+   "health": {
+    "ok": true,
+    "st": 0,
+    "why": "m2"
+   },
+   "oops": [],
+   "secs": 0.25,
+   "ok": true
+  },
+  {
+   "i": 6,
+   "taglen": 64,
+   "bait": {
+    "page": "0xffff947ac57fb000",
+    "run": 13,
+    "A": "0xffff947ac57fb440",
+    "S": "0xffff947ac57fb480",
+    "T": "0xffff947ac57fb4c0",
+    "owners": [
+     23,
+     19,
+     17
+    ]
+   },
+   "vehicle_attempts": 1,
+   "gi_census_after_prime": {
+    "counts": {
+     "live": 42
+    },
+    "bad": []
+   },
+   "anchor": {
+    "d": 21,
+    "d_off": "0x0",
+    "t": 40,
+    "t_off": "0x60",
+    "t_addr": "0xffff947ac3afa060",
+    "pairs": [
+     [
+      35,
+      7,
+      "0x120"
+     ],
+     [
+      15,
+      9,
+      "0x1e0"
+     ],
+     [
+      1,
+      14,
+      "0x2a0"
+     ]
+    ],
+    "n_avail": 19
+   },
+   "arm": {
+    "st1": 0,
+    "st2": 10067,
+    "armed": true,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac3afa060",
+     "off": "0x60",
+     "seqid": "0x532700",
+     "status": "0xfa2a0000",
+     "uid": "0xffffffff",
+     "gid": "0xffffffff",
+     "gi": "0xfffffe0000000008",
+     "flavor": 0,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x1000000000000",
+     "gss": "0x53270000350000",
+     "datalen": 4096,
+     "opcnt": 1,
+     "flags": "0xe"
+    }
+   },
+   "window": {
+    "status": 11002,
+    "len": 4176,
+    "blob": true
+   },
+   "gi_steps": [
+    [
+     "arm",
+     {
+      "counts": {
+       "live": 42
+      },
+      "bad": []
+     }
+    ],
+    [
+     "forge_T",
+     {
+      "counts": {
+       "live": 41,
+       "dangling": 1
+      },
+      "bad": [
+       [
+        35,
+        "0xffff947ac1ec0d20",
+        "usage=1975690566 ngroups=3558288768"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_S",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        15,
+        "0xffff947ac1ec0d50",
+        "usage=1975690590 ngroups=2752982400"
+       ],
+       [
+        35,
+        "0xffff947ac1ec0d20",
+        "usage=1975690566 ngroups=3558288768"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_A",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        1,
+        "0xffff947ac1ec0480",
+        "usage=1975692326 ngroups=1948134784"
+       ],
+       [
+        15,
+        "0xffff947ac1ec0d50",
+        "usage=1975690590 ngroups=2752982400"
+       ],
+       [
+        35,
+        "0xffff947ac1ec0d20",
+        "usage=1975690566 ngroups=3558288768"
+       ]
+      ]
+     }
+    ],
+    [
+     "disarm",
+     {
+      "counts": {
+       "live": 38,
+       "dangling": 4
+      },
+      "bad": [
+       [
+        1,
+        "0xffff947ac1ec0480",
+        "usage=1975692326 ngroups=1948134784"
+       ],
+       [
+        15,
+        "0xffff947ac1ec0d50",
+        "usage=1975690590 ngroups=2752982400"
+       ],
+       [
+        21,
+        "0xffff947ac1ec0588",
+        "usage=1975690542 ngroups=2082418048"
+       ],
+       [
+        35,
+        "0xffff947ac1ec0d20",
+        "usage=1975690566 ngroups=3558288768"
+       ]
+      ]
+     }
+    ]
+   ],
+   "forges": [
+    {
+     "kind": "T",
+     "src": 35,
+     "dst": 7,
+     "addr": "0xffff947ac3afa120",
+     "target": "0xffff947ac57fb4c0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 15,
+     "dst": 9,
+     "addr": "0xffff947ac3afa1e0",
+     "target": "0xffff947ac57fb480",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 1,
+     "dst": 14,
+     "addr": "0xffff947ac3afa2a0",
+     "target": "0xffff947ac57fb440",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "kind": "T",
+     "off": "0x79",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac57fb4c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac57fb4c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "S",
+     "off": "0x139",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac57fb480",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac57fb480",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "A",
+     "off": "0x1f9",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac57fb440",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac57fb440",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    }
+   ],
+   "disarm": {
+    "st": 0,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac3afa060",
+     "off": "0x60",
+     "seqid": "0x0",
+     "status": "0x400000",
+     "uid": "0xfffffffe",
+     "gid": "0xfffffffe",
+     "gi": "0x0",
+     "flavor": 6,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x0",
+     "gss": "0x0",
+     "datalen": 0,
+     "opcnt": 0,
+     "flags": "0x0"
+    },
+    "clean": true
+   },
+   "safe_bad": [],
+   "gi_census_after_forge": {
+    "counts": {
+     "live": 35,
+     "dangling": 4
+    },
+    "bad": [
+     [
+      1,
+      "0xffff947ac1ec0480",
+      "usage=1975692326 ngroups=1948134784"
+     ],
+     [
+      15,
+      "0xffff947ac1ec0d50",
+      "usage=1975690590 ngroups=2752982400"
+     ],
+     [
+      21,
+      "0xffff947ac1ec0588",
+      "usage=1975690542 ngroups=2082418048"
+     ],
+     [
+      35,
+      "0xffff947ac1ec0d20",
+      "usage=1975690566 ngroups=3558288768"
+     ]
+    ]
+   },
+   "gi_unverifiable": [],
+   "gi_census_after_disarm": {
+    "counts": {
+     "live": 35,
+     "dangling": 4
+    },
+    "bad": [
+     [
+      1,
+      "0xffff947ac1ec0480",
+      "usage=1975692326 ngroups=1948134784"
+     ],
+     [
+      15,
+      "0xffff947ac1ec0d50",
+      "usage=1975690590 ngroups=2752982400"
+     ],
+     [
+      21,
+      "0xffff947ac1ec0588",
+      "usage=1975690542 ngroups=2082418048"
+     ],
+     [
+      35,
+      "0xffff947ac1ec0d20",
+      "usage=1975690566 ngroups=3558288768"
+     ]
+    ]
+   },
+   "vconn": [
+    "0xffff947ac57fbe00"
+   ],
+   "destroy": {
+    "st": 0,
+    "secs": 0.0
+   },
+   "changed_kinds": {
+    "17": "victim",
+    "18": "victim",
+    "19": "victim",
+    "36": "conn",
+    "56": "conn"
+   },
+   "victims_are_bait_gis": [
+    true,
+    true,
+    true
+   ],
+   "freed": {
+    "changed_chunks": [
+     17,
+     18,
+     19,
+     36,
+     56
+    ],
+    "victim_chunks": [
+     17,
+     18,
+     19
+    ],
+    "vconn_chunks": [
+     56
+    ],
+    "extra": [
+     36
+    ],
+    "exact": true,
+    "fp_after": {
+     "0xffff947ac57fb440": "8f3d2a600d644af1",
+     "0xffff947ac57fb480": "cf3d2a600d644a31",
+     "0xffff947ac57fb4c0": "0f372a600d644a71"
+    }
+   },
+   "health": {
+    "ok": true,
+    "st": 0,
+    "why": "m2"
+   },
+   "oops": [],
+   "secs": 0.23,
+   "ok": true
+  },
+  {
+   "i": 7,
+   "taglen": 64,
+   "bait": {
+    "page": "0xffff947ac1f1c000",
+    "run": 4,
+    "A": "0xffff947ac1f1c980",
+    "S": "0xffff947ac1f1c9c0",
+    "T": "0xffff947ac1f1ca00",
+    "owners": [
+     26,
+     21,
+     32
+    ]
+   },
+   "vehicle_attempts": 1,
+   "gi_census_after_prime": {
+    "counts": {
+     "live": 42
+    },
+    "bad": []
+   },
+   "anchor": {
+    "d": 23,
+    "d_off": "0x0",
+    "t": 37,
+    "t_off": "0x60",
+    "t_addr": "0xffff947ac398d060",
+    "pairs": [
+     [
+      0,
+      9,
+      "0x120"
+     ],
+     [
+      17,
+      11,
+      "0x1e0"
+     ],
+     [
+      3,
+      16,
+      "0x2a0"
+     ]
+    ],
+    "n_avail": 20
+   },
+   "arm": {
+    "st1": 0,
+    "st2": 10067,
+    "armed": true,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac398d060",
+     "off": "0x60",
+     "seqid": "0x532700",
+     "status": "0xfa2a0000",
+     "uid": "0xffffffff",
+     "gid": "0xffffffff",
+     "gi": "0xfffffe0000000008",
+     "flavor": 0,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x1000000000000",
+     "gss": "0x53270000350000",
+     "datalen": 4096,
+     "opcnt": 1,
+     "flags": "0xe"
+    }
+   },
+   "window": {
+    "status": 11002,
+    "len": 4176,
+    "blob": true
+   },
+   "gi_steps": [
+    [
+     "arm",
+     {
+      "counts": {
+       "live": 42
+      },
+      "bad": []
+     }
+    ],
+    [
+     "forge_T",
+     {
+      "counts": {
+       "dangling": 1,
+       "live": 41
+      },
+      "bad": [
+       [
+        0,
+        "0xffff947ac1ec0208",
+        "usage=1975692006 ngroups=4229442944"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_S",
+     {
+      "counts": {
+       "dangling": 2,
+       "live": 40
+      },
+      "bad": [
+       [
+        0,
+        "0xffff947ac1ec0208",
+        "usage=1975692006 ngroups=4229442944"
+       ],
+       [
+        17,
+        "0xffff947ac1ec0830",
+        "usage=1975689470 ngroups=3289525632"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_A",
+     {
+      "counts": {
+       "dangling": 3,
+       "live": 39
+      },
+      "bad": [
+       [
+        0,
+        "0xffff947ac1ec0208",
+        "usage=1975692006 ngroups=4229442944"
+       ],
+       [
+        3,
+        "0xffff947ac1ec0a18",
+        "usage=1975691894 ngroups=3960483200"
+       ],
+       [
+        17,
+        "0xffff947ac1ec0830",
+        "usage=1975689470 ngroups=3289525632"
+       ]
+      ]
+     }
+    ],
+    [
+     "disarm",
+     {
+      "counts": {
+       "dangling": 4,
+       "live": 38
+      },
+      "bad": [
+       [
+        0,
+        "0xffff947ac1ec0208",
+        "usage=1975692006 ngroups=4229442944"
+       ],
+       [
+        3,
+        "0xffff947ac1ec0a18",
+        "usage=1975691894 ngroups=3960483200"
+       ],
+       [
+        17,
+        "0xffff947ac1ec0830",
+        "usage=1975689470 ngroups=3289525632"
+       ],
+       [
+        23,
+        "0xffff947ac1ec05e0",
+        "usage=1975689830 ngroups=337587584"
+       ]
+      ]
+     }
+    ]
+   ],
+   "forges": [
+    {
+     "kind": "T",
+     "src": 0,
+     "dst": 9,
+     "addr": "0xffff947ac398d120",
+     "target": "0xffff947ac1f1ca00",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 17,
+     "dst": 11,
+     "addr": "0xffff947ac398d1e0",
+     "target": "0xffff947ac1f1c9c0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 3,
+     "dst": 16,
+     "addr": "0xffff947ac398d2a0",
+     "target": "0xffff947ac1f1c980",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "kind": "T",
+     "off": "0x79",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1ca00",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1ca00",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "S",
+     "off": "0x139",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1c9c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1c9c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "A",
+     "off": "0x1f9",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1c980",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1c980",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    }
+   ],
+   "disarm": {
+    "st": 0,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac398d060",
+     "off": "0x60",
+     "seqid": "0x0",
+     "status": "0x400000",
+     "uid": "0xfffffffe",
+     "gid": "0xfffffffe",
+     "gi": "0x0",
+     "flavor": 6,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x0",
+     "gss": "0x0",
+     "datalen": 0,
+     "opcnt": 0,
+     "flags": "0x0"
+    },
+    "clean": true
+   },
+   "safe_bad": [],
+   "gi_census_after_forge": {
+    "counts": {
+     "dangling": 4,
+     "live": 35
+    },
+    "bad": [
+     [
+      0,
+      "0xffff947ac1ec0208",
+      "usage=1975692006 ngroups=4229442944"
+     ],
+     [
+      3,
+      "0xffff947ac1ec0a18",
+      "usage=1975691894 ngroups=3960483200"
+     ],
+     [
+      17,
+      "0xffff947ac1ec0830",
+      "usage=1975689470 ngroups=3289525632"
+     ],
+     [
+      23,
+      "0xffff947ac1ec05e0",
+      "usage=1975689830 ngroups=337587584"
+     ]
+    ]
+   },
+   "gi_unverifiable": [],
+   "gi_census_after_disarm": {
+    "counts": {
+     "dangling": 4,
+     "live": 35
+    },
+    "bad": [
+     [
+      0,
+      "0xffff947ac1ec0208",
+      "usage=1975692006 ngroups=4229442944"
+     ],
+     [
+      3,
+      "0xffff947ac1ec0a18",
+      "usage=1975691894 ngroups=3960483200"
+     ],
+     [
+      17,
+      "0xffff947ac1ec0830",
+      "usage=1975689470 ngroups=3289525632"
+     ],
+     [
+      23,
+      "0xffff947ac1ec05e0",
+      "usage=1975689830 ngroups=337587584"
+     ]
+    ]
+   },
+   "vconn": [
+    "0xffff947ac1f1c3c0"
+   ],
+   "destroy": {
+    "st": 0,
+    "secs": 0.0
+   },
+   "changed_kinds": {
+    "15": "conn",
+    "38": "victim",
+    "39": "victim",
+    "40": "victim"
+   },
+   "victims_are_bait_gis": [
+    true,
+    true,
+    true
+   ],
+   "freed": {
+    "changed_chunks": [
+     15,
+     38,
+     39,
+     40
+    ],
+    "victim_chunks": [
+     38,
+     39,
+     40
+    ],
+    "vconn_chunks": [
+     15
+    ],
+    "extra": [],
+    "exact": true,
+    "fp_after": {
+     "0xffff947ac1f1c980": "cf40a46409ea3731",
+     "0xffff947ac1f1c9c0": "0f43a46409ea3771",
+     "0xffff947ac1f1ca00": "cf4aa46409ea34b1"
+    }
+   },
+   "health": {
+    "ok": true,
+    "st": 0,
+    "why": "m2"
+   },
+   "oops": [],
+   "secs": 0.24,
+   "ok": true
+  },
+  {
+   "i": 8,
+   "taglen": 64,
+   "bait": {
+    "page": "0xffff947ac1f1c000",
+    "run": 6,
+    "A": "0xffff947ac1f1c2c0",
+    "S": "0xffff947ac1f1c300",
+    "T": "0xffff947ac1f1c340",
+    "owners": [
+     39,
+     21,
+     8
+    ]
+   },
+   "vehicle_attempts": 1,
+   "gi_census_after_prime": {
+    "counts": {
+     "live": 42
+    },
+    "bad": []
+   },
+   "anchor": {
+    "d": 17,
+    "d_off": "0x0",
+    "t": 31,
+    "t_off": "0x60",
+    "t_addr": "0xffff947ac3641060",
+    "pairs": [
+     [
+      36,
+      3,
+      "0x120"
+     ],
+     [
+      11,
+      5,
+      "0x1e0"
+     ],
+     [
+      39,
+      10,
+      "0x2a0"
+     ]
+    ],
+    "n_avail": 20
+   },
+   "arm": {
+    "st1": 0,
+    "st2": 10067,
+    "armed": true,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac3641060",
+     "off": "0x60",
+     "seqid": "0x532700",
+     "status": "0xfa2a0000",
+     "uid": "0xffffffff",
+     "gid": "0xffffffff",
+     "gi": "0xfffffe0000000008",
+     "flavor": 0,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x1000000000000",
+     "gss": "0x53270000350000",
+     "datalen": 4096,
+     "opcnt": 1,
+     "flags": "0xe"
+    }
+   },
+   "window": {
+    "status": 11002,
+    "len": 4176,
+    "blob": true
+   },
+   "gi_steps": [
+    [
+     "arm",
+     {
+      "counts": {
+       "live": 41,
+       "dangling": 1
+      },
+      "bad": [
+       [
+        17,
+        "0xffff947ac1ec0628",
+        "usage=1975692702 ngroups=3692834176"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_T",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        17,
+        "0xffff947ac1ec0628",
+        "usage=1975692702 ngroups=3692834176"
+       ],
+       [
+        36,
+        "0xffff947ac1ec0458",
+        "usage=1975692886 ngroups=2887658880"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_S",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        11,
+        "0xffff947ac1ec0288",
+        "usage=1975692326 ngroups=2081959296"
+       ],
+       [
+        17,
+        "0xffff947ac1ec0628",
+        "usage=1975692702 ngroups=3692834176"
+       ],
+       [
+        36,
+        "0xffff947ac1ec0458",
+        "usage=1975692886 ngroups=2887658880"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_A",
+     {
+      "counts": {
+       "live": 38,
+       "dangling": 4
+      },
+      "bad": [
+       [
+        11,
+        "0xffff947ac1ec0288",
+        "usage=1975692326 ngroups=2081959296"
+       ],
+       [
+        17,
+        "0xffff947ac1ec0628",
+        "usage=1975692702 ngroups=3692834176"
+       ],
+       [
+        36,
+        "0xffff947ac1ec0458",
+        "usage=1975692886 ngroups=2887658880"
+       ],
+       [
+        39,
+        "0xffff947ac3756820",
+        "usage=2002502374 ngroups=3564287106"
+       ]
+      ]
+     }
+    ],
+    [
+     "disarm",
+     {
+      "counts": {
+       "live": 38,
+       "dangling": 4
+      },
+      "bad": [
+       [
+        11,
+        "0xffff947ac1ec0288",
+        "usage=1975692326 ngroups=2081959296"
+       ],
+       [
+        17,
+        "0xffff947ac1ec0628",
+        "usage=1975692702 ngroups=3692834176"
+       ],
+       [
+        36,
+        "0xffff947ac1ec0458",
+        "usage=1975692886 ngroups=2887658880"
+       ],
+       [
+        39,
+        "0xffff947ac3756820",
+        "usage=2002502374 ngroups=3564287106"
+       ]
+      ]
+     }
+    ]
+   ],
+   "forges": [
+    {
+     "kind": "T",
+     "src": 36,
+     "dst": 3,
+     "addr": "0xffff947ac3641120",
+     "target": "0xffff947ac1f1c340",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 11,
+     "dst": 5,
+     "addr": "0xffff947ac36411e0",
+     "target": "0xffff947ac1f1c300",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 39,
+     "dst": 10,
+     "addr": "0xffff947ac36412a0",
+     "target": "0xffff947ac1f1c2c0",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "kind": "T",
+     "off": "0x79",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1c340",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1c340",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "S",
+     "off": "0x139",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1c300",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1c300",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "A",
+     "off": "0x1f9",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1c2c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac1f1c2c0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    }
+   ],
+   "disarm": {
+    "st": 0,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac3641060",
+     "off": "0x60",
+     "seqid": "0x0",
+     "status": "0x400000",
+     "uid": "0xfffffffe",
+     "gid": "0xfffffffe",
+     "gi": "0x0",
+     "flavor": 6,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x0",
+     "gss": "0x0",
+     "datalen": 0,
+     "opcnt": 0,
+     "flags": "0x0"
+    },
+    "clean": true
+   },
+   "safe_bad": [],
+   "gi_census_after_forge": {
+    "counts": {
+     "live": 35,
+     "dangling": 4
+    },
+    "bad": [
+     [
+      11,
+      "0xffff947ac1ec0288",
+      "usage=1975692326 ngroups=2081959296"
+     ],
+     [
+      17,
+      "0xffff947ac1ec0628",
+      "usage=1975692702 ngroups=3692834176"
+     ],
+     [
+      36,
+      "0xffff947ac1ec0458",
+      "usage=1975692886 ngroups=2887658880"
+     ],
+     [
+      39,
+      "0xffff947ac3756820",
+      "usage=2002502374 ngroups=3564287106"
+     ]
+    ]
+   },
+   "gi_unverifiable": [],
+   "gi_census_after_disarm": {
+    "counts": {
+     "live": 35,
+     "dangling": 4
+    },
+    "bad": [
+     [
+      11,
+      "0xffff947ac1ec0288",
+      "usage=1975692326 ngroups=2081959296"
+     ],
+     [
+      17,
+      "0xffff947ac1ec0628",
+      "usage=1975692702 ngroups=3692834176"
+     ],
+     [
+      36,
+      "0xffff947ac1ec0458",
+      "usage=1975692886 ngroups=2887658880"
+     ],
+     [
+      39,
+      "0xffff947ac3756820",
+      "usage=2002502374 ngroups=3564287106"
+     ]
+    ]
+   },
+   "vconn": [
+    "0xffff947ac2abbac0"
+   ],
+   "destroy": {
+    "st": 0,
+    "secs": 0.0
+   },
+   "changed_kinds": {
+    "11": "victim",
+    "12": "victim",
+    "13": "victim",
+    "38": "conn"
+   },
+   "victims_are_bait_gis": [
+    true,
+    true,
+    true
+   ],
+   "freed": {
+    "changed_chunks": [
+     11,
+     12,
+     13,
+     38
+    ],
+    "victim_chunks": [
+     11,
+     12,
+     13
+    ],
+    "vconn_chunks": [],
+    "extra": [
+     38
+    ],
+    "exact": true,
+    "fp_after": {
+     "0xffff947ac1f1c2c0": "0f4aa46409ea3c71",
+     "0xffff947ac1f1c300": "4f4aa46409ea3db1",
+     "0xffff947ac1f1c340": "0f8955a5737ec20e"
+    }
+   },
+   "health": {
+    "ok": true,
+    "st": 0,
+    "why": "m2"
+   },
+   "oops": [],
+   "secs": 0.23,
+   "ok": true
+  },
+  {
+   "i": 9,
+   "taglen": 64,
+   "bait": {
+    "page": "0xffff947ac264c000",
+    "run": 4,
+    "A": "0xffff947ac264ce40",
+    "S": "0xffff947ac264ce80",
+    "T": "0xffff947ac264cec0",
+    "owners": [
+     6,
+     5,
+     9
+    ]
+   },
+   "vehicle_attempts": 1,
+   "gi_census_after_prime": {
+    "counts": {
+     "live": 42
+    },
+    "bad": []
+   },
+   "anchor": {
+    "d": 0,
+    "d_off": "0xc0",
+    "t": 28,
+    "t_off": "0x120",
+    "t_addr": "0xffff947ac3afa120",
+    "pairs": [
+     [
+      20,
+      26,
+      "0x1e0"
+     ],
+     [
+      34,
+      21,
+      "0x2a0"
+     ],
+     [
+      16,
+      8,
+      "0x360"
+     ]
+    ],
+    "n_avail": 15
+   },
+   "arm": {
+    "st1": 0,
+    "st2": 10067,
+    "armed": true,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac3afa120",
+     "off": "0x120",
+     "seqid": "0x532700",
+     "status": "0xfa2a0000",
+     "uid": "0xffffffff",
+     "gid": "0xffffffff",
+     "gi": "0xfffffe0000000008",
+     "flavor": 0,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x1000000000000",
+     "gss": "0x53270000350000",
+     "datalen": 4096,
+     "opcnt": 1,
+     "flags": "0xe"
+    }
+   },
+   "window": {
+    "status": 11002,
+    "len": 4176,
+    "blob": true
+   },
+   "gi_steps": [
+    [
+     "arm",
+     {
+      "counts": {
+       "dangling": 1,
+       "live": 41
+      },
+      "bad": [
+       [
+        0,
+        "0xffff947ac1fdf038",
+        "usage=1976783734 ngroups=3437902976"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_T",
+     {
+      "counts": {
+       "dangling": 2,
+       "live": 40
+      },
+      "bad": [
+       [
+        0,
+        "0xffff947ac1fdf038",
+        "usage=1976783734 ngroups=3437902976"
+       ],
+       [
+        16,
+        "0xffff947ac1fdf5b8",
+        "usage=1976785646 ngroups=1290747008"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_S",
+     {
+      "counts": {
+       "live": 40,
+       "dangling": 2
+      },
+      "bad": [
+       [
+        16,
+        "0xffff947ac1fdf5b8",
+        "usage=1976785646 ngroups=1290747008"
+       ],
+       [
+        34,
+        "0xffff947ac1fdf800",
+        "usage=1976783734 ngroups=4108467328"
+       ]
+      ]
+     }
+    ],
+    [
+     "forge_A",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        16,
+        "0xffff947ac1fdf5b8",
+        "usage=1976785646 ngroups=1290747008"
+       ],
+       [
+        20,
+        "0xffff947ac1fdf478",
+        "usage=1976786374 ngroups=2364423296"
+       ],
+       [
+        34,
+        "0xffff947ac1fdf800",
+        "usage=1976783734 ngroups=4108467328"
+       ]
+      ]
+     }
+    ],
+    [
+     "disarm",
+     {
+      "counts": {
+       "live": 39,
+       "dangling": 3
+      },
+      "bad": [
+       [
+        16,
+        "0xffff947ac1fdf5b8",
+        "usage=1976785646 ngroups=1290747008"
+       ],
+       [
+        20,
+        "0xffff947ac1fdf478",
+        "usage=1976786374 ngroups=2364423296"
+       ],
+       [
+        34,
+        "0xffff947ac1fdf800",
+        "usage=1976783734 ngroups=4108467328"
+       ]
+      ]
+     }
+    ]
+   ],
+   "forges": [
+    {
+     "kind": "T",
+     "src": 16,
+     "dst": 8,
+     "addr": "0xffff947ac3afa360",
+     "target": "0xffff947ac264cec0",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "S",
+     "src": 34,
+     "dst": 21,
+     "addr": "0xffff947ac3afa2a0",
+     "target": "0xffff947ac264ce80",
+     "st": 0,
+     "ok": true
+    },
+    {
+     "kind": "A",
+     "src": 20,
+     "dst": 26,
+     "addr": "0xffff947ac3afa1e0",
+     "target": "0xffff947ac264ce40",
+     "st": 0,
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "kind": "T",
+     "off": "0x1f9",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac264cec0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac264cec0",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "S",
+     "off": "0x139",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac264ce80",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac264ce80",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    },
+    {
+     "kind": "A",
+     "off": "0x79",
+     "pass_": true,
+     "leak": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac264ce40",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     },
+     "kc": {
+      "uid": "0x12345678",
+      "prin": "0xffff947ac264ce40",
+      "gi": "0x0",
+      "rawp": "0x0",
+      "targ": "0x0",
+      "gss": "0x0",
+      "flags": "0xe",
+      "datalen": 0
+     }
+    }
+   ],
+   "disarm": {
+    "st": 0,
+    "slot": {
+     "i": null,
+     "addr": "0xffff947ac3afa120",
+     "off": "0x120",
+     "seqid": "0x0",
+     "status": "0x400000",
+     "uid": "0xfffffffe",
+     "gid": "0xfffffffe",
+     "gi": "0x0",
+     "flavor": 6,
+     "rawp": "0x0",
+     "prin": "0x0",
+     "targ": "0x0",
+     "gss": "0x0",
+     "datalen": 0,
+     "opcnt": 0,
+     "flags": "0x0"
+    },
+    "clean": true
+   },
+   "safe_bad": [],
+   "gi_census_after_forge": {
+    "counts": {
+     "live": 36,
+     "dangling": 3
+    },
+    "bad": [
+     [
+      16,
+      "0xffff947ac1fdf5b8",
+      "usage=1976785646 ngroups=1290747008"
+     ],
+     [
+      20,
+      "0xffff947ac1fdf478",
+      "usage=1976786374 ngroups=2364423296"
+     ],
+     [
+      34,
+      "0xffff947ac1fdf800",
+      "usage=1976783734 ngroups=4108467328"
+     ]
+    ]
+   },
+   "gi_unverifiable": [],
+   "gi_census_after_disarm": {
+    "counts": {
+     "live": 36,
+     "dangling": 3
+    },
+    "bad": [
+     [
+      16,
+      "0xffff947ac1fdf5b8",
+      "usage=1976785646 ngroups=1290747008"
+     ],
+     [
+      20,
+      "0xffff947ac1fdf478",
+      "usage=1976786374 ngroups=2364423296"
+     ],
+     [
+      34,
+      "0xffff947ac1fdf800",
+      "usage=1976783734 ngroups=4108467328"
+     ]
+    ]
+   },
+   "vconn": [
+    "0xffff947ac1486e00"
+   ],
+   "destroy": {
+    "st": 0,
+    "secs": 0.0
+   },
+   "changed_kinds": {
+    "30": "conn",
+    "57": "victim",
+    "58": "victim",
+    "59": "victim"
+   },
+   "victims_are_bait_gis": [
+    true,
+    true,
+    true
+   ],
+   "freed": {
+    "changed_chunks": [
+     30,
+     57,
+     58,
+     59
+    ],
+    "victim_chunks": [
+     57,
+     58,
+     59
+    ],
+    "vconn_chunks": [],
+    "extra": [
+     30
+    ],
+    "exact": true,
+    "fp_after": {
+     "0xffff947ac264ce40": "8f4731670a7f30f1",
+     "0xffff947ac264ce80": "cf4731670a7f3031",
+     "0xffff947ac264cec0": "0f8955a570ebcf8e"
+    }
+   },
+   "health": {
+    "ok": true,
+    "st": 0,
+    "why": "m2"
+   },
+   "oops": [],
+   "secs": 0.76,
+   "ok": true
+  }
+ ],
+ "_log": [
+  "[P0] up 0s carrier=d2d40a6bc8506c52 opensid=d2d40a6bc8506c52 segs=3",
+  "[m2 00] anchor=18 pairs=3 forge=[True, True, True] disarm=True destroy=0 exact=True health=True err=None 0.3s",
+  "[m2 01] anchor=17 pairs=3 forge=[True, True, True] disarm=True destroy=0 exact=True health=True err=None 0.29s",
+  "[m2 02] anchor=18 pairs=3 forge=[True, True, True] disarm=True destroy=0 exact=True health=True err=None 0.27s",
+  "[m2 03] anchor=17 pairs=3 forge=[True, True, True] disarm=True destroy=0 exact=True health=True err=None 0.3s",
+  "[m2 04] anchor=21 pairs=3 forge=[True, True, True] disarm=True destroy=0 exact=True health=True err=None 1.67s",
+  "[m2 05] anchor=19 pairs=3 forge=[True, True, True] disarm=True destroy=0 exact=True health=True err=None 0.25s",
+  "[m2 06] anchor=21 pairs=3 forge=[True, True, True] disarm=True destroy=0 exact=True health=True err=None 0.23s",
+  "[m2 07] anchor=23 pairs=3 forge=[True, True, True] disarm=True destroy=0 exact=True health=True err=None 0.24s",
+  "[m2 08] anchor=17 pairs=3 forge=[True, True, True] disarm=True destroy=0 exact=True health=True err=None 0.23s",
+  "[m2 09] anchor=0 pairs=3 forge=[True, True, True] disarm=True destroy=0 exact=True health=True err=None 0.76s",
+  "[m2] 3-forge + one-op DESTROY: 10/10 = 100.0% [72.2,100.0]"
+ ]
+}

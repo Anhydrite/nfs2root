@@ -1,0 +1,33 @@
+{
+ "arm": {
+  "store": 0,
+  "slot": "seqid=0x0 status=0xfa400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xffff9659447101e0 flav=0",
+  "checks": {
+   "status": false,
+   "datalen": true,
+   "opcnt": true,
+   "flags": true,
+   "cred": false
+  },
+  "targ": "0x0"
+ },
+ "replay": {
+  "seqid": "0x0",
+  "status": 16634,
+  "blob": 4096,
+  "live": true,
+  "slot_after": "seqid=0x0 status=0xfa400000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xffff965944710c40 flav=0",
+  "w0": "4ca48d7cdc59d4d8",
+  "new_gi": "0xffff965944710c40",
+  "new_gi_hdr": "0100000000000000"
+ },
+ "replay2": {
+  "seqid": "0x0",
+  "status": 16634,
+  "blob": 4096
+ },
+ "uaf": {
+  "b0_gi": "0xffff9659447101e0",
+  "w0": "4ca48d7cdc59d4d8"
+ }
+}

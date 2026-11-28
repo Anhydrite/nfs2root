@@ -1,0 +1,18 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run v1 --n 10 --vslots 42 --discover kcore --json /home/lab/nfs2root/experiments/zg_v1k10.json
+[P0] up 0s rpc=6 carrier=4dff0a6b9d9a29a0
+[v1 00] disc=None bait=11 anchor=6 arm=True final=True post_safe=[] destroy=0 freed={'T': 16, 'S': 16, 'A': 15} lifo=True healthy=True err=None 0.4s
+[v1 01] disc=None bait=3 anchor=20 arm=True final=True post_safe=[] destroy=0 freed={'T': 16, 'S': 16, 'A': 15} lifo=True healthy=True err=None 0.5s
+[v1 02] disc=None bait=8 anchor=6 arm=True final=True post_safe=[] destroy=0 freed={'T': 16, 'S': 16, 'A': 15} lifo=True healthy=True err=None 0.5s
+[v1 03] disc=None bait=3 anchor=19 arm=True final=True post_safe=[] destroy=0 freed={'T': 16, 'S': 16, 'A': 15} lifo=True healthy=True err=None 0.5s
+[v1 04] disc=None bait=5 anchor=7 arm=True final=True post_safe=[] destroy=0 freed={'T': 16, 'S': 15, 'A': 16} lifo=True healthy=True err=None 0.4s
+[v1 05] disc=None bait=4 anchor=19 arm=True final=True post_safe=[] destroy=0 freed={'T': 15, 'S': 16, 'A': 16} lifo=True healthy=True err=None 7.7s
+[v1 06] disc=None bait=6 anchor=7 arm=True final=True post_safe=[] destroy=0 freed={'T': 15, 'S': 16, 'A': 16} lifo=True healthy=True err=None 8.7s
+[v1 07] disc=None bait=5 anchor=19 arm=True final=True post_safe=[] destroy=0 freed={'T': 16, 'S': 15, 'A': 16} lifo=True healthy=True err=None 10.7s
+[v1 08] disc=None bait=6 anchor=7 arm=True final=True post_safe=[] destroy=0 freed={'T': 15, 'S': 16, 'A': 16} lifo=True healthy=True err=None 7.3s
+[v1 09] disc=None bait=8 anchor=19 arm=True final=True post_safe=[] destroy=0 freed={'T': 15, 'S': 16, 'A': 16} lifo=True healthy=True err=None 1.0s
+[v1] 10/10 ok (100.0% [72.2,100.0])
+[drive] rc=0

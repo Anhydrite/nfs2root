@@ -1,0 +1,23 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q2 --cells verify --n 1 --variants 8:4 --json /home/lab/nfs2root/experiments/rate_kestrel_q2v.json
+[P0] up 0s rpc=6 carrier=b2c30a6b443c3119
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1660, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 1621, in main
+    return dict(q1=mode_q1, q2=mode_q2, q3=mode_q3)[a.mode](a)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 925, in mode_q2
+    out["verify"] = q2_verify(lab)
+  File "/home/lab/nfs2root/experiments/./rate_kestrel.py", line 673, in q2_verify
+    out["sess"] = "%#x" % sess
+TypeError: %x format: an integer is required, not NoneType
+[drive] rc=1
+[drive] reset inst-2
+[drive] nfsd up + grace
+[multi][!] inst-2: not running; ./lab/multi.sh up 2
+[drive] run q2 --cells verify --n 1 --variants 8:4 --json /home/lab/nfs2root/experiments/rate_kestrel_q2v.json
+[multi][!] inst-2: not running; ./lab/multi.sh up 2
+[drive] rc=1

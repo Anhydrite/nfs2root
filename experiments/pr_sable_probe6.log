@@ -1,0 +1,116 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (15s)
+Connection to 127.0.0.1 closed by remote host.
+[drive] run probe --cells pre=48 --json /home/lab/nfs2root/experiments/pr_sable_probe6.json
+[multi][!] inst-2: not running; ./lab/multi.sh up 2
+[drive] rc=1
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (90s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run probe --cells pre=48 --json /home/lab/nfs2root/experiments/pr_sable_probe6.json
+[P0] up 0s rpc=6 carrier=4ee20a6b7de40a68
+{
+ "create_unprimed_42slots": {
+  "slabs": {},
+  "total_objects": {},
+  "objects_partial": {}
+ },
+ "prime_1_slot_14gids": {
+  "slabs": {},
+  "total_objects": {},
+  "objects_partial": {}
+ },
+ "prime_41_more": {
+  "slabs": {},
+  "total_objects": {},
+  "objects_partial": {}
+ },
+ "prespray_48_x42": {
+  "slabs": {},
+  "total_objects": {},
+  "objects_partial": {}
+ },
+ "_counters_create": {
+  "c64": {
+   "objects": "768 N0=768",
+   "slabs": "12 N0=12",
+   "cpu_slabs": "6 N0=6",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "5(5) C0=5(5)",
+   "objects_partial": "0"
+  },
+  "c96": {
+   "objects": "1722 N0=1722",
+   "slabs": "41 N0=41",
+   "cpu_slabs": "1 N0=1",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "0(0)",
+   "objects_partial": "0"
+  }
+ },
+ "victim_create": {
+  "slabs": {},
+  "total_objects": {},
+  "objects_partial": {}
+ },
+ "victim_prime": {
+  "slabs": {},
+  "total_objects": {},
+  "objects_partial": {}
+ },
+ "_counters_end": {
+  "c64": {
+   "objects": "768 N0=768",
+   "slabs": "12 N0=12",
+   "cpu_slabs": "6 N0=6",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "5(5) C0=5(5)",
+   "objects_partial": "0"
+  },
+  "c96": {
+   "objects": "1722 N0=1722",
+   "slabs": "41 N0=41",
+   "cpu_slabs": "1 N0=1",
+   "partial": "0",
+   "cpu_partial": "30",
+   "slabs_cpu_partial": "0(0)",
+   "objects_partial": "0"
+  }
+ },
+ "victim": {
+  "sid": "4ee20a6b7de40a683400000000000000",
+  "gid0": 31502,
+  "anchors": 0,
+  "slots_per_page": {
+   "18446629639750287360": 3,
+   "18446629639750291456": 39
+  },
+  "one_page": false,
+  "n_gi_pages": 2,
+  "own_hi": [],
+  "gi_page_hist": {
+   "37323": 39,
+   "37290": 3
+  },
+  "pages": [],
+  "run3": false,
+  "run3_all": false,
+  "vote2": false,
+  "joint": false,
+  "joint_leak": false,
+  "best_n_live": 0,
+  "best_run_live": 0,
+  "gi_adjacent": false,
+  "gi_instances": 0,
+  "diag": []
+ }
+}
+cost {'rpc': 2156, 'secs': 0.28}
+[drive] rc=0

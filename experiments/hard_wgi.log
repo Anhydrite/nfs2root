@@ -1,0 +1,7 @@
+# hard_inst2.py mode=wgi n=1 2026-11-28 10:57:43
+[P0] physmap segment 0xffff965940100000-0xffff9659fffdd000 (2 GiB), scan default 0x40000000
+[P0] carrier=0eb20a6be745f868 opensid=0eb20a6be745f868 export fh=36 bytes
+[wgi] W0=0xffff965944710320 (slot B0 seqid=0x1 status=0x00000000 datalen=0 opcnt=1 flags=0x0c uid=0xffffffff gid=0xffffffff gi=0xffff965944710320 flav=0) usage=1 ngroups=0 raw=0100000000000000
+[wgi] arm stores 0/OK/10067/CONN_NOT_BOUND -> seqid=0x532700 status=0xfa2a0000 datalen=4096 opcnt=1 flags=0x0e uid=0xffffffff gid=0xffffffff gi=0xffff965944710320 flav=0
+[wgi] W0 usage after arm = 1 (no reference taken by the OOB copy)
+[wgi] (a) replay seqid=0x532700 -> 11002/REPLAY_CACHE blob=4096 live=True

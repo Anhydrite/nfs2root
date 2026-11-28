@@ -1,0 +1,191 @@
+
+# === run groom=G1 target=120 out=adjN_G1.jsonl destruct=0 t=2026-11-28T09:13:50
+[run] RECLAIM_COMPLETE -> 0
+[run] clid=f29a0a6b87dfe479 carrier=f29a0a6b87dfe4790100000000000000 slide_gt=0x10400000
+# groom setup: {}
+  [k000] G1 ok t=34@0xf60 next=0xffff955655af5000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.12s)
+  [k001] G1 ok t=9@0xf60 next=0xffff955642394000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.07s)
+  [k002] G1 ok t=6@0xf60 next=0xffff9556440a7000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.07s)
+  [k003] G1 ok t=3@0xf60 next=0xffff955642ebc000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.07s)
+  [k004] G1 ok t=26@0xf60 next=0xffff955642392000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.13s)
+  [k005] G1 ok t=6@0xf60 next=0xffff955655baf000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.43s)
+  [k006] skipped (no 0xF60 slot in 8 sessions); not counted
+  [k006] G1 ok t=21@0xf60 next=0xffff955655bd7000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.17s)
+  [k007] G1 ok t=20@0xf60 next=0xffff955655b9a000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.40s)
+  [k008] skipped (no 0xF60 slot in 8 sessions); not counted
+  [k008] skipped (blob != kcore); not counted
+  [k008] G1 ok t=41@0xf60 next=0xffff955655b9b000 kind=b/slide2 conns=0 gi_ours=0 tw=32 s2=0x10400000 vote_ok=True (1.71s)
+  [k009] G1 ok t=21@0xf60 next=0xffff955659c45000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (4.16s)
+  [k010] G1 ok t=41@0xf60 next=0xffff955659c2f000 kind=a/gi conns=49 gi_ours=13 tw=49 s2=- vote_ok=False (1.45s)
+        gi page+0x100 va=0xffff955659c2f100 v0010.s08 slot=s08 same_as_kcore=True
+        gi page+0x200 va=0xffff955659c2f200 v0008.s41 slot=None same_as_kcore=True
+        gi page+0x300 va=0xffff955659c2f300 v0010.s05 slot=s05 same_as_kcore=True
+        gi page+0x340 va=0xffff955659c2f340 v0010.s03 slot=s03 same_as_kcore=True
+        conn page+0x00 xp=0xffff955659c0c000 cb=0xffffffffc0795e10 ses=0xffff955642040600 flags=1
+        conn page+0x40 xp=0xffff955655b68000 cb=0xffffffffc0795e10 ses=0xffff955642040600 flags=1
+        conn page+0x80 xp=0xffff955655b1a000 cb=0xffffffffc0795e10 ses=0xffff955642040600 flags=1
+  [k011] G1 ok t=22@0xf60 next=0xffff955655bcf000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (3.65s)
+  [k012] G1 ok t=30@0xf60 next=0xffff955659c13000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.66s)
+  [k013] G1 ok t=6@0xf60 next=0xffff955659c34000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.80s)
+  [k014] G1 ok t=32@0xf60 next=0xffff955659c33000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.07s)
+  [k015] G1 ok t=30@0xf60 next=0xffff955659ca1000 kind=s/slot conns=0 gi_ours=0 tw=64 s2=- vote_ok=False (0.75s)
+  [k016] G1 ok t=21@0xf60 next=0xffff955659c5b000 kind=s/slot conns=0 gi_ours=0 tw=64 s2=- vote_ok=False (0.82s)
+  [k017] G1 ok t=32@0xf60 next=0xffff955659c37000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (2.83s)
+  [k018] G1 ok t=4@0xf60 next=0xffff955659c98000 kind=s/slot conns=0 gi_ours=0 tw=64 s2=- vote_ok=False (1.90s)
+  [k019] G1 ok t=12@0xf60 next=0xffff955659cb2000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (1.60s)
+  [k020] G1 ok t=26@0xf60 next=0xffff955659cd9000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (1.71s)
+  [k021] G1 ok t=25@0xf60 next=0xffff955659d16000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.76s)
+  [k022] G1 ok t=25@0xf60 next=0xffff955659d0e000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.76s)
+  [k023] G1 ok t=6@0xf60 next=0xffff955659d13000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (4.95s)
+  [k024] G1 ok t=0@0xf60 next=0xffff955659cfe000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (4.44s)
+  [k025] G1 ok t=1@0xf60 next=0xffff955659d01000 kind=b/slide2 conns=0 gi_ours=0 tw=32 s2=0x10400000 vote_ok=True (2.07s)
+  [k026] G1 ok t=23@0xf60 next=0xffff955659d6d000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (4.93s)
+  [k027] G1 ok t=19@0xf60 next=0xffff955659d84000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (3.81s)
+  [k028] G1 ok t=40@0xf60 next=0xffff955655ad2000 kind=s/slot conns=0 gi_ours=0 tw=64 s2=- vote_ok=False (7.77s)
+  [k029] G1 ok t=41@0xf60 next=0xffff95564410a000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.46s)
+  [k030] G1 ok t=13@0xf60 next=0xffff9556440d0000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.74s)
+  [k031] G1 ok t=21@0xf60 next=0xffff955659db6000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (3.17s)
+  [k032] G1 ok t=24@0xf60 next=0xffff955659d66000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (2.21s)
+  [k033] G1 ok t=35@0xf60 next=0xffff955655ae8000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.90s)
+  [k034] skipped (blob != kcore); not counted
+  [k034] G1 ok t=1@0xf60 next=0xffff955659d88000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.80s)
+  [k035] G1 ok t=37@0xf60 next=0xffff955659d68000 kind=s/slot conns=0 gi_ours=0 tw=64 s2=- vote_ok=False (0.85s)
+  [k036] G1 ok t=9@0xf60 next=0xffff955659dd8000 kind=b/slide2 conns=0 gi_ours=0 tw=31 s2=0x10400000 vote_ok=True (1.08s)
+  [k037] G1 ok t=7@0xf60 next=0xffff955659ea5000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (3.77s)
+  [k038] G1 ok t=20@0xf60 next=0xffff955659e6d000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.75s)
+  [k039] G1 ok t=23@0xf60 next=0xffff955659e91000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.05s)
+  [k040] G1 ok t=17@0xf60 next=0xffff955655af3000 kind=a/gi conns=5 gi_ours=56 tw=5 s2=- vote_ok=False (0.67s)
+        gi page+0x00 va=0xffff955655af3000 v0004.s06 slot=None same_as_kcore=True
+        gi page+0x40 va=0xffff955655af3040 v0008.s34 slot=None same_as_kcore=True
+        gi page+0x80 va=0xffff955655af3080 v0004.s04 slot=None same_as_kcore=True
+        gi page+0xc0 va=0xffff955655af30c0 v0008.s32 slot=None same_as_kcore=True
+        conn page+0x1c0 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955644bec200 flags=1
+        conn page+0x6c0 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955642b64a00 flags=1
+        conn page+0x940 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff95564345acc0 flags=1
+  [k041] G1 ok t=29@0xf60 next=0xffff955659e52000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.85s)
+  [k042] G1 ok t=6@0xf60 next=0xffff955659e57000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (0.83s)
+  [k043] G1 ok t=10@0xf60 next=0xffff955659dd7000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (2.10s)
+  [k044] G1 ok t=18@0xf60 next=0xffff955659e02000 kind=b/slide2 conns=0 gi_ours=0 tw=19 s2=0x10400000 vote_ok=True (1.19s)
+  [k045] G1 ok t=10@0xf60 next=0xffff955659ee8000 kind=b/slide2 conns=0 gi_ours=0 tw=19 s2=0x10400000 vote_ok=True (1.02s)
+  [k046] G1 ok t=34@0xf60 next=0xffff955659e7e000 kind=a/gi conns=2 gi_ours=54 tw=18 s2=- vote_ok=False (1.53s)
+        gi page+0x00 va=0xffff955659e7e000 v0038.s03 slot=None same_as_kcore=True
+        gi page+0x40 va=0xffff955659e7e040 v0036.s11 slot=None same_as_kcore=True
+        gi page+0x80 va=0xffff955659e7e080 v0036.s40 slot=None same_as_kcore=True
+        gi page+0xc0 va=0xffff955659e7e0c0 v0036.s13 slot=None same_as_kcore=True
+        conn page+0x240 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955659e6e900 flags=1
+        conn page+0xc80 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955659e37600 flags=1
+  [k047] G1 ok t=7@0xf60 next=0xffff955659e04000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.58s)
+  [k048] G1 ok t=33@0xf60 next=0xffff955659e12000 kind=s/slot conns=0 gi_ours=0 tw=64 s2=- vote_ok=False (1.35s)
+  [k049] G1 ok t=14@0xf60 next=0xffff955659eb2000 kind=a/gi conns=2 gi_ours=55 tw=4 s2=- vote_ok=False (0.63s)
+        gi page+0x00 va=0xffff955659eb2000 v0045.s39 slot=None same_as_kcore=True
+        gi page+0x40 va=0xffff955659eb2040 v0043.s14 slot=None same_as_kcore=True
+        gi page+0x80 va=0xffff955659eb2080 v0045.s41 slot=None same_as_kcore=True
+        gi page+0xc0 va=0xffff955659eb20c0 v0043.s16 slot=None same_as_kcore=True
+        conn page+0x7c0 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955659e1ff00 flags=1
+        conn page+0x880 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955659e1f3c0 flags=1
+  [k050] G1 ok t=28@0xf60 next=0xffff95564281a000 kind=s/slot conns=0 gi_ours=0 tw=64 s2=- vote_ok=False (0.71s)
+  [k051] G1 ok t=7@0xf60 next=0xffff955659f0c000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (4.45s)
+  [k052] G1 ok t=3@0xf60 next=0xffff95564280d000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (3.50s)
+  [k053] skipped (blob != kcore); not counted
+  [k053] G1 ok t=1@0xf60 next=0xffff955655b05000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (6.56s)
+  [k054] G1 ok t=21@0xf60 next=0xffff955642857000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.42s)
+  [k055] skipped (no 0xF60 slot in 8 sessions); not counted
+  [k055] G1 ok t=20@0xf60 next=0xffff955642a4c000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.53s)
+  [k056] G1 ok t=39@0xf60 next=0xffff955655b19000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (2.78s)
+  [k057] G1 ok t=2@0xf60 next=0xffff955659eee000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (2.99s)
+  [k058] G1 ok t=11@0xf60 next=0xffff955659ee9000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (0.60s)
+  [k059] G1 ok t=3@0xf60 next=0xffff955659f5e000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (2.81s)
+  [k060] G1 ok t=3@0xf60 next=0xffff955659efa000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.25s)
+  [k061] G1 ok t=9@0xf60 next=0xffff955642333000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (5.37s)
+  [k062] G1 ok t=5@0xf60 next=0xffff955659f97000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.17s)
+  [k063] G1 ok t=10@0xf60 next=0xffff955659f93000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (0.10s)
+  [k064] G1 ok t=39@0xf60 next=0xffff955659ddb000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (0.10s)
+  [k065] G1 ok t=24@0xf60 next=0xffff95564232e000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.10s)
+  [k066] G1 ok t=14@0xf60 next=0xffff955655b2b000 kind=a/gi conns=42 gi_ours=20 tw=42 s2=- vote_ok=False (0.08s)
+        gi page+0x40 va=0xffff955655b2b040 v0066.s01 slot=s01 same_as_kcore=True
+        gi page+0x300 va=0xffff955655b2b300 v0064.s39 slot=None same_as_kcore=True
+        gi page+0x340 va=0xffff955655b2b340 v0064.s41 slot=None same_as_kcore=True
+        gi page+0x380 va=0xffff955655b2b380 v0066.s03 slot=s03 same_as_kcore=True
+        conn page+0x00 xp=0xffff955659f8c000 cb=0xffffffffc0795e10 ses=0xffff955659df6780 flags=1
+        conn page+0x80 xp=0xffff955659f8e000 cb=0xffffffffc0795e10 ses=0xffff955659df6780 flags=1
+        conn page+0xc0 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955642331200 flags=1
+  [k067] G1 ok t=12@0xf60 next=0xffff955659f18000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.52s)
+  [k068] G1 ok t=38@0xf60 next=0xffff955659f9e000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (0.92s)
+  [k069] G1 ok t=38@0xf60 next=0xffff955659f92000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.86s)
+  [k070] skipped (blob != kcore); not counted
+  [k070] G1 ok t=6@0xf60 next=0xffff955659f16000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (0.79s)
+  [k071] G1 ok t=27@0xf60 next=0xffff955659fa9000 kind=x conns=0 gi_ours=0 tw=1 s2=- vote_ok=False (1.38s)
+  [k072] G1 ok t=16@0xf60 next=0xffff955659f2b000 kind=x conns=0 gi_ours=0 tw=1 s2=- vote_ok=False (0.94s)
+  [k073] G1 ok t=27@0xf60 next=0xffff955659fdc000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.70s)
+  [k074] G1 ok t=0@0xf60 next=0xffff955659fc5000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (7.94s)
+  [k075] G1 ok t=0@0xf60 next=0xffff955659f66000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (3.28s)
+  [k076] G1 ok t=8@0xf60 next=0xffff955659fc9000 kind=a/gi conns=34 gi_ours=28 tw=34 s2=- vote_ok=False (0.70s)
+        gi page+0x40 va=0xffff955659fc9040 v0076.s06 slot=s06 same_as_kcore=True
+        gi page+0xc0 va=0xffff955659fc90c0 v0076.s04 slot=s04 same_as_kcore=True
+        gi page+0x100 va=0xffff955659fc9100 v0072.s38 slot=None same_as_kcore=True
+        gi page+0x200 va=0xffff955659fc9200 v0072.s34 slot=None same_as_kcore=True
+        conn page+0x00 xp=0xffff955655b8f000 cb=0xffffffffc0795e10 ses=0xffff955659df6c00 flags=1
+        conn page+0x80 xp=0xffff955655b89000 cb=0xffffffffc0795e10 ses=0xffff955659df6c00 flags=1
+        conn page+0x140 xp=0xffff955659f7a000 cb=0xffffffffc0795e10 ses=0xffff955659df6c00 flags=1
+  [k077] G1 ok t=2@0xf60 next=0xffff955659f11000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (4.53s)
+  [k078] G1 ok t=1@0xf60 next=0xffff955659c7b000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (3.59s)
+  [k079] G1 ok t=23@0xf60 next=0xffff955659fdb000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.70s)
+  [k080] G1 ok t=28@0xf60 next=0xffff955659cbf000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (2.00s)
+  [k081] G1 ok t=26@0xf60 next=0xffff955659c8e000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (2.96s)
+  [k082] G1 ok t=14@0xf60 next=0xffff955659ed2000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (1.57s)
+  [k083] G1 ok t=17@0xf60 next=0xffff955659ca3000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.94s)
+  [k084] G1 ok t=33@0xf60 next=0xffff955642853000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (1.96s)
+  [k085] G1 ok t=7@0xf60 next=0xffff955659fb4000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (3.99s)
+  [k086] G1 ok t=15@0xf60 next=0xffff955659c6b000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (1.55s)
+  [k087] G1 ok t=30@0xf60 next=0xffff955659fb6000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.68s)
+  [k088] G1 ok t=4@0xf60 next=0xffff955659fb8000 kind=x conns=0 gi_ours=0 tw=5 s2=- vote_ok=False (2.32s)
+  [k089] G1 ok t=7@0xf60 next=0xffff955659fe8000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.68s)
+  [k090] skipped (no 0xF60 slot in 8 sessions); not counted
+  [k090] G1 ok t=18@0xf60 next=0xffff955659fe6000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.85s)
+  [k091] G1 ok t=41@0xf60 next=0xffff955659fff000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (2.42s)
+  [k092] G1 ok t=19@0xf60 next=0xffff955659cc9000 kind=b/slide2 conns=0 gi_ours=0 tw=32 s2=0x10400000 vote_ok=True (5.11s)
+  [k093] G1 ok t=38@0xf60 next=0xffff955676a5b000 kind=a/gi conns=6 gi_ours=55 tw=6 s2=- vote_ok=False (1.09s)
+        gi page+0x40 va=0xffff955676a5b040 v0059.s29 slot=None same_as_kcore=True
+        gi page+0xc0 va=0xffff955676a5b0c0 v0059.s31 slot=None same_as_kcore=True
+        gi page+0x100 va=0xffff955676a5b100 v0059.s09 slot=None same_as_kcore=True
+        gi page+0x140 va=0xffff955676a5b140 v0061.s05 slot=None same_as_kcore=True
+        conn page+0x00 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955659ddec00 flags=1
+        conn page+0x80 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955659dde600 flags=1
+        conn page+0x800 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955659e1f900 flags=1
+  [k094] G1 ok t=18@0xf60 next=0xffff955659f24000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.89s)
+  [k095] G1 ok t=34@0xf60 next=0xffff955659e46000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.70s)
+  [k096] G1 ok t=12@0xf60 next=0xffff955655b20000 kind=b/slide2 conns=0 gi_ours=0 tw=31 s2=0x10400000 vote_ok=True (0.71s)
+  [k097] G1 ok t=9@0xf60 next=0xffff955658c56000 kind=b/slide2 conns=0 gi_ours=0 tw=15 s2=0x10400000 vote_ok=True (0.67s)
+  [k098] G1 ok t=8@0xf60 next=0xffff955655bd9000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (2.76s)
+  [k099] G1 ok t=11@0xf60 next=0xffff955642323000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (1.12s)
+  [k100] G1 ok t=33@0xf60 next=0xffff955659eed000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.76s)
+  [k101] G1 ok t=2@0xf60 next=0xffff955677210000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.61s)
+  [k102] G1 ok t=34@0xf60 next=0xffff955658c1f000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.11s)
+  [k103] G1 ok t=33@0xf60 next=0xffff955655bbd000 kind=x conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.05s)
+  [k104] G1 ok t=8@0xf60 next=0xffff955655b9d000 kind=a/gi conns=2 gi_ours=60 tw=2 s2=- vote_ok=False (0.04s)
+        gi page+0x00 va=0xffff955655b9d000 v0103.s23 slot=None same_as_kcore=True
+        gi page+0x40 va=0xffff955655b9d040 v0101.s23 slot=None same_as_kcore=True
+        gi page+0x80 va=0xffff955655b9d080 v0103.s25 slot=None same_as_kcore=True
+        gi page+0xc0 va=0xffff955655b9d0c0 v0101.s25 slot=None same_as_kcore=True
+        conn page+0x800 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff95564120e000 flags=1
+        conn page+0x940 xp=0xffff955643c63000 cb=0xffffffffc0795e10 ses=0xffff955658c45300 flags=1
+  [k105] G1 ok t=4@0xf60 next=0xffff955658c26000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.10s)
+  [k106] G1 ok t=8@0xf60 next=0xffff955658c61000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.49s)
+  [k107] G1 ok t=5@0xf60 next=0xffff955658c3d000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (6.39s)
+  [k108] G1 ok t=34@0xf60 next=0xffff955658d12000 kind=b/slide2 conns=0 gi_ours=0 tw=18 s2=0x10400000 vote_ok=True (3.91s)
+  [k109] G1 ok t=20@0xf60 next=0xffff955658cc9000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.66s)
+  [k110] G1 ok t=8@0xf60 next=0xffff955658c6e000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (2.02s)
+  [k111] G1 ok t=9@0xf60 next=0xffff955658ce9000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.68s)
+  [k112] skipped (no 0xF60 slot in 8 sessions); not counted
+  [k112] G1 ok t=12@0xf60 next=0xffff955658c74000 kind=s/slot conns=0 gi_ours=0 tw=64 s2=- vote_ok=False (7.52s)
+  [k113] G1 ok t=16@0xf60 next=0xffff955658cda000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (0.66s)
+  [k114] skipped (no 0xF60 slot in 8 sessions); not counted
+  [k114] skipped (no 0xF60 slot in 8 sessions); not counted
+  [k114] skipped (no 0xF60 slot in 8 sessions); not counted
+  [k114] G1 ok t=19@0xf60 next=0xffff955655b95000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (6.23s)
+  [k115] G1 ok t=17@0xf60 next=0xffff9556423bf000 kind=b/slide2 conns=0 gi_ours=0 tw=55 s2=0x10400000 vote_ok=True (1.55s)
+  [k116] G1 ok t=17@0xf60 next=0xffff955659c58000 kind=s/slot conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.25s)
+  [k117] G1 ok t=40@0xf60 next=0xffff955659ec8000 kind=b/slide2 conns=0 gi_ours=0 tw=33 s2=0x10400000 vote_ok=True (2.76s)
+  [k118] G1 ok t=22@0xf60 next=0xffff955658d23000 kind=b/slide2 conns=0 gi_ours=0 tw=12 s2=0x10400000 vote_ok=True (0.71s)
+  [k119] G1 ok t=7@0xf60 next=0xffff955659f98000 kind=c/zero conns=0 gi_ours=0 tw=0 s2=- vote_ok=False (1.48s)
+# done groom=G1 n=120

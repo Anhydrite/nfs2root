@@ -1,0 +1,254 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+18
+1
+[drive] run smoke --cells pre=48,align=1,pad=22,ct=0,slab=2 --json /home/lab/nfs2root/experiments/pr_sable_sl2.json
+[P0] up 0s rpc=6 carrier=3bf20a6b863a3469
+{
+ "cfg": "pre=48,j=42,ord=b,fill=0,gap=0,align=1,post=0,recycle=0,drc=0,free=0,ct=0,pct=1,pad=22,gs=0",
+ "align": {
+  "ruler_first": 5,
+  "ruler_last": 37,
+  "pad": 5,
+  "npages": 2
+ },
+ "slab_create": {
+  "inode_cache": 13,
+  "io_kiocb": 7,
+  "kmalloc-96": 1,
+  "dentry": 14,
+  "filp": 4
+ },
+ "freed": 0,
+ "slab_gs": {
+  "inode_cache": 13,
+  "io_kiocb": 7,
+  "kmalloc-96": 1,
+  "dentry": 14,
+  "filp": 4
+ },
+ "slab_prime": {
+  "inode_cache": 13,
+  "io_kiocb": 7,
+  "kmalloc-64": 1,
+  "kmalloc-96": 1,
+  "dentry": 14,
+  "filp": 4
+ },
+ "sid": "3bf20a6b863a34693500000000000000",
+ "gid0": 31571,
+ "anchors": 1,
+ "slots_per_page": {
+  "18446630025194156032": 42
+ },
+ "one_page": true,
+ "n_gi_pages": 2,
+ "own_hi": [],
+ "gi_page_hist": {
+  "449": 15,
+  "212422": 27
+ },
+ "pages": [
+  {
+   "run": 0,
+   "run_live": 0,
+   "run_live_vis": 0,
+   "n_gi": 0,
+   "n_live": 0,
+   "n_ours": 0,
+   "kind": "zero",
+   "delta": [
+    449,
+    212422
+   ],
+   "own_hi": [],
+   "t_off": 3552,
+   "vote": {
+    "n_votes": 0,
+    "n_records": 0,
+    "agree2": false,
+    "top_eq": false,
+    "idx": []
+   }
+  }
+ ],
+ "run3": false,
+ "run3_all": false,
+ "vote2": false,
+ "joint": false,
+ "joint_leak": false,
+ "hood": [
+  {
+   "k": -4,
+   "kind": "slot",
+   "vgi": 0,
+   "agi": 0,
+   "vslot": 0
+  },
+  {
+   "k": -3,
+   "kind": "other",
+   "vgi": 0,
+   "agi": 0,
+   "vslot": 0
+  },
+  {
+   "k": -2,
+   "kind": "slot",
+   "vgi": 0,
+   "agi": 0,
+   "vslot": 0
+  },
+  {
+   "k": -1,
+   "kind": "slot",
+   "vgi": 0,
+   "agi": 0,
+   "vslot": 0
+  },
+  {
+   "k": 0,
+   "kind": "c64free",
+   "vgi": 0,
+   "agi": 0,
+   "vslot": 42
+  },
+  {
+   "k": 1,
+   "kind": "zero",
+   "vgi": 0,
+   "agi": 0,
+   "vslot": 0
+  },
+  {
+   "k": 2,
+   "kind": "zero",
+   "vgi": 0,
+   "agi": 0,
+   "vslot": 0
+  },
+  {
+   "k": 3,
+   "kind": "zero",
+   "vgi": 0,
+   "agi": 0,
+   "vslot": 0
+  },
+  {
+   "k": 4,
+   "kind": "zero",
+   "vgi": 0,
+   "agi": 0,
+   "vslot": 0
+  }
+ ],
+ "next": {
+  "kind": "zero",
+  "n_gi": 0,
+  "n_live": 0,
+  "run_live": 0,
+  "run_live_vis": 0,
+  "n_ours": 0
+ },
+ "delta_main": 212422,
+ "best_n_live": 0,
+ "best_run_live": 0,
+ "gi_adjacent": false,
+ "gi_instances": 0,
+ "diag": [
+  [
+   3552,
+   0,
+   0,
+   "zero",
+   [
+    449,
+    212422
+   ]
+  ]
+ ],
+ "slab": {
+  "before": {
+   "c64": {
+    "objects": "3712 N0=3712",
+    "slabs": "58 N0=58",
+    "cpu_slabs": "15 N0=15",
+    "partial": "0",
+    "cpu_partial": "30",
+    "slabs_cpu_partial": "14(14) C0=14(14)",
+    "objects_partial": "0"
+   },
+   "c96": {
+    "objects": "924 N0=924",
+    "slabs": "22 N0=22",
+    "cpu_slabs": "8 N0=8",
+    "partial": "0",
+    "cpu_partial": "30",
+    "slabs_cpu_partial": "7(7) C0=7(7)",
+    "objects_partial": "0"
+   },
+   "drc": {
+    "objects": "16832 N0=16832",
+    "slabs": "526 N0=526",
+    "cpu_slabs": "3 N0=3",
+    "partial": "0",
+    "cpu_partial": "30",
+    "slabs_cpu_partial": "2(2) C0=2(2)",
+    "objects_partial": "0"
+   },
+   "cred": {
+    "objects": "231 N0=231",
+    "slabs": "11 N0=11",
+    "cpu_slabs": "5 N0=5",
+    "partial": "0",
+    "cpu_partial": "30",
+    "slabs_cpu_partial": "4(4) C0=4(4)",
+    "objects_partial": "0"
+   }
+  },
+  "after": {
+   "c64": {
+    "objects": "5696 N0=5696",
+    "slabs": "89 N0=89",
+    "cpu_slabs": "1 N0=1",
+    "partial": "0",
+    "cpu_partial": "30",
+    "slabs_cpu_partial": "0(0)",
+    "objects_partial": "0"
+   },
+   "c96": {
+    "objects": "3024 N0=3024",
+    "slabs": "72 N0=72",
+    "cpu_slabs": "1 N0=1",
+    "partial": "0",
+    "cpu_partial": "30",
+    "slabs_cpu_partial": "0(0)",
+    "objects_partial": "0"
+   },
+   "drc": {
+    "objects": "16832 N0=16832",
+    "slabs": "526 N0=526",
+    "cpu_slabs": "3 N0=3",
+    "partial": "0",
+    "cpu_partial": "30",
+    "slabs_cpu_partial": "2(2) C0=2(2)",
+    "objects_partial": "0"
+   },
+   "cred": {
+    "objects": "231 N0=231",
+    "slabs": "11 N0=11",
+    "cpu_slabs": "7 N0=7",
+    "partial": "0",
+    "cpu_partial": "30",
+    "slabs_cpu_partial": "6(6) C0=6(6)",
+    "objects_partial": "0"
+   }
+  }
+ },
+ "rpc": 2132,
+ "secs": 0.82
+}
+cost {'rpc': 2138, 'secs': 0.83}
+[drive] rc=0

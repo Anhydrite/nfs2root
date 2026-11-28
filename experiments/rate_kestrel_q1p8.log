@@ -1,0 +1,23 @@
+[drive] reset inst-2
+[drive] nfsd up + grace
+[guest] waiting for nfsd grace (75s)
+[guest] nfsd grace period ended
+[drive] run q1 --cells 8 --n 150 --arm 3 --json /home/lab/nfs2root/experiments/rate_kestrel_q1p8.json
+[P0] up 0s rpc=6 carrier=c7ba0a6b1f24777c
+[q1/8] 10 victims 6.9s rpc=3902
+[q1/8] 20 victims 8.7s rpc=7776
+[q1/8] 30 victims 9.9s rpc=11670
+[q1/8] 40 victims 11.1s rpc=15544
+[q1/8] 50 victims 13.8s rpc=19430
+[q1/8] 60 victims 15.8s rpc=23316
+[q1/8] 70 victims 18.0s rpc=27194
+[q1/8] 80 victims 19.3s rpc=31076
+[q1/8] 90 victims 20.6s rpc=34958
+[q1/8] 100 victims 21.9s rpc=38840
+[q1/8] 110 victims 23.7s rpc=42722
+[q1/8] 120 victims 25.7s rpc=46612
+[q1/8] 130 victims 27.2s rpc=50498
+[q1/8] 140 victims 29.2s rpc=54376
+[q1/8] 150 victims 30.3s rpc=58266
+[q1/8] n=150 anchors=54 run3=10(  6.7% [ 3.7, 11.8]) vote2=7(  4.7% [ 2.3,  9.3]) joint=0(  0.0% [ 0.0,  2.5]) arm: run3=10/54 joint=6 costs rpc=58266 30s
+[drive] rc=0
