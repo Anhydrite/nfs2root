@@ -201,9 +201,57 @@ kmalloc-96 object (the write ends at `Succ+0x2A`, before the freepointer at `+0x
 object. Measured: a `general protection fault` in `cache_clean [sunrpc]` (`kworker`, inst-3 serial 176.16 s) with
 `RBX=R13=0x00150000532700`, i.e. **MARKSEQ inside a live cache pointer**, and two guests panicked "Fatal exception
 in interrupt" (`refill_obj_stock`, `fib_table_lookup`). The arm is gated by the mark; the mark is not. Three of the
-nine hunt boots died this way (two guests, one SSH failure) -- guest deaths, not wrong slides. Hardening the
-discovery (mark only writers whose successor is known to be in-session, or a non-destructive probe) is the
-remaining work item for unattended use.
+nine hunt boots died this way (two guests, one SSH failure) -- guest deaths, not wrong slides.
+**Resolved in §2.3.1**: on a saturated kmalloc-96 cache every 42-slot session fills one whole slab page, so a mark
+can only reach the session's own slots or the page's unused 64-byte tail.
+
+### 2.3.1 Non-destructive discovery (resolved 2026-11-28) [M]
+
+**Page law.** `alloc_session()` (5.10 `nfs4state.c:1700-1708`) allocates the slots in a tight `kzalloc(92)` loop and
+`42 * 96 = 4032 < 4096`, so on a kmalloc-96 cache with **no free object** a 42-slot `CREATE_SESSION` fills exactly
+one fresh slab page: the slot addresses are `page + {0x00, 0x60, ..., 0xF60}` and the successor of the top slot is the
+page's unused 64-byte tail. A 21-byte mark writes 68 B from `w+0x47`, i.e. at most `0xF60+0x47+68 = 0xFEA`: **no mark
+can leave the writer's page** (`probe_vpage.py` measured slot offsets `0x0..0xf60`, `cross=0`). The only unsafe
+successor is therefore a *live foreign kmalloc-96 object sharing that page*.
+
+**How to obtain such a page remotely.** (1) `fill96(n)`: n filler sessions of 42 slots, never destroyed; 2048 fillers
+leave `/proc/slabinfo` kmalloc-96 at `active == total` (0 free), every old partial page -- including pages that also
+hold live sunrpc objects -- becomes full, so a later session cannot allocate there. 512 was enough after a fresh boot.
+(2) A **guard** 42-slot session, kept alive, immediately before every victim session: it absorbs the transient
+kmalloc-96 free object(s) created by the preceding RPCs. (3) A **sacrifice** session: `CREATE_SESSION(42)` + one-op
+`DESTROY` right before the victim; its never-primed slots were kzalloc'd, so `free_svc_cred()` is all-NULL (safe), and
+it leaves a whole kmalloc-96 page free for the victim to fill.
+
+**Layout oracle** (`probe_vpage.py`, `/proc/kcore`; lab instrument, never used by the exploit; `inuse == nv` means every
+other object in the victim's page is free):
+
+| regime | victims | safe pages |
+|---|---|---|
+| reference (no fill, no guard/sacrifice) | 3 | **0/3** (nsp 2-4; `inuse=42` but only 3-36 slots are the victim's) |
+| sacrifice only, 64 conns/victim | 8 | 7/8 (one page shared with 3 live foreign objects) |
+| guard + sacrifice, 64 conns/victim | 8 | **8/8** (`nsp=1`, `V=42`, `inuse=42/42`, `free=0`) |
+| saturated fill, no conns | 3 | **3/3** (`V=42`, `inuse=42/42`) |
+
+**Second bug found while measuring.** The disarm's OOB copy leaves `Succ.sl_seqid = 0`, and `zf_exploit3`'s `resync`
+stored that copied value; the next store on that slot then sent `seqid 0 == sl_seqid`, nfsd took the replay branch,
+answered 10076 and **stored nothing**. With a clean page this made ~40% of the writers dead pairs (25 pairs/victim,
+115 stale vetoes over 8 victims). `zf_exploit5.discover_pair` stores `0 + 1` instead: 41 pairs/victim, 0 stale vetoes,
+and exactly **1.15 tails/victim** (the top-of-page writer, as the page law predicts).
+
+**Boot evidence** (`slide_chain_drive3.sh`; truth from kallsyms read before the import; "alive_clean" = SSH + no dmesg
+oops + no serial fault):
+
+| build | boots | correct slide | alive_clean |
+|---|---|---|---|
+| fill 512 + guard + sacrifice | 4 | 4/4 | 4/4 (11-20 s, 25-31 victims, 0 marked filler/guard slot) |
+| fill 2048 + guard + sacrifice | 3 | 3/3 | 3/3 (16-23 s) |
+| fill 512 + sacrifice, no guard | 3 | 3/3 | 3/3 |
+| reference (no fill/guard/sacrifice + zf_exploit3 discovery) | 3 | **0/3** | **0/3**: dmesg 3 oops lines + nfsd timeout; timeout; serial `RIP __seccomp_filter+0x6f`, `CR2 fffffe0000000008` (GROUP_INFO), "Fixing recursive fault but reboot is needed!" |
+
+In one process after the hunt, P1 gets 41 pairs and a 42-slot vehicle 18 disjoint pairs (16 slots gives a marginal 3-4
+pairs because its page has 26 free objects), with no dmesg line. Code: `zf_exploit5.py` (`SafeChain`:
+fill/guard/sacrifice/corrected discovery), `slide_chain3.py` (`mode=hunt|full|p1`), `slide_chain_drive3.sh`,
+`probe_vpage.py`.
 
 ### 2.4 Why co-localisation cannot be forced [M]
 
@@ -312,6 +360,10 @@ Current best scripts (one-line roles):
   `gi_page - slot_page` with kcore (0 hits; also the robust `dm_find_session` physmap scan).
 * `probe_adj2.py` — 84-slot sessions at a kmalloc-96 boundary: the pure "two consecutive order-0 pops" delta
   (0/6 with +1).
+* `zf_exploit5.py` — `zf_exploit3` + non-destructive discovery: `fill96` saturation, guard + sacrifice before every
+  victim session, and the corrected successor seqid (41 pairs/victim instead of 25). `slide_chain3.py` +
+  `slide_chain_drive3.sh` drive it (`mode=hunt|full|p1`); `probe_vpage.py` is the kcore layout oracle
+  (`inuse == nv` per victim page). Evidence: `slide_chain3_inst{1,2,4}.jsonl`, §2.3.1.
 * `zf_exploit4.py` — final zero-oracle implementation (356 offline checks, `--plan/--params`), no live run;
   `remote_final.py` — zero-oracle slide + page hunt on inst-1 (slide passes, page/chain fails); `zf2_nyx.py` —
   arm-only, 1/3.
@@ -330,7 +382,7 @@ carve/drain (§2.4), window widening (§2.4.1); README's 3840-byte window (`READ
 |---|---|---|---|
 | replay constant | 10002 (`chain_leak.py:161`) vs 11002 | **11002 / 0x2AFA**; 10002 has no name and is fatal | `hard_one.log:23-24`, `tail_emp_arm.log:15`, `hard_inst2.log:3-6` |
 | one-store arm | "one 64-B tag is enough" vs impossible | **impossible**: 0/6 arms get all fields, status always `0xfa400000`; status needs T=42..63, datalen needs T>=58; two-store control 2/2 | `hard_one.log:17-25`; `lifecycle_verity.py:655-676` |
-| discovery | mark-then-arm 27/42,31/42 vs arm-only 32/32,88/88 | **mark-then-arm on a page you own**; arm-only works but blind hit 19/42 and one oops; a mark on a foreign kmalloc-96 object can kill the guest | `aimed_inst1_marker.log:7,20`, `veh2_delve.log:4,17,51`, `zf2_nyx.py:10-17` |
+| discovery | mark-then-arm 27/42,31/42 vs arm-only 32/32,88/88 | **mark-then-arm on a page you own**; arm-only works but blind hit 19/42 and one oops; a mark on a foreign kmalloc-96 object can kill the guest. **Resolved (§2.3.1)**: saturated cache + guard + sacrifice => 8/8 victim pages contain only their own slots, 10/10 hardened boots clean vs 0/3 reference boots | `aimed_inst1_marker.log:7,20`, `veh2_delve.log:4,17,51`, `zf2_nyx.py:10-17`; `probe_vpage.py`; `slide_chain3_inst{1,2,4}.jsonl` |
 | 22.5% rate | "the rate" vs per-run 15.0/26.7/28.3 | **22.5% = pooled run3 (45/200)**, a page-hunt prerequisite, not the joint; joint 9.5% instrument / 8.5% leak-only | `basevote_audit.py` POOLED; `rate_kestrel_q1p48{f,c,d}.log:26,66,13` |
 | base vote | kcore `vote_feasible` vs leak-only vote | **only the leak vote counts**; kcore one is an identity; a whole-page shift passes every geometric check, so >=2 distinct records/index-consistent pairings are mandatory: 489 arms, 39 accepted, **0 false accepts** | `basevote_audit.py:1-20` + negative-control output |
 | OOB window | ~3840 (`README.md:28-32`) vs 4096 | **4096**, and it is a **hard cap**: `xdr_get_next_encode_buffer()` rejects any single reserve > `PAGE_SIZE`, so `sl_datalen>4096` -> `xdr_reserve_space` NULL -> `nfserr_serverfault` -> store path -> `#PF` | `lab/README.md:193-203`, `tail_emp_arm.log:15`; `probe_bigwin.py`; dmesg RIP `nfsd4_sequence_done+0xb4` |
@@ -355,16 +407,16 @@ Open routes, in decreasing order of promise:
    obstacle is that `nfsd4_store_cache_entry()` copies the *reply body*, not pointers; the `sl_cred` pointer is the
    only pointer-bearing field and it is at `+0x08`, before the window. Untested: a two-op compound whose cached
    reply embeds a stateid/handle (test `cachethis=1` with `LOOKUP/GETFH/READ`).
-2. **Non-destructive discovery** (new, and the only hardening left in the zero-oracle path). `arm_any` relies on
-   marks, and a mark writes into `Succ` even when it belongs to another session; on some boots that kills the
-   guest (§2.3, three of nine hunt boots). A hunt that must run unattended needs either a write-free probe or a
-   mark restricted to writers whose successor is proven in-session (the mark/probe cycle currently *is* that
-   proof, so this is a protocol change, not a tuning knob).
+2. ~~**Non-destructive discovery**~~ -- **done** (§2.3.1). A saturated kmalloc-96 cache plus a guard and a
+   sacrifice session gives the victim a slab page that holds only its own 42 slots; marks then write only into the
+   session (or the page's 64-byte tail). Measured 8/8 safe pages and 10/10 clean boots (vs 0/3 reference boots).
 3. **A different physical layout primitive**: `se_slots[]` is 42 separate kmalloc-96 objects; a 128-byte slot
    (`maxresp_cached>100`, kmalloc-128, 32/page) changes the stride and the window arithmetic but not the page
    adjacency law, so it is not expected to help.
 
 **Done in this phase**: dedicated zero-oracle slide hunt (§2.3, 7/7 completed runs, two agreeing pass-1 windows);
-the OOB window is hard-capped at `PAGE_SIZE` (§2.4.1, live `#PF` at `datalen=16384`); consecutive order-0
-allocations are never adjacent (§2.4.3: 0/6 unpinned, 0/5 pinned); cross-VM page hunt 0/160 and the 45% pinning
-rate is a per-boot lottery (§2.1); adaptive single-OPEN reclaim 15/15 (`zo2_v1b15.log`).
+**non-destructive discovery** (§2.3.1, page law + fill/guard/sacrifice + seqid fix, 8/8 safe victim pages, 10/10
+clean hardened boots vs 0/3 reference); the OOB window is hard-capped at `PAGE_SIZE` (§2.4.1, live `#PF` at
+`datalen=16384`); consecutive order-0 allocations are never adjacent (§2.4.3: 0/6 unpinned, 0/5 pinned); cross-VM
+page hunt 0/160 and the 45% pinning rate is a per-boot lottery (§2.1); adaptive single-OPEN reclaim 15/15
+(`zo2_v1b15.log`).
