@@ -42,7 +42,7 @@ for _ in $(seq 1 70); do
   [ "$G" = "Y" ] && { echo "[tf3:$TAG] grace over"; break; }
   sleep 3
 done
-$SCP nfs2root_final.py lab@127.0.0.1:/home/lab/nfs2root/ || exit 1
+$SCP experiments/legacy/nfs2root_final.py lab@127.0.0.1:/home/lab/nfs2root/ || exit 1
 for f in experiments/tf_adj_probe.py experiments/probe_carve.py \
          experiments/tail_emp.py experiments/perm_inst1.py \
          experiments/kcore.py; do

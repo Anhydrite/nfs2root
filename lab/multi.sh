@@ -8,9 +8,9 @@
 #   status              instance/port/pid/kernel state
 #   ssh IDX -- cmd...   run a command in instance IDX (no cmd: interactive)
 #   run IDX [--final] [args...]
-#                       run the NFS-only chain in /home/lab/nfs2root against
-#                       10.0.3.50:2049 (NFS2ROOT_* forwarded); --final accepted
-#                       for lab.sh parity and ignored
+#                       run the unified NFS-only chain (nfs2root.py exploit) in
+#                       /home/lab/nfs2root against 10.0.3.50:2049; --final is
+#                       accepted for lab.sh parity and ignored
 #   reset IDX           hard-reset instance IDX (QEMU monitor system_reset)
 #
 # Each instance i lives in lab/vm/inst-<i>/ and gets a full, standalone copy of
@@ -228,14 +228,18 @@ cmd_run() {
 	vm_running || die "inst-$IDX: not running; ./lab/multi.sh up $IDX"
 	[ -f "$KEY" ] || die "missing $KEY; run ./lab/lab.sh up first"
 
-	# Keep the guest copy in sync with the working tree.
-	for f in nfs2root_final.py nfs2root_poc.py; do
-		[ -f "$LAB_DIR/../$f" ] || continue
-		scp -q -P "$SSH_PORT" -i "$KEY" -o StrictHostKeyChecking=no \
-			-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
-			"$LAB_DIR/../$f" "$SSH_USER@127.0.0.1:$RUN_DIR/$f" \
-			|| log "inst-$IDX: could not copy $f"
-	done
+	# Keep the guest copy of the unified entrypoint in sync with the working
+	# tree.  The endgame modules are shipped next to it so that nfs2root.py
+	# finds experiments/tf2_endgame2.py in the guest.
+	ssh_vm "mkdir -p $RUN_DIR/experiments" >/dev/null 2>&1 || true
+	scp -q -P "$SSH_PORT" -i "$KEY" -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+		"$LAB_DIR/../nfs2root.py" "$SSH_USER@127.0.0.1:$RUN_DIR/nfs2root.py" \
+		|| log "inst-$IDX: could not copy nfs2root.py"
+	scp -q -P "$SSH_PORT" -i "$KEY" -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+		"$LAB_DIR"/../experiments/*.py "$SSH_USER@127.0.0.1:$RUN_DIR/experiments/" \
+		|| log "inst-$IDX: could not copy the endgame modules"
 	ssh_vm "sudo -n /root/nfs2root-lab/guest-setup.sh container-up" >/dev/null 2>&1 || true
 	if [ -n "${NFSD_THREADS:-}" ]; then
 		ssh_vm "sudo -n lxc-attach -n nfsd -- sh -c 'echo $NFSD_THREADS > /proc/fs/nfsd/threads'" \
@@ -260,11 +264,11 @@ cmd_run() {
 		argstr=$(printf '%q ' "$@")
 	fi
 
-	log "inst-$IDX: nfs2root_final.py $CT_IP 2049${argstr:+ $argstr}"
+	log "inst-$IDX: nfs2root.py $CT_IP 2049 exploit${argstr:+ $argstr}"
 	if [ -n "$envs" ]; then
-		ssh_vm "cd $RUN_DIR && sudo -n env$envs python3 ./nfs2root_final.py $CT_IP 2049 $argstr"
+		ssh_vm "cd $RUN_DIR && sudo -n env$envs python3 ./nfs2root.py $CT_IP 2049 exploit $argstr"
 	else
-		ssh_vm "cd $RUN_DIR && sudo -n python3 ./nfs2root_final.py $CT_IP 2049 $argstr"
+		ssh_vm "cd $RUN_DIR && sudo -n python3 ./nfs2root.py $CT_IP 2049 exploit $argstr"
 	fi
 }
 

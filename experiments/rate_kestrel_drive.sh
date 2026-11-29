@@ -29,9 +29,9 @@ for i in $(seq 1 120); do
   sleep 1
 done
 "${SCP[@]}" experiments/rate_kestrel.py experiments/watch_agent.py \
-  experiments/kcore.py experiments/perm_inst1.py nfs2root_final.py \
+  experiments/kcore.py experiments/perm_inst1.py experiments/legacy/nfs2root_final.py \
   lab@127.0.0.1:/home/lab/nfs2root/experiments/ 2>/dev/null
-"${SCP[@]}" nfs2root_final.py lab@127.0.0.1:/home/lab/nfs2root/ 2>/dev/null
+"${SCP[@]}" experiments/legacy/nfs2root_final.py lab@127.0.0.1:/home/lab/nfs2root/ 2>/dev/null
 echo "[drive] nfsd up + grace" | tee -a "$LOG"
 "${SSH[@]}" 'sudo -n lxc-start -n nfsd -d 2>/dev/null; sleep 3
   sudo -n lxc-attach -n nfsd -- sh -c "echo 32 > /proc/fs/nfsd/threads" 2>&1

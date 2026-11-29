@@ -25,7 +25,7 @@ I4. No chunk is freed before the window base is known (§2.1): a wrong address
 
 ### 1.1 Session and priming (`cachethis=0`)
 `V = CREATE_SESSION(C0, maxreqs=42, ca_maxresp_cached=100, ca_maxops=16)`
-(`chan()` in `chain2.py`, wire = `nfs2root_final.py:63-70`). 42 slots of
+(`chan()` in `chain2.py`, wire = `nfs2root.py`). 42 slots of
 `(100-80)+72 = 92 B` -> kmalloc-96, 42 objects/page (`lab/README.md:119-124`).
 
 Prime every slot i with `SEQ(V, seqid, cachethis=0, slot=i)`, AUTH_UNIX
@@ -205,7 +205,7 @@ layout_T limit). Proof: `LOOKUP("r")` + `READ` on C0, retry 30 s.
 | `MARKSEQ` | 0x00532700 | `aimed_inst1.py:37`, facts log |
 | `FLAG_ARMED` | 0x0E | `INIT|CACHETHIS|CACHED`; `discover_agent.py:41` |
 | arm datalen / copy | 4096 / 100 | `lab/README.md:193-203`; writer `sl_datalen=100` at L=64, `aimed_inst1_facts.log` |
-| `GROUP_INFO` | 0xfffffe0000000008 | `nfs2root_final.py:14` (RO IDT page) |
+| `GROUP_INFO` | 0xfffffe0000000008 | fixed cpu_entry_area group_info |
 | AUTH_NULL cred | uid=gid=-1, gi kmalloc-8 | `destroy_claude.py:84-95` |
 | `XPT_USERS_OFF` | 0x1e0 | measured; `free_chain.py:150-154` (`[M]` 0x1d8) |
 | `SE_CONNS_OFF` | 0x98 | `reclaim_agent.py:54`, `model_d1final.py:92` |

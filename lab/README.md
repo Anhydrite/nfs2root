@@ -50,7 +50,7 @@ proof file would be written outside the exported tree.
 ./lab/lab.sh status             # VM + container kernel, nfsd threads, proof file
 ./lab/lab.sh oracle             # KASLR slide and init_groups read on the VM
 ./lab/lab.sh run                # reset the VM, then poc --leak --spray 8 --slots 32
-./lab/lab.sh run --final        # reset the VM, then nfs2root_final.py
+./lab/lab.sh run --final        # reset the VM, then the remote-only endgame
 ./lab/lab.sh run --triggers 16  # extra args go to the selected script
 KEEP=1 ./lab/lab.sh run         # skip the pre-run reset (dirty kernel, for triage)
 ./lab/lab.sh reset              # hard-reset the VM (clean kernel heap)
@@ -65,9 +65,8 @@ idempotent and only restart what is missing.
 
 The oracle is legitimate here: the VM and the container share one kernel, so
 `init_groups` read from the VM's `/proc/kallsyms` is exactly the address the
-container's nfsd will use. `nfs2root_final.py` does not take an `--ssh-*`
-option in this revision; it performs its own NFS-only recon, so `--final`
-runs it unchanged.
+container's nfsd will use. `nfs2root.py` takes no `--ssh-*` option: its
+endgame performs its own NFS-only recon, so `--final` runs it unchanged.
 
 Every `run` hard-resets the VM first (`system_reset` through the QEMU
 monitor). The trigger writes out of bounds and poisons the SLUB freelist:
@@ -263,7 +262,7 @@ not finished. Measured facts (2026-11-27), useful for a follow-up:
   still runs). Clean termination needs the real neighbour or a singleton list
   (`nx == pr == xprt+0x1e0`), which the window must expose.
 
-`nfs2root_final.py` keeps env-gated research knobs (`NFS2ROOT_J0`,
+The legacy `experiments/legacy/nfs2root_final.py` kept env-gated research knobs (`NFS2ROOT_J0`,
 `NFS2ROOT_VICTIM_FIRST`, `NFS2ROOT_CONNS_AFTER`, `NFS2ROOT_DISTINCT_CREDS`,
 `NFS2ROOT_SCAN`, `NFS2ROOT_J0_ROTATE`, `NFS2ROOT_J0_ALL`, `NFS2ROOT_DUMP`,
 `NFS2ROOT_DEBUG`, `NFS2ROOT_DATALEN`, `NFS2ROOT_SCANSEQ`, `NFS2ROOT_PRIME_ALL`,

@@ -43,7 +43,7 @@ if [ $NORS -eq 0 ]; then
 fi
 # shellcheck disable=SC2086
 "${SCP[@]}" $FILES lab@127.0.0.1:/home/lab/nfs2root/experiments/ 2>/dev/null
-"${SCP[@]}" nfs2root_final.py lab@127.0.0.1:/home/lab/nfs2root/ 2>/dev/null
+"${SCP[@]}" experiments/legacy/nfs2root_final.py lab@127.0.0.1:/home/lab/nfs2root/ 2>/dev/null
 echo "[drive] argv=$* --json $RJSON" | tee -a "$LOG"
 "${SSH[@]}" "cd /home/lab/nfs2root/experiments && sudo -n timeout 14400 \
   python3 ./zo2_reclaim.py $* --json $RJSON" 2>&1 | tee -a "$LOG"

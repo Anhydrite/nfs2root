@@ -19,7 +19,7 @@ FILES=(experiments/slide_chain2.py experiments/zf_exploit3.py experiments/chain2
        experiments/slide3.py experiments/slide2.py experiments/fin_quill.py
        experiments/pd_nova.py experiments/rate_kestrel.py experiments/watch_agent.py
        experiments/perm_inst1.py experiments/kcore.py experiments/tail_emp.py
-       nfs2root_final.py)
+       experiments/legacy/nfs2root_final.py)
 
 say() { printf '[drive] %s\n' "$*" | tee -a "$LOG"; }
 

@@ -65,7 +65,15 @@ ssh $SSH -i $KEY -p $SPORT lab@127.0.0.1 \
 
 # ---- harness modules: every import must be shipped on every run -----------
 HARNESS=${TF_HARNESS:-tf2_endgame2.py}
-for f in "$HARNESS" tf2_slide.py slide2.py tf2_probe.py ${TF_EXTRA:-}; do
+# TF_HARNESS may be a repo-relative path (nfs2root.py is shipped as-is; the
+# unified entrypoint finds tf2_endgame2.py next to it in the guest).
+case "$HARNESS" in
+  */*) HARNESS_SRC=$HARNESS; HARNESS_NAME=$(basename "$HARNESS") ;;
+  *)   HARNESS_SRC=experiments/$HARNESS; HARNESS_NAME=$HARNESS ;;
+esac
+[ -f "$HARNESS_SRC" ] || { echo "[drive] missing $HARNESS_SRC"; exit 1; }
+scp $SSH -i $KEY -P $SPORT "$HARNESS_SRC" lab@127.0.0.1:$G/$HARNESS_NAME >/dev/null || exit 1
+for f in tf2_slide.py slide2.py tf2_probe.py ${TF_EXTRA:-}; do
   [ -f experiments/$f ] || { echo "[drive] missing experiments/$f"; exit 1; }
   scp $SSH -i $KEY -P $SPORT experiments/$f lab@127.0.0.1:$G/ >/dev/null || exit 1
 done
@@ -95,7 +103,7 @@ if [ "${#ENVARGS[@]}" -gt 0 ]; then
   QENV=$(printf '%q ' "${ENVARGS[@]}")
 fi
 echo "[drive] boot=$BOOT mode=$MODE env:$QENV"
-RUN="env $QENV BOOT_ID=$BOOT python3 ./$HARNESS 10.0.3.50 2049 $MODE"
+RUN="env $QENV BOOT_ID=$BOOT python3 ./$HARNESS_NAME 10.0.3.50 2049 $MODE"
 case " $QENV " in
   *" TF_KC=1 "*|*" TF_KC=yes "*|*" TF_KC=true "*)
      RUN="sudo -n $RUN"; echo "[drive] TF_KC=1 -> instrumented run (root, kcore)" ;;

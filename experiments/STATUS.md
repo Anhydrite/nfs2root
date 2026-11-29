@@ -388,7 +388,7 @@ Current best scripts (one-line roles):
   `remote_final.py` — zero-oracle slide + page hunt on inst-1 (slide passes, page/chain fails); `zf2_nyx.py` —
   arm-only, 1/3.
 
-Superseded: `nfs2root_final.py` + `nfs2root_poc.py` (dev build, now protocol library), `chain2.py` (spec),
+Superseded: `nfs2root_final.py` + `nfs2root_poc.py` (dev build, now `experiments/legacy/`), `chain2.py` (spec),
 `chain_leak.py`/`free_chain.py`/`remote_chain.py`/`remote_final_corrected.py` (earlier designs, no zero-oracle
 success), `zf_exploit.py` -> `zf_exploit2.py` -> `zf_exploit3.py` (superseded by 4), `zf_solo.py`,
 `probe_free_gi.py` (leaked-GI free crashed `__kmalloc`, unresolved). Dead routes: page recycling

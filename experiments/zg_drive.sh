@@ -17,7 +17,7 @@ RJSON=/home/lab/nfs2root/experiments/zg_${TAG}.json
 JSON=experiments/zg_${TAG}.json
 FILES="experiments/zg_zero_oracle.py experiments/rate_kestrel.py
        experiments/watch_agent.py experiments/kcore.py experiments/perm_inst1.py
-       nfs2root_final.py"
+       experiments/legacy/nfs2root_final.py"
 
 if [ $NORS -eq 0 ]; then
   echo "[drive] reset inst-2" | tee -a "$LOG"
@@ -43,7 +43,7 @@ if [ $NORS -eq 0 ]; then
 fi
 # shellcheck disable=SC2086
 "${SCP[@]}" $FILES lab@127.0.0.1:/home/lab/nfs2root/experiments/ 2>/dev/null
-"${SCP[@]}" nfs2root_final.py lab@127.0.0.1:/home/lab/nfs2root/ 2>/dev/null
+"${SCP[@]}" experiments/legacy/nfs2root_final.py lab@127.0.0.1:/home/lab/nfs2root/ 2>/dev/null
 echo "[drive] run $* --json $RJSON" | tee -a "$LOG"
 "${SSH[@]}" "cd /home/lab/nfs2root/experiments && sudo -n timeout 14400 \
   python3 ./zg_zero_oracle.py $* --json $RJSON" 2>&1 | tee -a "$LOG"
