@@ -63,7 +63,7 @@ HARNESS_MODES = ("exploit", "slideonly", "march", "probe", "bigwin")
 LOCAL_MODES = ("leak", "trigger")
 ALL_MODES = HARNESS_MODES + LOCAL_MODES
 # tf2_endgame2.py calls its main mode `endgame`; keep that name working.
-MODE_ALIASES = {"endgame": "exploit"}
+MODE_ALIASES = {"endgame": "exploit", "scan": "trigger"}
 
 OP_EXCHANGE_ID, OP_CREATE_SESSION, OP_SEQUENCE = 42, 43, 53
 AUTH_NULL, AUTH_UNIX = 0, 1
