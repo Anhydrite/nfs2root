@@ -2082,8 +2082,9 @@ def install_helper():
         rec("helper_install", path=CMD, bytes=len(data))
         log("[*] helper installed over NFS: %s (%d B)" % (CMD, len(data)))
     except Exception as exc:                                # noqa: BLE001
-        log("[!] helper upload failed (%r); assuming %s is already in place"
-            % (exc, CMD))
+        log("[!] helper upload failed (%r); check --export (server-side "
+            "export path) and that it is writable; assuming %s is already "
+            "in place" % (exc, CMD))
 
 
 def _shell_cfg_path():
@@ -2105,7 +2106,8 @@ def shell_publish(host, port):
         rec("shell_publish", path=path, host=host, port=port)
         log("[SH] callback config -> %s (%s:%d)" % (path, host, port))
     except Exception as exc:                                # noqa: BLE001
-        log("[SH] could not write %s over NFS: %r" % (path, exc))
+        log("[SH] could not write %s over NFS: %r (check --export and that "
+            "the export is writable)" % (path, exc))
 
 
 def shell_arm():

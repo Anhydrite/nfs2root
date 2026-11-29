@@ -45,11 +45,15 @@ Prints a large `EXPLOIT COMPLETE / ROOT` banner with `uid=0(root)`.
 ./nfs2root.py <server> scan
 ```
 
-### If the NFS directory is not /srv/nfs/shared
+### If the server exports a different directory
 
 ```sh
-./nfs2root.py <server> --export /path/to/directory
+./nfs2root.py <server> --export /path/on/the/server
 ```
+
+This is the path as the server sees it (for example `/export/nfs`), not where
+you mounted it locally. The tool drops its helper there and reads the proof
+back from the same place.
 
 `--help` lists the few useful options; `--verbose` shows the details.
 
