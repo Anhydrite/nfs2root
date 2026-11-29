@@ -231,7 +231,7 @@ cmd_run() {
 	# Keep the guest copy of the unified entrypoint in sync with the working
 	# tree.  The endgame modules are shipped next to it so that nfs2root.py
 	# finds experiments/tf2_endgame2.py in the guest.
-	ssh_vm "mkdir -p $RUN_DIR/experiments" >/dev/null 2>&1 || true
+	ssh_vm "mkdir -p $RUN_DIR/experiments/legacy" >/dev/null 2>&1 || true
 	scp -q -P "$SSH_PORT" -i "$KEY" -o StrictHostKeyChecking=no \
 		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
 		"$LAB_DIR/../nfs2root.py" "$SSH_USER@127.0.0.1:$RUN_DIR/nfs2root.py" \
@@ -240,6 +240,10 @@ cmd_run() {
 		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
 		"$LAB_DIR"/../experiments/*.py "$SSH_USER@127.0.0.1:$RUN_DIR/experiments/" \
 		|| log "inst-$IDX: could not copy the endgame modules"
+	scp -q -P "$SSH_PORT" -i "$KEY" -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+		"$LAB_DIR"/../experiments/legacy/*.py "$SSH_USER@127.0.0.1:$RUN_DIR/experiments/legacy/" \
+		|| log "inst-$IDX: could not copy the legacy modules"
 	ssh_vm "sudo -n /root/nfs2root-lab/guest-setup.sh container-up" >/dev/null 2>&1 || true
 	if [ -n "${NFSD_THREADS:-}" ]; then
 		ssh_vm "sudo -n lxc-attach -n nfsd -- sh -c 'echo $NFSD_THREADS > /proc/fs/nfsd/threads'" \

@@ -77,6 +77,9 @@ for f in tf2_slide.py slide2.py tf2_probe.py ${TF_EXTRA:-}; do
   [ -f experiments/$f ] || { echo "[drive] missing experiments/$f"; exit 1; }
   scp $SSH -i $KEY -P $SPORT experiments/$f lab@127.0.0.1:$G/ >/dev/null || exit 1
 done
+# watch_agent.py (pulled in by zf_exploit5) imports the archived nfs2root_final
+ssh $SSH -i $KEY -p $SPORT lab@127.0.0.1 "mkdir -p $G/legacy" >/dev/null 2>&1 || true
+scp $SSH -i $KEY -P $SPORT experiments/legacy/*.py lab@127.0.0.1:$G/legacy/ >/dev/null || exit 1
 scp $SSH -i $KEY -P $SPORT experiments/tf2_payload.sh lab@127.0.0.1:/tmp/tf2_payload.sh >/dev/null || exit 1
 
 ssh $SSH -i $KEY -p $SPORT lab@127.0.0.1 \

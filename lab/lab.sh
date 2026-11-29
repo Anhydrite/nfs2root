@@ -165,7 +165,9 @@ copy_pocs() {
 	scp_vm "$REPO_DIR/nfs2root.py" "$SSH_USER@127.0.0.1:$RUN_DIR/"
 	# the unified entrypoint delegates the endgame to tf2_endgame2.py and its
 	# sibling modules; ship the whole python set (small, no data files)
+	ssh_vm "mkdir -p $RUN_DIR/experiments/legacy"
 	scp_vm $REPO_DIR/experiments/*.py "$SSH_USER@127.0.0.1:$RUN_DIR/experiments/"
+	scp_vm $REPO_DIR/experiments/legacy/*.py "$SSH_USER@127.0.0.1:$RUN_DIR/experiments/legacy/"
 }
 
 provision() {
