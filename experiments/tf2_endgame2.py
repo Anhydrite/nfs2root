@@ -79,7 +79,9 @@ WHAT THIS FILE IS
            spawned from call_usermodehelper_exec_work; the nfsd worker that
            called the callback stays blocked on it (no re-entry storm).
            TF_SHELL_TIMEOUT seconds to accept/probe; TF_SHELL_INTERACTIVE=1
-           relays our stdin/stdout to it.
+           relays our stdin/stdout to it.  nfs2root.py sets both TF_PAYLOAD=shell
+           and TF_SHELL_INTERACTIVE=1 as soon as --shell-host/--shell-port are
+           given, so CLI users never spell the payload out.
 
   The ATTACK path needs no privilege: connect, prime, vote, forge, trigger.
   TF_KC=1 only INSTRUMENTS (reads /proc/kcore + /proc/kallsyms before
