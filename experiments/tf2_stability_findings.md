@@ -15,7 +15,7 @@ measured on this kernel (`5.10.0-46-cloud-amd64`) and labelled *remote* or
 | Baseline 2026-11-29 (load 44) | 6 | 5 | `tf2_soak_base0`; failure = S-chunk miss (path=NULL oops) |
 | + implementer-domain A/S placement | 10 | **10** | `tf2_soak_impl`, `tf2_soak_impl2`; 5.9-9.4 s |
 | + S1 slide groom merged (`tf2_soak_merged`, pre-S2) | 2 | 2 | 6.8 / 5.9 s |
-| + S2 late-S/forge retry (final merged harness) | 1 executed | 1 | `final_1`: slide from the **warmup victim** (`k=-1`, 96 conns, 0.81 s), ROOT at 6.33 s; attempts 2-6 were aborted by a host-reconciler kill (qemu gone, `loadvm` refused), not by the exploit |
+| + S2 late-S/forge retry (final merged harness) | **5** | **5** | `final_1` + `merged2_1..4`: slide from the **warmup victim** every time (`k=-1`, 96 conns, 0.29-0.81 s), ROOT in 5.1-6.3 s, trigger latency 0.11-0.19 s |
 
 Per-victim slide acceptance (wire-only, S1's measurement, N=68):
 **54.4% -> 83.8%**; endgame runs then accept the slide on the *first*
@@ -156,9 +156,10 @@ Mitigations measured (each gated in `tf2_s3_harness.py`):
   measured at 365.
 * The merged configuration's final remote-only number is the table above:
   10/10 before the S1/S2 merge (`impl`, `impl2`), 2/2 with the S1 groom
-  (pre-S2), 1/1 with the fully merged harness before the reconciler killed the
-  VM.  n is small and the slide lottery still exists (46-91% per victim), so
-  treat ~100% as the current best estimate at load 30-80, not a guarantee.
+  (pre-S2), **5/5 with the fully merged harness** (`final_1`, `merged2_1..4`),
+  every slide accepted at the warmup victim.  n is still small and the
+  per-victim slide lottery exists (46-91%), so treat ~100% as the current best
+  estimate at load 30-80, not a guarantee.
 * The environment is hostile to long measurements: the host reconciler killed
   all four qemus twice (~10 min period), and several soak attempts are
   recorded as NOT_RUN for that reason (`tf2_soak_final.jsonl`: 1 ROOT, 5
