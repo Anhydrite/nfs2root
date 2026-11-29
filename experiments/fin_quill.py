@@ -53,6 +53,8 @@ import pd_nova as PN                                             # noqa: E402  (
 
 
 def L(msg=""):
+    if os.environ.get("TF_QUIET", "0") in ("1", "yes", "true"):
+        return
     print(msg, flush=True)
 
 
