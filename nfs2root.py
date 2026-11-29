@@ -563,6 +563,10 @@ def build_parser():
                    help="ledger path (default experiments/tf2_<BOOT_ID>.jsonl)")
     g.add_argument("--rpc-timeout", type=float, default=None,
                    help="per-RPC timeout in seconds (default 120)")
+    g.add_argument("--verbose", action="store_true",
+                   help="keep the per-mark debug flood (default: compact "
+                        "progress lines + final id)")
+    g.add_argument("--quiet", action="store_true", help=argparse.SUPPRESS)
 
     g = p.add_argument_group("instrumentation (NOT remote-only)")
     g.add_argument("--kc", action="store_true",
@@ -727,6 +731,7 @@ def main(argv=None):
         env["TF_IMPL_NAMES"] = applied["TF_IMPL_NAMES"] = "0"
     if args.shell_interactive:
         env["TF_SHELL_INTERACTIVE"] = applied["TF_SHELL_INTERACTIVE"] = "1"
+    env["TF_QUIET"] = applied["TF_QUIET"] = "0" if args.verbose else "1"
     if args.kc:
         env["TF_KC"] = applied["TF_KC"] = "1"
     if args.kc_sess is not None:

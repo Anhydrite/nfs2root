@@ -1,0 +1,17 @@
+{"boot": "t1795952250", "gids": 0, "host": "tf2m", "kind": "mark_cred", "mode": "exploit", "t": 0.026, "uid": "0xffffffff"}
+{"anchor": "0x60", "attempt": 0, "boot": "t1795952250", "cmd": "/srv/nfs/shared/x", "fill": 512, "guard": true, "host": "127.0.0.1", "kc": false, "kind": "env", "mode": "exploit", "page_offset_base": null, "port": 12049, "proof": "/srv/nfs/shared/p", "retries": 1, "sac": true, "slide_truth": null, "t": 0.026, "text": null, "vmemmap_base": null}
+{"boot": "t1795952250", "kind": "slide_warm", "mode": "exploit", "prime": false, "seconds": 0.0, "sessions": 48, "t": 10.614}
+{"boot": "t1795952250", "k": -1, "kind": "slide_victim", "mode": "exploit", "t": 10.615, "why": "[Errno 32] Broken pipe"}
+{"accept": false, "boot": "t1795952250", "kind": "slide_warmup", "mode": "exploit", "t": 10.615, "u": 0}
+{"boot": "t1795952250", "k": 0, "kind": "slide_victim", "mode": "exploit", "t": 10.615, "why": "[Errno 32] Broken pipe"}
+{"boot": "t1795952250", "k": 1, "kind": "slide_victim", "mode": "exploit", "t": 10.615, "why": "[Errno 32] Broken pipe"}
+{"boot": "t1795952250", "k": 2, "kind": "slide_victim", "mode": "exploit", "t": 10.616, "why": "[Errno 32] Broken pipe"}
+{"boot": "t1795952250", "k": 3, "kind": "slide_victim", "mode": "exploit", "t": 10.616, "why": "[Errno 32] Broken pipe"}
+{"boot": "t1795952250", "k": 4, "kind": "slide_victim", "mode": "exploit", "t": 10.617, "why": "[Errno 32] Broken pipe"}
+{"boot": "t1795952250", "k": 5, "kind": "slide_victim", "mode": "exploit", "t": 10.617, "why": "[Errno 32] Broken pipe"}
+{"boot": "t1795952250", "k": 6, "kind": "slide_victim", "mode": "exploit", "t": 10.618, "why": "[Errno 32] Broken pipe"}
+{"boot": "t1795952250", "k": 7, "kind": "slide_victim", "mode": "exploit", "t": 10.619, "why": "[Errno 32] Broken pipe"}
+{"boot": "t1795952250", "info": {}, "kind": "slide_remote", "mode": "exploit", "slide": null, "t": 10.619, "truth": null}
+{"attempt": 0, "boot": "t1795952250", "error": "Refuse('no remote slide after 8 slide victim(s)')", "kind": "abort", "mode": "exploit", "t": 10.633}
+{"arms": 0, "attempt": 0, "boot": "t1795952250", "kind": "attempt", "marks": 0, "mode": "exploit", "probes": 0, "rc": 1, "stages": [], "t": 10.634, "triggered": false}
+{"arms": 0, "attempts": 1, "boot": "t1795952250", "kind": "done", "march_budget": 256, "marks": 0, "mode": "exploit", "probes": 0, "rc": 1, "rpc": {"create_session": 1, "exchange_id": 1, "export_fh": 1, "fill": 131, "lookup_fh": 1, "reclaim_complete": 1, "warm00": 1}, "stages": [], "strict_march": true, "t": 10.634, "triggered": false}

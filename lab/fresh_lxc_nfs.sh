@@ -67,6 +67,8 @@ lxc-attach -n "$CT" -- sh -c \
 # TCP reachability from the VM (NFSv4.1 only needs port 2049).
 if timeout 3 bash -c "exec 3<>/dev/tcp/$IP/2049" 2>/dev/null; then
 	log "$CT ready: $IP:2049 (kernel $(uname -r), export $EXPORT)"
+	log "note: an NFSv4 OPEN is refused (GRACE) until /proc/fs/nfsd/v4_end_grace"
+	log "      reads Y (nfsd starts a 90 s grace); the harness proof read is an OPEN"
 else
 	die "$CT is up but $IP:2049 does not answer"
 fi

@@ -157,6 +157,12 @@ The legacy command lines keep working: `--ssh-user/--ssh-pass/--cleanup/
 --no-oracle` are accepted and ignored with a warning, and `--leak` is an alias
 for `MODE=leak`.  `./nfs2root.py --help` documents every flag.
 
+The console is compact by default: one line per stage, then a final
+`ROOT  id: uid=0(root) ...` block.  `--verbose` restores the per-mark debug
+flood; the JSONL ledger is written either way.  When the attacker is not on
+the server (e.g. host-side run through a port-forward), the proof is read back
+over the NFS export instead of a local path.
+
 ## Test environment
 
 The chain was developed against an isolated GNS3/QEMU lab node:
