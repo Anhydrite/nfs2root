@@ -20,7 +20,8 @@ wire-only.
 | 5/6 end-to-end root runs, 10-15 s each | `experiments/tf2_i{34,36,37,38,39}.log` |
 | proof `uid=0 ... CapEff=000001ffffffffff` written by the UMH helper | i34/i39 `[ROOT] proof` |
 | **no privilege needed**: harness as uid 1000, no sudo, ROOT in 8.8 s | `experiments/tf2_i40.{log,jsonl}` |
-| **shell mode**: reverse root shell connects (`root@nfs2root-lab:/#`) | `experiments/tf2_i49_shell.evidence.txt` |
+| **shell mode**: reverse root shell connects (`root@nfs2root-lab:/#`) | `experiments/tf2_i49_shell.evidence.txt`, `tf2_i59.{log,jsonl}` |
+| **one-shot root command** works end to end (`/tmp/tf_cmd` -> `/srv/nfs/shared/out`) | `experiments/tf2_i58.{log,jsonl}` |
 
 Two payload modes (`TF_PAYLOAD`):
 

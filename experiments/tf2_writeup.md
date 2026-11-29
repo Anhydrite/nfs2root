@@ -155,6 +155,21 @@ root command**: the unprivileged attacker writes `/tmp/tf_cmd`, the helper
 runs it as root and leaves the output in `/srv/nfs/shared/out`.  This is
 usable even in the ~0.1 s window.
 
+Measured end-to-end (i58, slide forced, harness as uid 1000):
+
+```
+[ROOT] proof at 6.03 s
+---OUT---
+uid=0(root) gid=0(root) groups=0(root)
+CMD_OK
+Uid:    0   0   0   0
+CapEff: 000001ffffffffff
+```
+
+i59 repeats the i49 shell result with host-side artefacts
+(`tf2_i59.{log,jsonl}`): shell accepted from `127.0.0.1:41948`, prompt
+`root@nfs2root-lab:/#`, same run's proof `uid=0` / `CapEff=000001ffffffffff`.
+
 ## 6. What breaks after the trigger
 
 Measured, in order:
