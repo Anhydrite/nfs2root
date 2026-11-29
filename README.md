@@ -48,8 +48,10 @@ back the research logs.
 `--shell-port` the local listener. Giving both is all it takes: the run listens
 on that port, writes `<shell-host> <shell-port>` into the export (`.tf_shell`
 next to the helper), the root helper reads it, connects back, and the exploit
-drops you into the interactive root shell. No SSH, no separate `nc`, no file to
-prepare on the server.
+drops you into the interactive root shell. The accepted `uid=0` shell is itself
+the proof, so this works even when `p` cannot be read back yet (an NFSv4 OPEN
+is refused during nfsd's 90 s grace after a reboot). No SSH, no separate `nc`,
+no file to prepare on the server.
 
 Caveat: the trigger can trip a `list_del` BUG in `nfsd4_conn_lost` that takes
 down the only vCPU, so the shell may be short-lived. A surviving setup was
