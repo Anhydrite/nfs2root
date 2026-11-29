@@ -1,5 +1,8 @@
 # NFS2ROOT — CVE-2026-99362
 
+*NFS root exploit / privilege escalation proof-of-concept (PoC) — Python 3, no
+dependencies, Linux, offsec / pentest lab use.*
+
 A demonstration tool that takes **root** on a Linux file server vulnerable to
 the NFS bug **CVE-2026-99362**, with no account and no password.
 
