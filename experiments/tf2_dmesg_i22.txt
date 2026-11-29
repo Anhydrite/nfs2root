@@ -1,0 +1,30 @@
+[   38.432932]  ? nfsd4_sequence+0x260/0x700 [nfsd]
+[   38.438160]  ? kfree+0xba/0x490
+[   38.442518]  ? nfsd4_sequence_done+0xcf/0x1c0 [nfsd]
+[   38.451873]  kfree+0x410/0x490
+[   38.455457]  nfsd4_sequence_done+0xcf/0x1c0 [nfsd]
+[   38.463797]  nfs4svc_encode_compoundres+0x5f/0x70 [nfsd]
+[   38.470476]  nfsd_dispatch+0x180/0x250 [nfsd]
+[   38.477153]  svc_process_common+0x3e1/0x6e0 [sunrpc]
+[   38.483013]  ? nfsd_svc+0x390/0x390 [nfsd]
+[   38.486354]  svc_process+0xb7/0xf0 [sunrpc]
+[   38.489403]  nfsd+0x91/0xb0 [nfsd]
+[   38.491732]  ? get_order+0x20/0x20 [nfsd]
+[   38.496152]  kthread+0x118/0x140
+[   38.498449]  ? __kthread_bind_mask+0x60/0x60
+[   38.502389]  ret_from_fork+0x1f/0x30
+[   38.506347] Modules linked in: nfsd auth_rpcgss nfs_acl lockd grace sunrpc veth xt_CHECKSUM nft_chain_nat xt_MASQUERADE nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_counter xt_tcpudp nft_compat bridge stp llc nf_tables libcrc32c nfnetlink isofs intel_rapl_msr intel_rapl_common iosf_mbi kvm_intel kvm irqbypass crct10dif_pclmul crc32_pclmul ghash_clmulni_intel aesni_intel crypto_simd cryptd glue_helper nls_ascii nls_cp437 vfat fat rapl evdev serio_raw sg qemu_fw_cfg button fuse configfs ip_tables x_tables autofs4 virtio_net net_failover failover virtio_blk sr_mod cdrom ata_generic ata_piix libata scsi_mod virtio_pci virtio_ring virtio crc32c_intel
+[   38.566032] ---[ end trace dadb0b13c5b78b8c ]---
+[   38.569020] RIP: 0010:__slab_free+0x21b/0x430
+[   38.571142] Code: 44 24 20 e8 07 fc ff ff 44 8b 44 24 20 85 c0 0f 85 37 fe ff ff eb ae 41 f7 46 08 00 0d 21 00 0f 85 17 ff ff ff e9 09 ff ff ff <0f> 0b 80 4c 24 5b 80 45 31 c9 e9 76 fe ff ff f3 90 49 8b 04 24 a8
+[   38.590878] RSP: 0018:ffffafa5408b7d20 EFLAGS: 00010246
+[   38.599287] RAX: ffff8f6843413160 RBX: 000000008040003e RCX: ffff8f6843413140
+[   38.612757] RDX: ffff8f6843413140 RSI: ffffeba8c40d04c0 RDI: ffff8f6840042b00
+[   38.618044] RBP: ffffafa5408b7dd0 R08: 0000000000000001 R09: ffffffffc07a152f
+[   38.624587] R10: ffff8f6843413140 R11: ffff8f68434163c0 R12: ffffeba8c40d04c0
+[   38.632332] R13: ffff8f6843413140 R14: ffff8f6840042b00 R15: ffff8f6843413140
+[   38.636502] FS:  0000000000000000(0000) GS:ffff8f687bc00000(0000) knlGS:0000000000000000
+[   38.640263] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   38.643065] CR2: 00007fe70c871024 CR3: 00000001028a6006 CR4: 0000000000370eb0
+[   38.647783] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[   38.654514] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400

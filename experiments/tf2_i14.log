@@ -1,0 +1,22 @@
+[shim] zf_exploit3 wire parsers replaced with big-endian versions (chain2.d32 is LE); kernel-struct reads keep d32
+   0.54s [*] tf2_endgame2 host=10.0.3.50:2049 mode=endgame kc=True boot=i14 jsonl=/home/lab/nfs2root/experiments/tf2_i14.jsonl
+Traceback (most recent call last):
+  File "/home/lab/nfs2root/experiments/./tf2_endgame2.py", line 1774, in <module>
+    sys.exit(main())
+  File "/home/lab/nfs2root/experiments/./tf2_endgame2.py", line 1747, in main
+    ch = TF2Chain(p, log=log, fill=FILL, sacrifice=SAC, guard=GUARD)
+  File "/home/lab/nfs2root/experiments/zf_exploit5.py", line 79, in __init__
+    super().__init__(p, log, cn)
+  File "/home/lab/nfs2root/experiments/zf_exploit3.py", line 2151, in __init__
+    self.cn = cn if cn is not None else Client(p.host, p.port, self.stats, "ctl")
+  File "/home/lab/nfs2root/experiments/fin_quill.py", line 455, in cinit
+    _cinit(self, *a, **kw)
+  File "/home/lab/nfs2root/experiments/zf_exploit3.py", line 1705, in __init__
+    self.t = Transport(host, port, stats, tag)
+  File "/home/lab/nfs2root/experiments/zf_exploit3.py", line 1647, in __init__
+    self.s = socket.create_connection((host, port), timeout=10.0)
+  File "/usr/lib/python3.9/socket.py", line 843, in create_connection
+    raise err
+  File "/usr/lib/python3.9/socket.py", line 831, in create_connection
+    sock.connect(sa)
+OSError: [Errno 113] No route to host

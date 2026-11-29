@@ -874,6 +874,26 @@ def run_endgame(ch, args):
     rec("triplets", anchor=hx(ot), n=len(trips),
         list_=[dict(P=hx(x["P"]), offs=[hx(o) for o in x["offs"]],
                     idx=x["idx"]) for x in trips[:8]], n_gi=len(gis))
+    extra = 0
+    while not trips and extra < int(os.environ.get("TF_TRIP_EXTRA", "6")):
+        extra += 1
+        rec("trip_retry", k=extra)
+        try:
+            sid = build_victim(ch, args, index=900 + extra)
+        except (Z.Abort, C2.Refuse) as exc:
+            rec("victim_skip", k=900 + extra, why=str(exc)[:160])
+            continue
+        offmap2, _b2, _i2 = wire_map(ch, sid)
+        if offmap2 is None:
+            continue
+        offmap = offmap2
+        ch.map_offsets(sid, offmap)
+        ot, w, t = pick_anchor(ch, sid, offmap)
+        if t is None:
+            continue
+        blob, w, t = gradient_blob(ch, sid, offmap, ot)
+        trips, gis = triplets_from_blob(blob, offmap, ot)
+        rec("triplets", anchor=hx(ot), n=len(trips), n_gi=len(gis), retry=extra)
     Z.need(trips, "no three consecutive live group_info in the window")
     trip = None
     if KCX.on:

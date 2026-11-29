@@ -1,0 +1,30 @@
+[  153.127029]  ? xdr_encode_opaque_fixed+0x31/0x70 [sunrpc]
+[  153.158565]  ? nfsd4_sequence_done+0x1b5/0x1c0 [nfsd]
+[  153.191363]  kfree+0x410/0x490
+[  153.197380]  nfsd4_sequence_done+0x1b5/0x1c0 [nfsd]
+[  153.217498]  nfs4svc_encode_compoundres+0x5f/0x70 [nfsd]
+[  153.227407]  nfsd_dispatch+0x180/0x250 [nfsd]
+[  153.241873]  svc_process_common+0x3e1/0x6e0 [sunrpc]
+[  153.247621]  ? nfsd_svc+0x390/0x390 [nfsd]
+[  153.258700]  svc_process+0xb7/0xf0 [sunrpc]
+[  153.264873]  nfsd+0x91/0xb0 [nfsd]
+[  153.267289]  ? get_order+0x20/0x20 [nfsd]
+[  153.268756]  kthread+0x118/0x140
+[  153.285342]  ? __kthread_bind_mask+0x60/0x60
+[  153.290936]  ret_from_fork+0x1f/0x30
+[  153.292251] Modules linked in: nfsd auth_rpcgss nfs_acl lockd grace sunrpc veth xt_CHECKSUM nft_chain_nat xt_MASQUERADE nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_counter xt_tcpudp nft_compat bridge stp llc nf_tables libcrc32c nfnetlink isofs intel_rapl_msr intel_rapl_common iosf_mbi kvm_intel kvm irqbypass crct10dif_pclmul crc32_pclmul ghash_clmulni_intel aesni_intel crypto_simd cryptd glue_helper nls_ascii nls_cp437 vfat fat rapl sg evdev serio_raw button qemu_fw_cfg fuse configfs ip_tables x_tables autofs4 sr_mod virtio_net cdrom net_failover failover ata_generic virtio_blk ata_piix libata scsi_mod virtio_pci virtio_ring crc32c_intel virtio
+[  153.322434] ---[ end trace 95b7f1cb84558927 ]---
+[  153.325453] RIP: 0010:__slab_free+0x21b/0x430
+[  153.331363] Code: 44 24 20 e8 07 fc ff ff 44 8b 44 24 20 85 c0 0f 85 37 fe ff ff eb ae 41 f7 46 08 00 0d 21 00 0f 85 17 ff ff ff e9 09 ff ff ff <0f> 0b 80 4c 24 5b 80 45 31 c9 e9 76 fe ff ff f3 90 49 8b 04 24 a8
+[  153.346469] RSP: 0018:ffffba6940407d20 EFLAGS: 00010246
+[  153.348453] RAX: ffff8e8245ba9020 RBX: 0000000080400036 RCX: ffff8e8245ba9000
+[  153.350937] RDX: ffff8e8245ba9000 RSI: ffffdd65c416ea40 RDI: ffff8e8240042b00
+[  153.353425] RBP: ffffba6940407dd0 R08: 0000000000000001 R09: ffffffffc0891615
+[  153.355853] R10: ffff8e8245ba9000 R11: ffff8e8245bee960 R12: ffffdd65c416ea40
+[  153.359789] R13: ffff8e8245ba9000 R14: ffff8e8240042b00 R15: ffff8e8245ba9000
+[  153.362249] FS:  0000000000000000(0000) GS:ffff8e827bc00000(0000) knlGS:0000000000000000
+[  153.366705] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  153.368682] CR2: 00007f94b8848290 CR3: 0000000101c78003 CR4: 0000000000370eb0
+[  153.375672] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[  153.380363] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400
+[  153.422473] clocksource: Long readout interval, skipping watchdog check: cs_nsec: 1273498767 wd_nsec: 1273498853

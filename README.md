@@ -7,6 +7,46 @@ connection to `nfsd` (port 2049) into a root shell on the NFS server.
 Tested against a Debian `5.10.0-46-cloud-amd64` nfsd in an isolated GNS3
 cyberrange.  Use only on systems you own or are explicitly authorised to test.
 
+## Result (2026-11-29)
+
+**Remote-only root works.** `experiments/tf2_endgame2.py` (mode `endgame`)
+turns NFSv4.1 traffic into `uid=0` on the server with **no kcore/kallsyms in
+any decision**: the KASLR slide is voted from the leaked page (`r3x3`, 0 wrong
+/ 6167 labelled windows), then gate / march / reclaim / forge / trigger are all
+wire-only.
+
+| Fact | Evidence |
+| --- | --- |
+| 5/6 end-to-end root runs, 10-15 s each | `experiments/tf2_i{34,36,37,38,39}.log` |
+| proof `uid=0 ... CapEff=000001ffffffffff` written by the UMH helper | i34/i39 `[ROOT] proof` |
+| **no privilege needed**: harness as uid 1000, no sudo, ROOT in 8.8 s | `experiments/tf2_i40.{log,jsonl}` |
+| **shell mode**: reverse root shell connects (`root@nfs2root-lab:/#`) | `experiments/tf2_i49_shell.evidence.txt` |
+
+Two payload modes (`TF_PAYLOAD`):
+
+* `id` (default) - the helper writes `/srv/nfs/shared/p`; the run is scored on it.
+* `shell` - the helper also connects back an interactive **root** shell to the
+  harness listener (`/tmp/tf_shell` picks host/port), and can run a
+  attacker-supplied root command from `/tmp/tf_cmd` first.
+
+Honest caveats:
+
+* The shell currently lives ~0.1 s: the same trigger also trips
+  `kernel BUG at lib/list_debug.c:59` in `nfsd4_conn_lost` and the oopsing
+  thread dies holding `cl_lock`, so the only vCPU is lost.  The root command
+  path (`/tmp/tf_cmd` -> `/srv/nfs/shared/out`) is usable today; an interactive
+  session needs that post-trigger cleanup fixed.
+* The chain is a heap/timing lottery.  The remote slide groom is the sensitive
+  step: measured 5/6 on 2026-11-28, but 0/4 on 2026-11-29 while the shared host
+  was at load ~365 (same code, same snapshot).  With the slide forced to the
+  snapshot constant (`TF_SLIDE_FORCE=0x3ac00000`) every phase up to the trigger
+  reproduces (i48-i55).
+* Cross-VM (attacker in another VM) is **not** solved: xv2 gets the right slide
+  and then times out on an RPC while `laundromat_main` spins (inst-1).
+
+Full write-up, measurements and reproduction: [`experiments/tf2_writeup.md`](experiments/tf2_writeup.md).
+
+
 ## Root cause
 
 `nfsd4_slot` keeps its cached-reply payload in a flexible array (`sl_data[]`)
@@ -97,53 +137,33 @@ privileged LXC container serving the NFSv4.1 export (`./lab/lab.sh up`).
 
 ## Status
 
-* Oracle-assisted chain: validated, returns `uid=0(root)` (proof file written by
-  the UMH callback, then removed with `--cleanup`).
-* Zero-oracle decisions: the KASLR slide now comes from the leak alone with a
-  **pass-1-only ballot, two agreeing dedicated windows** (349/349 correct on
-  1679 labelled windows; a >4096-byte window is impossible, see below), and the
-  reclaim/vehicle/landing phases are measured at 9-15/15.  The remaining gap is
-  an **absolute address from the wire**, and it is structural:
-  * the OOB window is exactly one page past the slot page, and 4096 is a hard
-    cap: `nfsd4_replay_cache_entry()` reserves `sl_datalen` with
-    `xdr_reserve_space()`, whose `xdr_get_next_encode_buffer()` rejects any
-    single reserve larger than `PAGE_SIZE`.  Arming with `sl_datalen=16384`
-    succeeds in kcore but the replay returns `nfserr_serverfault`, the compound
-    is no longer a replay, `nfsd4_sequence_done()` takes the store path and
-    `free_svc_cred(GROUP_INFO)` faults (measured);
-  * the page after a slot page therefore has to hold the session's own
-    `group_info`s plus a pointer-bearing object, and the allocator does not
-    deliver that page: consecutive order-0 allocations in the server context
-    come out 1e3-1e5 pages apart even inside one request (84-slot
-    CREATE_SESSION: 0/6 with +1, also 0/5 with the whole guest pinned), while
-    `free_area[0]` is already empty.  Cross-VM clients measure 0/160 victims;
-    the historical "45% with the server pinned" is a per-boot heap lottery and
-    a remote attacker cannot pin the server;
-  * consequently the blind address bootstrap is blocked even though the leak,
-    the slide, the credential forge and the reclaim are all measured.  Other
-    corrected assumptions, with evidence in
-    [`experiments/STATUS.md`](experiments/STATUS.md):
-  * with Debian's default `rpc.mountd --manage-gids`, AUTH_UNIX gids are
-    replaced by the per-uid `unix_gid` cache entry, so the leaked
-    `cr_group_info` is an 8-byte kmalloc-8 object, **not** a kmalloc-64
-    anchor (a 64-byte `group_info` appears only without `--manage-gids`);
-  * destroying sessions does not return empty slot slabs to the buddy (SLUB
-    keeps them on the per-CPU partial list), so page recycling cannot turn a
-    freed kmalloc-96 page into a conn page;
-  * pcp-drain grooming (400 fresh slot pages) did not produce a reliable
-    ascending physical order under live NFS traffic.
-  The window crosses into exactly one page of another slab, so the full
-  NFS-only chain remains blocked at the address bootstrap; the lab, the
-  stage-1 primitives, the zero-oracle slide ballot and a set of
-  kcore-assisted instruments (`experiments/`) are validated.  A kmalloc-192
-  session leak is ruled out:
-  the compound-tag limit (`NFSD4_MAX_TAGLEN=128`) and the slab stride make
-  the `sl_datalen`/`sl_flags` fields of a 192-byte neighbour unreachable.
+The earlier "oracle-assisted" build (`nfs2root_final.py`, `nfs2root_poc.py`)
+is superseded by `experiments/tf2_endgame2.py`, which needs no oracle at all:
+
+* remote-only chain: validated, 5/6 root runs, unprivileged attacker process
+  (see the Result section and `experiments/tf2_endgame2.py`);
+* KASLR slide: voted from one leaked page, `r3x3` (>=3 hits, best >= 3x the
+  runner-up), 0 false accepts on 6167 labelled windows;
+* payload: proof (`id`) or reverse root shell (`shell`);
+* open items: post-trigger kernel cleanup (the shell is short-lived), cross-VM
+  attacker, and the shot-to-shot reproducibility of the slide groom.
+
+Historical negative results (what does *not* work, with measurements) are kept
+in [`experiments/STATUS.md`](experiments/STATUS.md),
+[`experiments/tf2_chain_findings.md`](experiments/tf2_chain_findings.md),
+[`experiments/tf2_slide_findings.md`](experiments/tf2_slide_findings.md) and
+[`experiments/tf2_page1_findings.md`](experiments/tf2_page1_findings.md).
 
 ## Files
 
-* `nfs2root_final.py` — full chain driver (recon, forge, A/S/T spray, trigger).
+* `nfs2root_final.py` — oracle-assisted chain driver (superseded, kept for the
+  record).
 * `nfs2root_poc.py` — protocol helpers and the stage-1 forge/leak primitive.
+* `experiments/tf2_endgame2.py` — the remote-only endgame (payload modes).
+* `experiments/tf2_payload.sh` — helper script installed as
+  `/srv/nfs/shared/x` (proof, one-shot root command, reverse shell).
+* `experiments/tf2_drive.sh` — unprivileged run driver (inst-1 only).
+* `experiments/tf2_slide.py`, `experiments/slide2.py` — wire-only slide voter.
 
 ## References
 
