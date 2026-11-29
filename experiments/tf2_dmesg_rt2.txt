@@ -1,0 +1,40 @@
+[  207.526902] invalid opcode: 0000 [#4] SMP PTI
+[  207.528793] CPU: 0 PID: 730 Comm: nfsd Tainted: G      D           5.10.0-46-cloud-amd64 #1 Debian 5.10.262-1
+[  207.532890] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[  207.538452] RIP: 0010:__list_del_entry_valid.cold+0x31/0x69
+[  207.540892] Code: 52 4e 82 e8 01 0a ff ff 0f 0b 48 c7 c7 70 53 4e 82 e8 f3 09 ff ff 0f 0b 48 89 f2 48 89 fe 48 c7 c7 30 53 4e 82 e8 df 09 ff ff <0f> 0b 48 89 fe 4c 89 c2 48 c7 c7 f8 52 4e 82 e8 cb 09 ff ff 0f 0b
+[  207.547858] RSP: 0018:ffffa0c0003bfe40 EFLAGS: 00010246
+[  207.549884] RAX: 0000000000000054 RBX: ffff8ecc83418a58 RCX: 0000000000000000
+[  207.552144] RDX: 0000000000000000 RSI: ffff8eccbbc20240 RDI: ffff8eccbbc20240
+[  207.554948] RBP: ffff8ecc83418a40 R08: 0000000000000000 R09: ffffa0c0003bfc68
+[  207.557842] R10: ffffa0c0003bfc60 R11: ffffffff82ac9ce8 R12: ffff8ecc851e4000
+[  207.560563] R13: ffff8ecc851e4360 R14: ffff8ecc8288c000 R15: ffff8ecc82577000
+[  207.563598] FS:  0000000000000000(0000) GS:ffff8eccbbc00000(0000) knlGS:0000000000000000
+[  207.566638] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  207.569107] CR2: 00007f671b78a024 CR3: 0000000103ac4005 CR4: 0000000000370eb0
+[  207.571595] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[  207.573718] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400
+[  207.576225] Call Trace:
+[  207.577144]  nfsd4_conn_lost+0x40/0xd0 [nfsd]
+[  207.578891]  svc_delete_xprt+0x118/0x1a0 [sunrpc]
+[  207.580886]  svc_recv+0x45f/0x8c0 [sunrpc]
+[  207.582676]  nfsd+0x7f/0xb0 [nfsd]
+[  207.584078]  ? get_order+0x20/0x20 [nfsd]
+[  207.585781]  kthread+0x118/0x140
+[  207.589559]  ? __kthread_bind_mask+0x60/0x60
+[  207.598828]  ret_from_fork+0x1f/0x30
+[  207.600781] Modules linked in: nfsd auth_rpcgss nfs_acl lockd grace sunrpc veth xt_CHECKSUM nft_chain_nat xt_MASQUERADE nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_counter xt_tcpudp nft_compat bridge stp llc nf_tables libcrc32c nfnetlink isofs intel_rapl_msr intel_rapl_common iosf_mbi kvm_intel kvm irqbypass crct10dif_pclmul crc32_pclmul ghash_clmulni_intel aesni_intel crypto_simd cryptd glue_helper rapl nls_ascii nls_cp437 vfat fat evdev serio_raw sg qemu_fw_cfg button fuse configfs ip_tables x_tables autofs4 sr_mod cdrom virtio_net virtio_blk net_failover failover ata_generic ata_piix libata scsi_mod virtio_pci crc32c_intel virtio_ring virtio
+[  207.635502] ---[ end trace a584c6d43738aa3b ]---
+[  207.637306] RIP: 0010:0xffff8ecc818c3480
+[  207.638960] Code: 2b f3 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 76 15 cf 75 7a 60 2b d3 00 00 00 00 00 00 00 00 <c0> 3e 0a c4 b6 eb ff ff 00 32 0d c4 b6 eb ff ff b6 12 cf 75 7a 60
+[  207.645619] RSP: 0018:ffffa0c0003fff30 EFLAGS: 00010282
+[  207.647594] RAX: ffff8ecc818c3480 RBX: ffffffff8149d020 RCX: 0000000000000001
+[  207.650235] RDX: 0000000000000001 RSI: ffff8ecc829b2600 RDI: ffff8ecc834151d8
+[  207.652939] RBP: ffff8ecc834151d8 R08: 0000000000000008 R09: ffff8ecc824faa40
+[  207.655631] R10: 0000000000000000 R11: 0000000000000000 R12: ffff8ecc829b2600
+[  207.658610] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+[  207.662628] FS:  0000000000000000(0000) GS:ffff8eccbbc00000(0000) knlGS:0000000000000000
+[  207.667224] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  207.670796] CR2: 00007f671b78a024 CR3: 0000000103ac4005 CR4: 0000000000370eb0
+[  207.674446] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[  207.677768] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400

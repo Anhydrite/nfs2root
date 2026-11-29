@@ -1,0 +1,71 @@
+{"boot": "rt1", "gids": 0, "host": "tf2m", "kind": "mark_cred", "mode": "endgame", "t": 0.041, "uid": "0xffffffff"}
+{"anchor": "0x60", "attempt": 0, "boot": "rt1", "cmd": "/srv/nfs/shared/x", "fill": 512, "guard": true, "host": "10.0.3.50", "kc": false, "kind": "env", "mode": "endgame", "page_offset_base": null, "port": 2049, "proof": "/srv/nfs/shared/p", "retries": 2, "sac": true, "slide_truth": null, "t": 0.042, "text": null, "vmemmap_base": null}
+{"boot": "rt1", "kind": "slide_forced", "mode": "endgame", "slide": "0x400000", "src": "0x400000", "t": 0.044, "truth": null}
+{"boot": "rt1", "kind": "spray", "made": 64, "mode": "endgame", "n": 64, "sid": "76fd0b6b564865260402000000000000", "socks": 64, "t": 0.095}
+{"bad": [13], "boot": "rt1", "foreign": 1, "kind": "victim_page_census", "len_bad_eq_0": false, "mode": "endgame", "sid": "76fd0b6b564865260402000000000000", "t": 0.191, "vetoed": 1}
+{"boot": "rt1", "gid_base": 256, "ident": "v00", "kind": "victim", "marks": 42, "mode": "endgame", "pairs": 41, "primed": 42, "probes": 1722, "sid": "76fd0b6b564865260402000000000000", "t": 0.204, "uid_base": 4242}
+{"boot": "rt1", "dst": 7, "kind": "map_disarm", "mode": "endgame", "src": 0, "status": 0, "t": 0.207}
+{"anchor_idx": 7, "anchor_off": "0x9c0", "boot": "rt1", "complete": true, "kind": "wire_map", "mapped": 42, "mode": "endgame", "records": 15, "t": 0.207, "why": "ok"}
+{"anchor": 7, "anchor_off": "0x9c0", "boot": "rt1", "k": 0, "kind": "map", "mapped": 42, "mode": "endgame", "records": 15, "t": 0.207}
+{"bad": [{"off": "0xf60", "w": 13}], "boot": "rt1", "grid": true, "k": 0, "kind": "stage", "len_bad": 1, "mapped": 42, "mode": "endgame", "name": "victim_page_own", "ok": true, "t": 0.208}
+{"anchor": "0x60", "blob_len": 4096, "boot": "rt1", "geo_off": "0x60", "kind": "blob", "mode": "endgame", "records": 40, "reply": 4176, "t": 34, "w": 30}
+{"anchor": "0x60", "boot": "rt1", "k": 0, "kind": "triplets", "list_": [{"P": "0xffff8ecc83414000", "idx": [22, 3, 11], "offs": ["0x660", "0xae0", "0x720"]}, {"P": "0xffff8ecc83414040", "idx": [3, 11, 37], "offs": ["0xae0", "0x720", "0x480"]}, {"P": "0xffff8ecc83414380", "idx": [36, 39, 32], "offs": ["0x540", "0x6c0", "0xcc0"]}, {"P": "0xffff8ecc834143c0", "idx": [39, 32, 13], "offs": ["0x6c0", "0xcc0", "0xf60"]}, {"P": "0xffff8ecc834144c0", "idx": [24, 26, 15], "offs": ["0x180", "0x120", "0x2a0"]}, {"P": "0xffff8ecc83414500", "idx": [26, 15, 10], "offs": ["0x120", "0x2a0", "0xb40"]}, {"P": "0xffff8ecc83414600", "idx": [29, 16, 27], "offs": ["0xea0", "0xc60", "0xf00"]}, {"P": "0xffff8ecc834148c0", "idx": [18, 14, 38], "offs": ["0x600", "0x1e0", "0x300"]}], "mode": "endgame", "n": 13, "n_gi": 38, "t": 0.211}
+{"boot": "rt1", "info": {}, "k": 0, "kind": "victim_pick", "mode": "endgame", "sid": "76fd0b6b564865260402000000000000", "slide": "0x400000", "t": 0.211, "truth": null}
+{"boot": "rt1", "forced": true, "info": {}, "kind": "stage", "mode": "endgame", "name": "slide", "ok": true, "slide": "0x400000", "t": 0.211, "victims": 1}
+{"G": "0xffff8ecc83414000", "boot": "rt1", "gid": 34952, "kind": "oracle", "label": "trip0", "match": true, "mode": "endgame", "name": "11002/REPLAY_CACHE", "ngids": 14, "status": 11002, "t": 0.213, "uid": 30583}
+{"G": "0xffff8ecc83414040", "boot": "rt1", "gid": 34952, "kind": "oracle", "label": "trip1", "match": true, "mode": "endgame", "name": "11002/REPLAY_CACHE", "ngids": 14, "status": 11002, "t": 0.215, "uid": 30583}
+{"G": "0xffff8ecc83414080", "boot": "rt1", "gid": 34952, "kind": "oracle", "label": "trip2", "match": true, "mode": "endgame", "name": "11002/REPLAY_CACHE", "ngids": 14, "status": 11002, "t": 0.218, "uid": 30583}
+{"boot": "rt1", "kind": "stage", "match": [true, true, true], "mode": "endgame", "name": "trip_verify_remote", "ok": true, "t": 0.218}
+{"P": "0xffff8ecc83414000", "boot": "rt1", "gis": ["0xffff8ecc83414000", "0xffff8ecc83414040", "0xffff8ecc83414080"], "idx": [22, 3, 11], "kc_live": null, "kind": "trip_target", "mode": "endgame", "offs": ["0x660", "0xae0", "0x720"], "page_off": "0x0", "same_page": true, "t": 0.219}
+{"A": "00000000020000004010000000110000000000000000000018404183cc8effff18404183cc8effffc0cd4981ffffffff00000000000000000000000000000000", "S": "d1534782ffffffff80404183cc8effff98404183cc8effff0200000000000000000000000000000000000000000000000000000000000000e5a5a5a500000000", "T": "d1534782ffffffffa0404183cc8effffa4404183cc8effff00000000000000002d6300402f7372762f6e66732f7368617265642f780000000000000000000000", "boot": "rt1", "cb": "0xffffffff8149cdc0", "cmd": "/srv/nfs/shared/x", "gids_A": [4160, 4352], "kind": "payloads", "mode": "endgame", "ngroups_A": 2, "path": "0xffffffff824753d1", "t": 0.219}
+{"boot": "rt1", "dst": 39, "kind": "map_disarm", "mode": "endgame", "src": 0, "status": 0, "t": 0.316}
+{"anchor_idx": 39, "anchor_off": "0x720", "boot": "rt1", "complete": true, "kind": "wire_map", "mapped": 42, "mode": "endgame", "records": 22, "t": 0.317, "why": "ok"}
+{"boot": "rt1", "kind": "vehicle", "map": 42, "mode": "endgame", "pairs": 41, "sid": "76fd0b6b564865260702000000000000", "t": 0.317, "tag": "vA_0"}
+{"armed": 0, "boot": "rt1", "cleared": 0, "kind": "vehicle_disarm2", "left": 0, "mode": "endgame", "t": 0.317, "tag": "vA_0"}
+{"anchor_off": "0x60", "bad": [], "boot": "rt1", "census": {"flavor0": 19, "flavor1": 21, "gi": {"anchor_armed": 0, "n": 21, "ngroups0": 21, "other": 0, "unusable": 19}, "gi_set": 21, "init": 40, "n": 40, "null_uid": 21, "own_checked": 40}, "first": ["0x0", "0x0", "0x0"], "first_uid": ["0xfffffffe", "0xffffffff", "0xffffffff"], "gate": true, "good": 1, "kind": "vehicle_verify", "mode": "endgame", "records": 40, "t": 0.32, "tag": "vA_0"}
+{"armed": 1, "boot": "rt1", "cleared": 1, "kind": "vehicle_disarm2", "left": 0, "mode": "endgame", "t": 0.321, "tag": "vA_0"}
+{"boot": "rt1", "k": 0, "kind": "stage", "mode": "endgame", "name": "vehicle_vA", "offs": ["0x6c0"], "ok": true, "principals": ["0xffff8ecc83414080"], "seconds": 0.1, "sid": "76fd0b6b564865260702000000000000", "t": 0.321}
+{"boot": "rt1", "dst": 24, "kind": "map_disarm", "mode": "endgame", "src": 0, "status": 0, "t": 0.413}
+{"anchor_idx": 24, "anchor_off": "0xc60", "boot": "rt1", "complete": true, "kind": "wire_map", "mapped": 42, "mode": "endgame", "records": 8, "t": 0.413, "why": "ok"}
+{"boot": "rt1", "kind": "vehicle", "map": 42, "mode": "endgame", "pairs": 41, "sid": "76fd0b6b564865260a02000000000000", "t": 0.413, "tag": "vB_0"}
+{"armed": 0, "boot": "rt1", "cleared": 0, "kind": "vehicle_disarm2", "left": 0, "mode": "endgame", "t": 0.414, "tag": "vB_0"}
+{"anchor_off": "0x60", "bad": [], "boot": "rt1", "census": {"flavor0": 18, "flavor1": 22, "gi": {"anchor_armed": 0, "n": 22, "ngroups0": 22, "other": 0, "unusable": 18}, "gi_set": 22, "init": 40, "n": 40, "null_uid": 22, "own_checked": 40}, "first": ["0x0", "0x0", "0x0"], "first_uid": ["0xffffffff", "0xfffffffe", "0xffffffff"], "gate": true, "good": 2, "kind": "vehicle_verify", "mode": "endgame", "records": 40, "t": 0.418, "tag": "vB_0"}
+{"armed": 1, "boot": "rt1", "cleared": 1, "kind": "vehicle_disarm2", "left": 0, "mode": "endgame", "t": 0.418, "tag": "vB_0"}
+{"boot": "rt1", "k": 0, "kind": "stage", "mode": "endgame", "name": "vehicle_vB", "offs": ["0xc00", "0xea0"], "ok": true, "principals": ["0xffff8ecc83414040", "0xffff8ecc83414000"], "seconds": 0.1, "sid": "76fd0b6b564865260a02000000000000", "t": 0.418}
+{"boot": "rt1", "dst": 36, "kind": "map_disarm", "mode": "endgame", "src": 1, "status": 0, "t": 0.522}
+{"anchor_idx": 36, "anchor_off": "0x240", "boot": "rt1", "complete": true, "kind": "wire_map", "mapped": 42, "mode": "endgame", "records": 35, "t": 0.523, "why": "ok"}
+{"boot": "rt1", "kind": "vehicle", "map": 42, "mode": "endgame", "pairs": 41, "sid": "76fd0b6b564865260d02000000000000", "t": 0.523, "tag": "vC_0"}
+{"armed": 0, "boot": "rt1", "cleared": 0, "kind": "vehicle_disarm2", "left": 0, "mode": "endgame", "t": 0.523, "tag": "vC_0"}
+{"anchor_off": "0x60", "bad": [], "boot": "rt1", "census": {"flavor0": 21, "flavor1": 19, "gi": {"anchor_armed": 0, "n": 19, "ngroups0": 19, "other": 0, "unusable": 21}, "gi_set": 19, "init": 40, "n": 40, "null_uid": 19, "own_checked": 40}, "first": ["0x0", "0x0", "0x0"], "first_uid": ["0xfffffffe", "0xffffffff", "0xfffffffe"], "gate": true, "good": 1, "kind": "vehicle_verify", "mode": "endgame", "records": 40, "t": 0.526, "tag": "vC_0"}
+{"armed": 1, "boot": "rt1", "cleared": 1, "kind": "vehicle_disarm2", "left": 0, "mode": "endgame", "t": 0.526, "tag": "vC_0"}
+{"boot": "rt1", "k": 0, "kind": "stage", "mode": "endgame", "name": "vehicle_vC", "offs": ["0xf60"], "ok": true, "principals": ["0xffff8ecc83414000"], "seconds": 0.11, "sid": "76fd0b6b564865260d02000000000000", "t": 0.526}
+{"boot": "rt1", "dst": 16, "kind": "map_disarm", "mode": "endgame", "src": 0, "status": 0, "t": 0.625}
+{"anchor_idx": 16, "anchor_off": "0xa20", "boot": "rt1", "complete": true, "kind": "wire_map", "mapped": 42, "mode": "endgame", "records": 14, "t": 0.625, "why": "ok"}
+{"boot": "rt1", "kind": "vehicle", "map": 42, "mode": "endgame", "pairs": 41, "sid": "76fd0b6b564865261002000000000000", "t": 0.625, "tag": "vD_0"}
+{"armed": 0, "boot": "rt1", "cleared": 0, "kind": "vehicle_disarm2", "left": 0, "mode": "endgame", "t": 0.625, "tag": "vD_0"}
+{"anchor_off": "0x60", "bad": [], "boot": "rt1", "census": {"flavor0": 21, "flavor1": 19, "gi": {"anchor_armed": 0, "n": 19, "ngroups0": 19, "other": 0, "unusable": 21}, "gi_set": 19, "init": 40, "n": 40, "null_uid": 19, "own_checked": 40}, "first": ["0x0", "0x0", "0x0"], "first_uid": ["0xfffffffe", "0xffffffff", "0xfffffffe"], "gate": true, "good": 1, "kind": "vehicle_verify", "mode": "endgame", "records": 40, "t": 0.628, "tag": "vD_0"}
+{"armed": 1, "boot": "rt1", "cleared": 1, "kind": "vehicle_disarm2", "left": 0, "mode": "endgame", "t": 0.629, "tag": "vD_0"}
+{"boot": "rt1", "k": 0, "kind": "stage", "mode": "endgame", "name": "vehicle_vD", "offs": ["0x9c0"], "ok": true, "principals": ["0xffff8ecc83414080"], "seconds": 0.1, "sid": "76fd0b6b564865261002000000000000", "t": 0.629}
+{"G": "0xffff8ecc83414000", "boot": "rt1", "gid": 34952, "kind": "oracle", "label": "gate0", "match": false, "mode": "endgame", "name": "10076/SEQ_FALSE_RETRY", "ngids": 1, "status": 10076, "t": 0.63, "uid": 30583}
+{"boot": "rt1", "kind": "stage", "mode": "endgame", "name": "gate0", "ok": true, "t": 0.63, "why": "P does not hold the gate pattern"}
+{"boot": "rt1", "drain": 4.0, "kind": "stage", "mode": "endgame", "name": "conn_control", "ok": true, "sid": "76fd0b6b584865261102000000000000", "t": 4.632}
+{"boot": "rt1", "kind": "vehicle_destroy", "mode": "endgame", "order": ["0xffff8ecc83414080"], "rpc": 0, "status": 0, "t": 4.633, "tag": "vA_0"}
+{"boot": "rt1", "freed": [], "kc": null, "kind": "stage", "mode": "endgame", "name": "free_march_target", "ok": true, "t": 4.633}
+{"G": "0xffff8ecc83414080", "allocations": 65, "boot": "rt1", "budget": 256, "kc_page": null, "kind": "march", "mode": "endgame", "page_off": "0x0", "strict": true, "t": 4.677}
+{"allocations": 65, "boot": "rt1", "kind": "stage", "mode": "endgame", "name": "march", "ok": true, "t": 4.678}
+{"boot": "rt1", "kind": "vehicle_destroy", "mode": "endgame", "order": ["0xffff8ecc83414040", "0xffff8ecc83414000"], "rpc": 0, "status": 0, "t": 4.678, "tag": "vB_0"}
+{"boot": "rt1", "freed": [], "kind": "stage", "mode": "endgame", "name": "free_pair_by_destroy", "ok": true, "t": 4.679}
+{"auth": "null", "boot": "rt1", "carrier": "76fd0b6b584865261102000000000000", "kind": "conn_seq", "label": "conn", "mode": "endgame", "seqid": 1, "status": 0, "t": 4.679}
+{"boot": "rt1", "kind": "stage", "mode": "endgame", "name": "conn_at_P", "ok": true, "t": 4.699, "why": null}
+{"boot": "rt1", "kind": "vehicle_destroy", "mode": "endgame", "order": ["0xffff8ecc83414000"], "rpc": 0, "status": 0, "t": 4.7, "tag": "vC_0"}
+{"boot": "rt1", "freed": [], "kind": "stage", "mode": "endgame", "name": "freeP_by_destroy", "ok": true, "t": 4.7}
+{"boot": "rt1", "kind": "reclaim", "label": "A", "mode": "endgame", "name": "00000000020000004010000000110000000000000000000018404183cc8effff18404183cc8effffc0cd4981ffffffff00000000000000000000000000000000", "rpc": 0, "status": 0, "t": 4.701}
+{"boot": "rt1", "kind": "vehicle_destroy", "mode": "endgame", "order": ["0xffff8ecc83414080"], "rpc": 0, "status": 0, "t": 4.701, "tag": "vD_0"}
+{"boot": "rt1", "freed": [], "kind": "stage", "mode": "endgame", "name": "free_T_by_destroy", "ok": true, "t": 4.702}
+{"boot": "rt1", "exact": "d1534782ffffffffa0404183cc8effffa4404183cc8effff00000000000000002d6300402f7372762f6e66732f7368617265642f780000000000000000000000", "kind": "tchunk", "mode": "endgame", "rpc": 0, "status": 0, "t": 4.703}
+{"G": "0xffff8ecc83414000", "boot": "rt1", "gid": 34952, "kind": "oracle", "label": "post_A", "match": true, "mode": "endgame", "name": "11002/REPLAY_CACHE", "ngids": 2, "status": 11002, "t": 4.706, "uid": 30583}
+{"G": "0xffff8ecc83414040", "boot": "rt1", "gid": 34952, "kind": "oracle", "label": "post_x", "match": false, "mode": "endgame", "name": "10076/SEQ_FALSE_RETRY", "ngids": 2, "status": 10076, "t": 4.709, "uid": 30583}
+{"A_at_P": true, "boot": "rt1", "crossed_at_P40": false, "kind": "post_gate", "mode": "endgame", "ok": true, "statuses": [11002, 10076], "t": 4.709}
+{"boot": "rt1", "crossed_at_P40": false, "kind": "stage", "mode": "endgame", "name": "post_gate", "ok": true, "t": 4.709}
+{"boot": "rt1", "closed": true, "kind": "trigger", "latency": 6.375, "mode": "endgame", "proof": null, "shell": false, "t": 11.084}
+{"boot": "rt1", "kind": "stage", "mode": "endgame", "name": "trigger", "ok": false, "t": 11.085}

@@ -1,0 +1,40 @@
+[  381.974983]  nfsd+0x7f/0xb0 [nfsd]
+[  381.976343]  ? get_order+0x20/0x20 [nfsd]
+[  381.981073]  kthread+0x118/0x140
+[  381.983588]  ? __kthread_bind_mask+0x60/0x60
+[  381.996167]  ret_from_fork+0x1f/0x30
+[  381.999211] Modules linked in: nfsd auth_rpcgss nfs_acl lockd grace sunrpc veth xt_CHECKSUM nft_chain_nat xt_MASQUERADE nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_counter xt_tcpudp nft_compat bridge stp llc nf_tables libcrc32c nfnetlink isofs intel_rapl_msr intel_rapl_common iosf_mbi kvm_intel kvm irqbypass crct10dif_pclmul crc32_pclmul ghash_clmulni_intel aesni_intel crypto_simd cryptd glue_helper rapl nls_ascii nls_cp437 vfat fat evdev serio_raw sg qemu_fw_cfg button fuse configfs ip_tables x_tables autofs4 sr_mod cdrom virtio_net virtio_blk net_failover failover ata_generic ata_piix libata scsi_mod virtio_pci crc32c_intel virtio_ring virtio
+[  382.024980] ---[ end trace a584c6d43738ab82 ]---
+[  382.027114] RIP: 0010:strlen+0x0/0x20
+[  382.028560] Code: 48 89 fa 74 09 48 83 c2 01 80 3a 00 75 f7 31 c0 0f b6 0c 06 88 0c 02 48 83 c0 01 84 c9 75 f1 4c 89 c0 c3 cc cc cc cc 0f 1f 00 <80> 3f 00 74 14 48 89 f8 48 83 c0 01 80 38 00 75 f7 48 29 f8 e9 17
+[  382.039628] RSP: 0000:ffffa0c0009abee0 EFLAGS: 00010246
+[  382.044625] RAX: 0000000000000000 RBX: ffffffff8149d020 RCX: 0000000000000005
+[  382.052390] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+[  382.059314] RBP: 0000000000000000 R08: ffff8ecc81e9aed8 R09: ffff8ecc82a05920
+[  382.070203] R10: 0000000000000017 R11: 0000000000000000 R12: ffff8ecc81e9ad80
+[  382.073866] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+[  382.081867] FS:  0000000000000000(0000) GS:ffff8eccbbc00000(0000) knlGS:0000000000000000
+[  382.084850] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  382.089797] CR2: 00007f997404b0d8 CR3: 0000000102a36004 CR4: 0000000000370eb0
+[  382.092374] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[  382.095853] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400
+[  382.116713] systemd[1]: systemd-udevd.service: Main process exited, code=killed, status=6/ABRT
+[  382.128140] systemd[1]: systemd-udevd.service: Failed with result 'watchdog'.
+[  382.140258] systemd[1]: systemd-udevd.service: Consumed 1.409s CPU time.
+[  382.279840] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+[  382.470483] systemd[1]: systemd-udevd.service: Scheduled restart job, restart counter is at 1.
+[  382.564295] systemd[1]: Stopping Flush Journal to Persistent Storage...
+[  382.606524] systemd[1]: Stopped Rule-based Manager for Device Events and Files.
+[  382.615329] systemd[1]: systemd-udevd.service: Consumed 1.409s CPU time.
+[  382.642273] systemd[1]: Starting Rule-based Manager for Device Events and Files...
+[  382.659918] systemd[1]: systemd-journal-flush.service: Succeeded.
+[  382.669091] systemd[1]: Stopped Flush Journal to Persistent Storage.
+[  382.673321] systemd[1]: session-17.scope: Succeeded.
+[  382.679932] systemd[1]: session-17.scope: Consumed 5.513s CPU time.
+[  382.692095] systemd[1]: Stopped Journal Service.
+[  382.713111] systemd[1]: Starting Journal Service...
+[  382.766487] systemd[1]: Started Rule-based Manager for Device Events and Files.
+[  383.001744] systemd-journald[1281]: File /var/log/journal/323d56d5df564556a8e4947234504c19/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[  383.128306] systemd[1]: Started Session 18 of user lab.
+[  383.259301] systemd[1]: Started Journal Service.
+[  383.333996] systemd-journald[1281]: File /var/log/journal/323d56d5df564556a8e4947234504c19/user-1000.journal corrupted or uncleanly shut down, renaming and replacing.

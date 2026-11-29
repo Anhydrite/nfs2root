@@ -1,0 +1,40 @@
+[  309.464861] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[  309.470655] RIP: 0010:native_queued_spin_lock_slowpath+0x19f/0x1e0
+[  309.472967] Code: ff ff ff c6 47 01 00 e9 1d ff ff ff c1 ee 12 83 e0 03 83 ee 01 48 c1 e0 05 48 63 f6 48 05 c0 40 03 00 48 03 04 f5 40 99 32 a4 <48> 89 10 8b 42 08 85 c0 75 09 f3 90 8b 42 08 85 c0 74 f7 48 8b 32
+[  309.480732] RSP: 0018:ffffa878808e7e38 EFLAGS: 00010006
+[  309.484664] RAX: 0000000000034100 RBX: ffffffffa51ac100 RCX: 0000000000040000
+[  309.489621] RDX: ffff93c1fbc340c0 RSI: 0000000000002925 RDI: ffffffffa51ac108
+[  309.493713] RBP: ffffffffa51ac108 R08: 0000000000040000 R09: ffff93c1c3498958
+[  309.496882] R10: ffff93c1c3e38000 R11: ffff93c1c2ba3240 R12: 0000000000000286
+[  309.504126] R13: ffff93c1d4dcb070 R14: ffff93c1c31d8000 R15: ffff93c1d4dcb000
+[  309.520506] FS:  0000000000000000(0000) GS:ffff93c1fbc00000(0000) knlGS:0000000000000000
+[  309.531789] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  309.534574] CR2: 0000000000034100 CR3: 000000010326a006 CR4: 0000000000370eb0
+[  309.537198] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[  309.541988] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400
+[  309.546027] Call Trace:
+[  309.547243]  _raw_spin_lock_irqsave+0x36/0x50
+[  309.550442]  complete+0x18/0x40
+[  309.551992]  svc_delete_xprt+0x118/0x1a0 [sunrpc]
+[  309.555269]  svc_recv+0x45f/0x8c0 [sunrpc]
+[  309.560092]  nfsd+0x7f/0xb0 [nfsd]
+[  309.565190]  ? get_order+0x20/0x20 [nfsd]
+[  309.567672]  kthread+0x118/0x140
+[  309.569216]  ? __kthread_bind_mask+0x60/0x60
+[  309.571458]  ret_from_fork+0x1f/0x30
+[  309.574394] Modules linked in: nfsd auth_rpcgss nfs_acl lockd grace sunrpc veth xt_CHECKSUM nft_chain_nat xt_MASQUERADE nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_counter xt_tcpudp nft_compat bridge stp llc nf_tables libcrc32c nfnetlink isofs intel_rapl_msr intel_rapl_common iosf_mbi kvm_intel kvm irqbypass crct10dif_pclmul crc32_pclmul ghash_clmulni_intel aesni_intel crypto_simd cryptd glue_helper rapl nls_ascii nls_cp437 vfat fat evdev serio_raw sg qemu_fw_cfg button fuse configfs ip_tables x_tables autofs4 virtio_net net_failover sr_mod failover cdrom virtio_blk ata_generic ata_piix libata scsi_mod crc32c_intel virtio_pci virtio_ring virtio
+[  309.633903] CR2: 0000000000034100
+[  309.635189] ---[ end trace 003e095b659b033f ]---
+[  309.638713] RIP: 0010:strlen+0x0/0x20
+[  309.641327] Code: 48 89 fa 74 09 48 83 c2 01 80 3a 00 75 f7 31 c0 0f b6 0c 06 88 0c 02 48 83 c0 01 84 c9 75 f1 4c 89 c0 c3 cc cc cc cc 0f 1f 00 <80> 3f 00 74 14 48 89 f8 48 83 c0 01 80 38 00 75 f7 48 29 f8 e9 17
+[  309.647857] RSP: 0000:ffffa878803fbee0 EFLAGS: 00010246
+[  309.649776] RAX: 0000000000000000 RBX: ffffffffa329d020 RCX: 0000000000000056
+[  309.652986] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+[  309.655473] RBP: 0000000000000000 R08: ffff93c1c1cfc698 R09: ffff93c1c23a4718
+[  309.689685] R10: 0000000000000010 R11: 0000000000000000 R12: ffff93c1c1cfc900
+[  309.692704] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+[  309.695625] FS:  0000000000000000(0000) GS:ffff93c1fbc00000(0000) knlGS:0000000000000000
+[  309.698503] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  309.703047] CR2: 0000000000034100 CR3: 000000010326a006 CR4: 0000000000370eb0
+[  309.712660] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[  309.718256] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400

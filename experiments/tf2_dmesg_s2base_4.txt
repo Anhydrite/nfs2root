@@ -1,0 +1,40 @@
+[  150.344736] invalid opcode: 0000 [#2] SMP PTI
+[  150.348580] CPU: 0 PID: 744 Comm: nfsd Tainted: G      D           5.10.0-46-cloud-amd64 #1 Debian 5.10.262-1
+[  150.356525] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[  150.367950] RIP: 0010:__list_del_entry_valid.cold+0x31/0x69
+[  150.369986] Code: 52 0e a7 e8 01 0a ff ff 0f 0b 48 c7 c7 70 53 0e a7 e8 f3 09 ff ff 0f 0b 48 89 f2 48 89 fe 48 c7 c7 30 53 0e a7 e8 df 09 ff ff <0f> 0b 48 89 fe 4c 89 c2 48 c7 c7 f8 52 0e a7 e8 cb 09 ff ff 0f 0b
+[  150.387744] RSP: 0018:ffffaa8fc03d3e40 EFLAGS: 00010246
+[  150.389625] RAX: 0000000000000054 RBX: ffff9d68500028d8 RCX: 0000000000000000
+[  150.395191] RDX: 0000000000000000 RSI: ffff9d687bc20240 RDI: ffff9d687bc20240
+[  150.401028] RBP: ffff9d68500028c0 R08: 0000000000000000 R09: ffffaa8fc03d3c68
+[  150.403565] R10: ffffaa8fc03d3c60 R11: ffffffffa76c9ce8 R12: ffff9d68435e8a80
+[  150.408463] R13: ffff9d68435e8de0 R14: ffff9d684355c000 R15: ffff9d6841ea9000
+[  150.415040] FS:  0000000000000000(0000) GS:ffff9d687bc00000(0000) knlGS:0000000000000000
+[  150.422153] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  150.426943] CR2: 0000000000668d50 CR3: 0000000101ec6002 CR4: 0000000000370eb0
+[  150.433517] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[  150.436497] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400
+[  150.444287] Call Trace:
+[  150.448476]  nfsd4_conn_lost+0x40/0xd0 [nfsd]
+[  150.450208]  svc_delete_xprt+0x118/0x1a0 [sunrpc]
+[  150.458647]  svc_recv+0x45f/0x8c0 [sunrpc]
+[  150.460463]  nfsd+0x7f/0xb0 [nfsd]
+[  150.465720]  ? get_order+0x20/0x20 [nfsd]
+[  150.467273]  kthread+0x118/0x140
+[  150.468492]  ? __kthread_bind_mask+0x60/0x60
+[  150.475610]  ret_from_fork+0x1f/0x30
+[  150.478399] Modules linked in: nfsd auth_rpcgss nfs_acl lockd grace sunrpc veth xt_CHECKSUM nft_chain_nat xt_MASQUERADE nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 nft_counter xt_tcpudp nft_compat bridge stp llc nf_tables libcrc32c nfnetlink isofs intel_rapl_msr intel_rapl_common iosf_mbi kvm_intel kvm irqbypass crct10dif_pclmul crc32_pclmul ghash_clmulni_intel aesni_intel crypto_simd cryptd glue_helper nls_ascii nls_cp437 vfat fat rapl evdev serio_raw sg qemu_fw_cfg button fuse configfs ip_tables x_tables autofs4 sr_mod cdrom virtio_net virtio_blk net_failover failover ata_generic ata_piix libata scsi_mod crc32c_intel virtio_pci virtio_ring virtio
+[  150.522312] ---[ end trace 8c3850c376c19893 ]---
+[  150.524081] RIP: 0010:0xffffffffbbc9cdc0
+[  150.528022] Code: Unable to access opcode bytes at RIP 0xffffffffbbc9cd96.
+[  150.530466] RSP: 0018:ffffaa8fc03cbe68 EFLAGS: 00010202
+[  150.535711] RAX: ffffffffbbc9cdc0 RBX: ffff9d68500db000 RCX: 0000000000006e2e
+[  150.542130] RDX: ffff9d6850048318 RSI: ffff9d6850048318 RDI: ffff9d6850048318
+[  150.546942] RBP: ffff9d6850048318 R08: ffff9d6850048318 R09: ffffaa8fc03cbcf0
+[  150.553499] R10: ffff9d6843f94700 R11: 0000000000000000 R12: ffff9d68500db1e0
+[  150.558326] R13: ffff9d68500db070 R14: ffff9d6843454000 R15: ffff9d68500db000
+[  150.561904] FS:  0000000000000000(0000) GS:ffff9d687bc00000(0000) knlGS:0000000000000000
+[  150.567298] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  150.574494] CR2: ffffffffbbc9cd96 CR3: 0000000101ec6002 CR4: 0000000000370eb0
+[  150.580160] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000
+[  150.585837] DR3: 0000000000000000 DR6: 00000000fffe0ff0 DR7: 0000000000000400

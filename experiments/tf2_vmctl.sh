@@ -7,12 +7,14 @@
 # named snapshot with the nfsd container up, then loadvm for every attempt
 # (~seconds) and pull artefacts immediately.
 #
-# usage: tf2_vmctl.sh <snap|restore|list|del> [name]
+# usage: tf2_vmctl.sh <snap|restore|list|del> [name] [instance]
+#        TF_INST=<n> also selects the instance (default 1)
 set -uo pipefail
 cd "$(dirname "$0")/.."
-MON=lab/vm/inst-1/monitor.sock
+INST=${3:-${TF_INST:-1}}
+MON=lab/vm/inst-$INST/monitor.sock
 NAME=${2:-base}
-[ -S "$MON" ] || { echo "[vmctl] no monitor socket $MON (inst-1 down?)" >&2; exit 2; }
+[ -S "$MON" ] || { echo "[vmctl] no monitor socket $MON (inst-$INST down?)" >&2; exit 2; }
 
 cmd() {
   python3 - "$MON" "$1" <<'EOF'
@@ -51,5 +53,5 @@ case "${1:-}" in
   restore) echo "[vmctl] loadvm $NAME"; cmd "loadvm $NAME" ;;
   list)    cmd "info snapshots" ;;
   del)     cmd "delvm $NAME" ;;
-  *) echo "usage: $0 <snap|restore|list|del> [name]" >&2; exit 2 ;;
+  *) echo "usage: $0 <snap|restore|list|del> [name] [instance]" >&2; exit 2 ;;
 esac

@@ -194,17 +194,21 @@ interactive; the root command path still is.
 
 ## 7. Environment sensitivity (important when reproducing)
 
-The remote slide groom is the fragile part.  The same code and snapshot
+The remote slide groom was the fragile part.  The same code and snapshot
 measured 5/6 on 2026-11-28 and **0/4 on 2026-11-29** while the shared host sat
-at load ~365 (8 cores, our VM has 1 vCPU): every slide victim returned the
-same page+1 (89/185/473/2297 non-zero bytes, 0 text-range words) instead of
-the text-rich page seen in i40/i39.  With the slide forced to the snapshot
-constant (`TF_SLIDE_FORCE=0x3ac00000`, instrumented, i48-i55) every phase up
-to the trigger reproduces on demand.
+at load ~365 (8 cores, our VM has 1 vCPU).  The cause was found on
+2026-11-29 (S1, kcore instrumented): the victim's page+1 is a **free,
+all-zero buddy page** - the sibling the buddy left when SLUB took the slot
+page - and the old groom never allocated it, so there was no text word to
+vote on.  Connecting transports *before* `CREATE_SESSION` and keeping unbound
+transports open turns page+1 into a live `filp` slab page (`f_op` pointers):
+per-victim acceptance 54% -> 84%.  See
+`experiments/tf2_stability_findings.md` for the numbers and knobs.
 
-This is a heap/timing lottery on a loaded host, not a code regression: the
-head of `experiments/tf2_endgame2.py` and the guest copy are identical
-(md5 checked) between the 2026-11-28 and 2026-11-29 runs.
+A stale forced slide also produces a very misleading failure: every stage is
+`ok` up to `post_gate` and the trigger faults on an NX page.  The forced slide
+must match the snapshot (2026-11-29: inst-1 `0x400000`, inst-3 `0x25000000`,
+inst-4 `0x22200000`); `TF_SLIDE_FORCE=truth` with `TF_KC=1` prints the truth.
 
 ## 8. Reproduce
 

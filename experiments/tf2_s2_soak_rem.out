@@ -1,0 +1,13 @@
+[soak] inst=3 n=6 tag=s2rem ledger=experiments/tf2_soak_s2rem.jsonl extra=TF_HARNESS=tf2_s2_harness.py
+[soak] s2rem_1: rc=1 failed=None proof=False slide=0x25000000 (remote) t=6.759s
+[soak] s2rem_2: rc=0 failed=None proof=True slide=0x25000000 (remote) t=14.178s
+[soak] s2rem_3: rc=0 failed=None proof=True slide=0x25000000 (remote) t=13.137s
+[soak] s2rem_4: rc=0 failed=None proof=True slide=0x25000000 (remote) t=12.114s
+[soak] s2rem_5: rc=0 failed=None proof=True slide=0x25000000 (remote) t=6.167s
+[soak] s2rem_6: rc=0 failed=None proof=True slide=0x25000000 (remote) t=6.18s
+
+[soak] summary: 6 attempts
+  ROOT                     6
+  proof/root           5/6
+  slide from wire      6/6
+  trigger latency      0.11..0.59 s (median 0.13)

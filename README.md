@@ -47,6 +47,32 @@ Honest caveats:
 
 Full write-up, measurements and reproduction: [`experiments/tf2_writeup.md`](experiments/tf2_writeup.md).
 
+### Stability (2026-11-29 task force)
+
+Three parallel agents (one lab instance each) removed the main sources of
+variance; the consolidated numbers and evidence are in
+[`experiments/tf2_stability_findings.md`](experiments/tf2_stability_findings.md).
+
+* **Slide**: the victim's page+1 used to be a *free, all-zero* buddy page (the
+  old groom never allocated it) - at host load ~365 that was 100% of victims
+  and the 0/4 collapse.  Connecting 48 transports before `CREATE_SESSION` and
+  keeping 96 unbound transports open turns it into a `filp` slab page (text
+  pointers): per-victim acceptance **54% -> 84%**, and the endgame accepts the
+  slide on the first victim.
+* **Endgame**: a refused forge no longer aborts the run, and P+0x40 is freed
+  in its own vehicle immediately before `name_S` (late-S); A/S are placed as
+  implementer domains (single deterministic kmalloc-64 per request).  Remote
+  runs: 10/10 ROOT before the S1/S2 merge, then the merged harness in
+  `experiments/tf2_soak_final.jsonl`.
+* **Post-trigger**: the `list_del` BUG is on the sibling conn C0 (its
+  `prev` is P), not on P; closing the control transport early plus a
+  non-returning helper keeps the box alive (>=120 s) with an interactive root
+  shell.  One benign GPF and a latent client-reaper BUG remain.
+* Warning for the lab: forced slides must match the *snapshot* (inst-3
+  `0x25000000`, inst-4 `0x22200000` on 2026-11-29); a stale
+  `TF_SLIDE_FORCE=0x3ac00000` makes every stage look ok and the trigger fault
+  in an NX page.
+
 
 ## Root cause
 

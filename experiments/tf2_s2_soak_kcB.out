@@ -1,0 +1,11 @@
+[soak] inst=3 n=4 tag=s2kcB ledger=experiments/tf2_soak_s2kcB.jsonl extra=TF_HARNESS=tf2_s2_harness.py TF_KC=1 TF_SLIDE_FORCE=0x25000000 TF_S2_LATE_S=0
+[soak] s2kcB_1: rc=0 failed=None proof=True slide=0x25000000 t=67.583s
+[soak] s2kcB_2: rc=None failed=None proof=True slide=0x25000000 t=Nones
+[soak] s2kcB_3: rc=0 failed=None proof=True slide=0x25000000 t=103.353s
+[soak] s2kcB_4: rc=0 failed=None proof=True slide=0x25000000 t=158.723s
+
+[soak] summary: 4 attempts
+  ROOT                     4
+  proof/root           4/4
+  slide from wire      0/4
+  trigger latency      0.10..0.51 s (median 0.32)
