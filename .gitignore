@@ -1,2 +1,9 @@
 __pycache__/
 *.pyc
+
+# run artifacts (logs / jsonl evidence / bytecode)
+agents/**/*.log
+agents/**/*.jsonl
+agents/**/*.pyc
+agents/**/__pycache__/
+experiments/tf2_t*.jsonl
